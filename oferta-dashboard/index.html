@@ -1401,6 +1401,10 @@ table.ptable{min-width:760px}
 .prc-opt b{font-size:var(--t-sm);font-weight:600;color:var(--ink)}
 .prc-opt small{grid-column:2;font-size:11.5px;color:var(--ink-3)}
 .prc-opt.off{opacity:.55;cursor:default}
+/* ==offerExcel== the "Oferta w Excelu" scope dialog */
+.dlg.xl-dlg{width:min(520px, calc(100vw - 32px))}
+.xl-opts{border-top:0;padding-top:0}
+.xl-btn[aria-busy="true"],#xlGo[aria-busy="true"]{opacity:1!important;cursor:progress}
 @media (max-width:560px){
   .prc-tbl .pn{max-width:18ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .prc-tbl .hide-s{display:none}
@@ -1663,6 +1667,10 @@ table.ptable{min-width:760px}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
           Pobierz CSV
         </button>
+        <button class="btn wide xl-btn" id="btnXl" type="button" hidden aria-haspopup="dialog" title="Osobna oferta w pliku Excel: ponumerowane produkty ze zdjęciami, danymi logistycznymi i formułami">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 12h8M8 16h8M12 12v6"/></svg>
+          Oferta w Excelu
+        </button>
         <div class="actions-sub">
           <button class="btn btn-ghost btn-sm" id="btnSaved" type="button">Zapisane oferty <span class="tnum" id="savedCount"></span></button>
           <button class="btn btn-ghost btn-sm btn-danger" id="btnClear" type="button">Wyczyść ofertę</button>
@@ -1763,6 +1771,21 @@ table.ptable{min-width:760px}
   </div>
 </dialog>
 
+<dialog id="xlDlg" aria-labelledby="xlTitle" aria-describedby="xlSub">
+  <div class="dlg glass xl-dlg">
+    <h3 id="xlTitle">Oferta w Excelu</h3>
+    <p class="prc-sub" id="xlSub"></p>
+    <div class="prc-opts xl-opts" role="radiogroup" aria-label="Zakres oferty w Excelu">
+      <label class="prc-opt" for="xlScopeOffer"><input type="radio" name="xlScope" id="xlScopeOffer" value="offer" aria-describedby="xlScopeOfferH"><b id="xlScopeOfferLbl">Pozycje oferty</b><small id="xlScopeOfferH"></small></label>
+      <label class="prc-opt" for="xlScopeAll"><input type="radio" name="xlScope" id="xlScopeAll" value="all" aria-describedby="xlScopeAllH"><b id="xlScopeAllLbl">Cały asortyment</b><small id="xlScopeAllH"></small></label>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn" id="xlCancel" type="button">Anuluj</button>
+      <button class="btn btn-primary" id="xlGo" type="button"><span class="lbl">Pobierz Excel</span></button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="previewDlg" aria-labelledby="pvTitle">
   <div class="preview-shell">
     <div class="preview-bar glass">
@@ -1782,6 +1805,7 @@ table.ptable{min-width:760px}
       <div class="dlg-actions">
         <button class="btn btn-sm" id="pvCopy" type="button">Kopiuj jako tekst</button>
         <button class="btn btn-sm pdf-btn" id="pvPdf" type="button" hidden><span class="lbl">Pobierz PDF</span></button>
+        <button class="btn btn-sm xl-btn" id="pvXl" type="button" hidden aria-haspopup="dialog" title="Osobna oferta w pliku Excel: ponumerowane produkty ze zdjęciami, danymi logistycznymi i formułami"><span class="lbl">Oferta w Excelu</span></button>
         <button class="btn btn-sm btn-primary" id="pvClose" type="button">Zamknij</button>
       </div>
     </div>
@@ -3535,7 +3559,7 @@ let downloads = null;
     const use = window.claude?.use;
     if (typeof use !== 'function') return;
     const dl = await Promise.race([ window.claude.use('downloads'), new Promise(r=>setTimeout(()=>r(null), 10000)) ]);
-    if (dl && typeof dl.save === 'function'){ downloads = dl; $('#btnCsv').hidden = false; $('#btnPdf').hidden = false; $('#pvPdf').hidden = false; $('#btnSave').classList.remove('wide'); try { syncExportBtn(); } catch(e){} try { prcSyncDl(); } catch(e){} }
+    if (dl && typeof dl.save === 'function'){ downloads = dl; $('#btnCsv').hidden = false; $('#btnPdf').hidden = false; $('#pvPdf').hidden = false; $('#btnSave').classList.remove('wide'); try { syncExportBtn(); } catch(e){} try { xlSyncDl(); } catch(e){} try { prcSyncDl(); } catch(e){} }
   } catch(e){ /* capability unavailable: keep the button hidden */ }
 })();
 $('#btnCsv').addEventListener('click', async ()=>{
@@ -6073,6 +6097,435 @@ document.addEventListener('click', e=>{
   });
 })();
 /* ==/priceList== */
+
+/* ==offerExcel== */
+/* ---------- "Oferta w Excelu": a second, separate way of sending an offer — an .xlsx workbook for the customer ----------
+   Scope: the offer lines, or the whole assortment (embedded + complete added products; quantities empty, prices from the
+   price list when automatic pricing has one for the offer currency). Language and offer type follow the offer; prices are
+   net per unit with the line and global discounts folded in (effPrice, as in the PDF). Sheets: Oferta/Offer (header block,
+   parties, numbered product table with packshots, logistics and live formulas), Warunki/Terms (TERMS, NAME = the customer),
+   Certyfikaty/Certificates (CERTS). Reuses loadExcelJs; packshots are converted to PNG through a canvas (Excel has no WebP). */
+const XL_TXT = {
+  pl:{sheet:'Oferta', sheetT:'Warunki', sheetC:'Certyfikaty', file:'asortyment', company:'Firma', scope:'Zakres',
+    scopeOffer:n=>`Pozycje oferty (${n})`, scopeAll:n=>`Cały asortyment (${n} ${plN(n,'produkt','produkty','produktów')})`,
+    noPhoto:'brak zdjęcia', total:'RAZEM', page:'Strona &P z &N',
+    cols:{no:'Lp.', img:'Zdjęcie', id:'ID', ean:'EAN', name:'Nazwa produktu', line:'Linia', weight:'Gramatura (g)', pack:'Opakowanie',
+      upc:'Szt./ karton', cpl:'Kartony/ warstwa', lpp:'Warstwy/ paleta', cpp:'Kartony/ paleta', upp:'Szt./ paleta', dims:'Wymiary kartonu (dł.×szer.×wys.) mm',
+      height:'Wys. palety (m)', shelf:'Termin przydatności (dni)', pick:'Min. termin przydatności przy odbiorze (dni)',
+      price:c=>`Cena netto/szt. (${c})`, valCtn:c=>`Wartość netto za karton (${c})`, qtyC:'Ilość (kart.)', qtyU:'Ilość (szt.)', pal:'Palety', value:c=>`Wartość netto (${c})`},
+    hint:'Ceny i ilości (kartony) można zmieniać — sztuki, palety i wartości przeliczą się automatycznie.',
+    hintAll:'Wpisz liczbę kartonów w kolumnie „Ilość (kart.)” — sztuki, palety i wartości przeliczą się automatycznie.',
+    certCols:['Standard','Wydanie','Wynik','Nr certyfikatu','Site Code / COID','Ważny do','Jednostka certyfikująca','Zakres certyfikacji']},
+  en:{sheet:'Offer', sheetT:'Terms', sheetC:'Certificates', file:'assortment', company:'Company', scope:'Scope',
+    scopeOffer:n=>`Offer items (${n})`, scopeAll:n=>`Full assortment (${n} ${n===1?'product':'products'})`,
+    noPhoto:'no photo', total:'TOTAL', page:'Page &P of &N',
+    cols:{no:'No.', img:'Photo', id:'ID', ean:'EAN', name:'Product', line:'Line', weight:'Weight (g)', pack:'Packaging',
+      upc:'Units/ carton', cpl:'Cartons/ layer', lpp:'Layers/ pallet', cpp:'Cartons/ pallet', upp:'Units/ pallet', dims:'Carton dimensions (L×W×H) mm',
+      height:'Pallet height (m)', shelf:'Shelf life (days)', pick:'Min. shelf life at pick-up (days)',
+      price:c=>`Net price/unit (${c})`, valCtn:c=>`Net value per carton (${c})`, qtyC:'Quantity (cartons)', qtyU:'Quantity (units)', pal:'Pallets', value:c=>`Net value (${c})`},
+    hint:'Prices and quantities (cartons) can be changed — units, pallets and values recalculate automatically.',
+    hintAll:'Enter the number of cartons in the “Quantity (cartons)” column — units, pallets and values recalculate automatically.',
+    certCols:['Standard','Edition','Result','Certificate no.','Site Code / COID','Valid until','Certification body','Scope of certification']}
+};
+const XL_COLS = [
+  {k:'no', w:5}, {k:'img', w:8}, {k:'id', w:7.5}, {k:'ean', w:15}, {k:'name', w:27}, {k:'line', w:15}, {k:'weight', w:8.5}, {k:'pack', w:19},
+  {k:'upc', w:7.5}, {k:'cpl', w:8.5}, {k:'lpp', w:8}, {k:'cpp', w:8}, {k:'upp', w:8}, {k:'dims', w:13}, {k:'height', w:8}, {k:'shelf', w:9.5},
+  {k:'pick', w:11.5}, {k:'price', w:11}, {k:'valCtn', w:12}, {k:'qtyC', w:9.5}, {k:'qtyU', w:9.5}, {k:'pal', w:8}, {k:'value', w:13}
+];
+const XL_COL = Object.fromEntries(XL_COLS.map((c,i)=>[c.k, i+1]));
+const XLC = {RED:'FFE11339', INK:'FF130F10', INK2:'FF5E5552', INK3:'FF8A7F79', CREAM:'FFF6EAD8', TINT:'FFFBF6EF', LINE:'FFE8DDD0', WHITE:'FFFFFFFF', GOOD:'FF1F6B3A'};
+const xlFill = argb => ({type:'pattern', pattern:'solid', fgColor:{argb}});
+const xlFont = o => Object.assign({name:'Calibri', size:10, color:{argb:XLC.INK}}, o || {});
+const xlHF = s => String(s || '').replace(/&/g, '&&');
+const XL_EMU = 9525;
+const xlColPx = w => Math.trunc(w*7 + 5);
+/* rough number of lines of wrapped text in a cell w width units wide (Excel does not size merged rows itself) */
+const xlLines = (s, w, k) => String(s ?? '').split('\n').reduce((n, t)=>n + Math.max(1, Math.ceil(t.length / Math.max(1, w*(k || 1.1)))), 0);
+/* image → PNG (downscaled to fit maxW × maxH, aspect kept); same-origin files or data URLs, so the canvas stays readable */
+const xlPngCache = new Map();
+function xlPng(src, maxW, maxH){
+  if (!src) return Promise.resolve(null);
+  const key = maxW + 'x' + maxH + '|' + src;
+  if (xlPngCache.has(key)) return xlPngCache.get(key);
+  const pr = new Promise(res=>{
+    const im = new Image();
+    const t = setTimeout(()=>res(null), 10000);
+    im.onload = ()=>{
+      clearTimeout(t);
+      try {
+        const nw = im.naturalWidth, nh = im.naturalHeight;
+        if (!nw || !nh) return res(null);
+        const k = Math.min(1, maxW/nw, maxH/nh), w = Math.max(1, Math.round(nw*k)), h = Math.max(1, Math.round(nh*k));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h);
+        res({data:c.toDataURL('image/png'), w, h});
+      } catch(e){ res(null); }
+    };
+    im.onerror = ()=>{ clearTimeout(t); res(null); };
+    im.src = src;
+  });
+  xlPngCache.set(key, pr);
+  pr.then(v=>{ if (!v) xlPngCache.delete(key); });
+  return pr;
+}
+/* the products of the workbook: offer lines, or the assortment (draft added products left out) */
+function xlRows(scope){
+  if (scope==='all'){
+    const ci = p => { const i = CAT_ORDER.indexOf(p.category); return i<0 ? 99 : i; };
+    const auto = !!(offer.autoPrice && prcCur()), gd = offer.globalDiscount || 0;
+    return PRODUCTS.filter(p=>!(p._custom==='new' && p._draft)).sort((a,b)=>ci(a)-ci(b) || a.id.localeCompare(b.id,'en',{numeric:true})).map(p=>{
+      const L = p._log || {};
+      let price = null;
+      /* a line newly priced from the list gets the list's default discount; the offer's global discount applies as in effPrice */
+      if (auto){ const v = prcPrice(p.id); if (v!=null) price = Math.round(v*(1-(prcDisc(p.id) || 0)/100)*(1-gd/100)*100)/100; }
+      return {p, L, upc:L.unitsPerCarton || null, price, cartons:null};
+    });
+  }
+  return offer.items.map(it=>{ const p = prodOf(it.id); return {p, L:p._log || {}, upc:it.upc || null, price:effPrice(it), cartons:cartonsOf(it)}; });
+}
+function xlFilename(scope){
+  const lg = docLang(), D = I18N[lg], who = scope==='all' ? XL_TXT[lg].file : (cv('client') ? slug(cv('client')) : '');
+  return `${D.file}_${who ? who + '_' : ''}${offer.meta.date || isoDate(new Date())}${isPL() ? D.fileSuffixPL : ''}.xlsx`;
+}
+/* "1,85 m" → 1.85 (metres) */
+function xlMetres(v){
+  if (typeof v==='number') return v;
+  const mm = String(v || '').match(/(\d+(?:[.,]\d+)?)\s*(mm|cm|m)?\b/i);
+  if (!mm) return null;
+  const n = Number(mm[1].replace(',', '.')), u = (mm[2] || 'm').toLowerCase();
+  return isFinite(n) ? Math.round(n*(u==='mm' ? .001 : u==='cm' ? .01 : 1)*1000)/1000 : null;
+}
+async function xlBuildOffer(ExcelJS, scope){
+  const c = docCtx(), {lg, D, F, T, m, cur} = c, X = XL_TXT[lg], H = X.cols, all = scope==='all', now = new Date();
+  const rows = xlRows(scope), N = XL_COLS.length, CL = k => xlColL(XL_COL[k]);
+  const wb = new ExcelJS.Workbook();
+  wb.creator = COMPANY.name; wb.lastModifiedBy = 'GaliCrisp — kreator oferty'; wb.created = now; wb.modified = now;
+  wb.title = `${docTitle(lg)} ${c.no}`; wb.subject = cv('client') || (all ? X.scopeAll(rows.length) : ''); wb.company = COMPANY.name;
+  wb.calcProperties.fullCalcOnLoad = true;
+  const foot = `&L&8${xlHF(COMPANY.name)} · GaliCrisp&C&8${xlHF(docTitle(lg))} · ${xlHF(c.no)}&R&8${X.page}`;
+  const page = () => ({paperSize:9, orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0, horizontalCentered:true,
+    margins:{left:0.25, right:0.25, top:0.4, bottom:0.55, header:0.2, footer:0.25}});
+  const sheet = (name, tab) => wb.addWorksheet(name, {properties:{tabColor:{argb:tab}, defaultRowHeight:15}, pageSetup:page(), headerFooter:{oddFooter:foot, evenFooter:foot, firstFooter:foot}});
+  const [logo, thumbs] = await Promise.all([
+    xlPng('img/logo.png', 240, 120),
+    mapLimit(rows, 6, x => xlPng(x.p._pack || x.p._web || null, 120, 140))
+  ]);
+
+  /* ---- sheet 1: the offer ---- */
+  const ws = sheet(X.sheet, XLC.RED);
+  ws.columns = XL_COLS.map(k=>({key:k.k, width:k.w}));
+  const span = (r, c0, c1, v, font, align, fill) => {
+    if (c1 > c0) ws.mergeCells(r, c0, r, c1);
+    const cell = ws.getCell(r, c0); cell.value = v; cell.font = xlFont(font); cell.alignment = Object.assign({vertical:'middle', wrapText:true}, align || {});
+    if (fill) cell.fill = xlFill(fill);
+    return cell;
+  };
+  /* title, number and dates, red rule */
+  ws.getRow(1).height = 30; ws.getRow(2).height = 20; ws.getRow(3).height = 4; ws.getRow(4).height = 10;
+  span(1, 4, N, docTitle(lg), {size:18, bold:true}, {horizontal:'left', vertical:'bottom', wrapText:false});
+  span(2, 4, N, [`${T.no} ${c.no}`, D.dated(F.date(m.date), F.date(m.validUntil)), c.pl ? D.plSub + (cv('brand') ? ': ' + cv('brand') : '') : '', all ? X.scopeAll(rows.length) : '']
+    .filter(Boolean).join(' · '), {size:10, color:{argb:XLC.INK2}}, {horizontal:'left', vertical:'top', wrapText:false});
+  for (let j=1; j<=N; j++) ws.getCell(3, j).fill = xlFill(XLC.RED);
+  if (logo){
+    try {
+      const id = wb.addImage({base64:logo.data, extension:'png'}), dh = 46, dw = Math.round(dh*logo.w/logo.h);
+      ws.addImage(id, {tl:{nativeCol:0, nativeColOff:4*XL_EMU, nativeRow:0, nativeRowOff:8*XL_EMU}, ext:{width:dw, height:dh}, editAs:'absolute'});
+    } catch(e){}
+  }
+  /* seller · customer · offer conditions */
+  const addr = custAddrLines();
+  const blocks = [
+    {l:[1,3], v:[4,6], head:T.seller, rows:[[X.company, COMPANY.name, true], [D.address, [...COMPANY.addressLines, T.country].join(', ')], [D.taxId, COMPANY.taxId], [D.phone, COMPANY.phone], [D.email, COMPANY.email]]},
+    {l:[8,9], v:[10,14], head:T.buyer, rows:[[X.company, cv('client') || '—', true], ...(cv('contact') ? [[D.contact, cv('contact')]] : []), ...(addr.length ? [[D.address, addr.join(', ')]] : []),
+      ...[['nip',D.cTaxId],['krs',D.cKrs],['email',D.email],['phone',D.phone]].filter(([k])=>cv(k)).map(([k,l])=>[l, cv(k)]), ...plRows(lg)]},
+    {l:[16,17], v:[18,N], head:T.cond, rows:[[D.offerType, D.otype[offer.type]], [T.no, c.no], [D.date, F.date(m.date)], [D.valid, F.date(m.validUntil)], [D.currency, cur],
+      ...(cv('terms') ? [[D.terms, cv('terms')]] : []), [X.scope, all ? X.scopeAll(rows.length) : X.scopeOffer(rows.length)]]}
+  ];
+  const wOf = ([a,b]) => XL_COLS.slice(a-1, b).reduce((s,k)=>s + k.w, 0);
+  const B0 = 5, nB = Math.max(...blocks.map(b=>b.rows.length));
+  ws.getRow(B0).height = 18;
+  blocks.forEach(b=>{
+    span(B0, b.l[0], b.v[1], String(b.head).toUpperCase(), {size:9, bold:true, color:{argb:XLC.RED}}, {horizontal:'left', vertical:'bottom', wrapText:false});
+    for (let j=b.l[0]; j<=b.v[1]; j++) ws.getCell(B0, j).border = {bottom:{style:'thin', color:{argb:XLC.INK}}};
+  });
+  for (let i=0; i<nB; i++){
+    const r = B0 + 1 + i;
+    let lines = 1;
+    blocks.forEach(b=>{
+      const row = b.rows[i];
+      if (row){
+        span(r, b.l[0], b.l[1], row[0], {size:9, color:{argb:XLC.INK2}}, {horizontal:'left', vertical:'top'});
+        span(r, b.v[0], b.v[1], row[1], {size:10, bold:!!row[2]}, {horizontal:'left', vertical:'top'});
+        lines = Math.max(lines, xlLines(row[0], wOf(b.l), 1.2), xlLines(row[1], wOf(b.v), row[2] ? 1 : 1.1));
+        for (let j=b.l[0]; j<=b.v[1]; j++) ws.getCell(r, j).border = {bottom:{style:'hair', color:{argb:XLC.LINE}}};
+      } else { ws.mergeCells(r, b.l[0], r, b.l[1]); ws.mergeCells(r, b.v[0], r, b.v[1]); }
+    });
+    ws.getRow(r).height = Math.max(15, lines*13 + 2);
+  }
+  ws.getRow(B0 + nB + 1).height = 12;
+  /* the numbered product table */
+  const hr = B0 + nB + 2, r0 = hr + 1, rN = hr + rows.length;
+  const hrow = ws.getRow(hr); hrow.height = 54;
+  XL_COLS.forEach((k, j)=>{
+    const cell = hrow.getCell(j+1), h = H[k.k];
+    cell.value = typeof h==='function' ? h(cur) : h;
+    cell.font = xlFont({size:9, bold:true, color:{argb:XLC.WHITE}});
+    cell.fill = xlFill(XLC.INK);
+    cell.alignment = {vertical:'middle', horizontal:['name','line','pack'].includes(k.k) ? 'left' : 'center', wrapText:true};
+    cell.border = {left:{style:'thin', color:{argb:'FF3A3234'}}, right:{style:'thin', color:{argb:'FF3A3234'}}};
+  });
+  const RH = 58, rowPx = RH*4/3, imgCol = XL_COL.img - 1, imgColPx = xlColPx(XL_COLS[imgCol].w);
+  const thin = {style:'thin', color:{argb:XLC.LINE}};
+  const LEFT = ['id','ean','name','line','pack'], MONEY = ['price','valCtn','value'];
+  let anyPrice = false;
+  rows.forEach((x, i)=>{
+    const r = r0 + i, row = ws.getRow(r), p = x.p, L = x.L, f = k => CL(k) + r;
+    const upc = x.upc, cpp = L.cartonsPerPallet || null, price = x.price, ctn = x.cartons;
+    if (price!=null) anyPrice = true;
+    const units = ctn!=null && upc ? ctn*upc : null;
+    const packRaw = String(L.packaging || '').trim();
+    const shelf = L.shelfLifeDays ? (L.shelfLifeNote ? `${L.shelfLifeDays} (${lg==='pl' ? D.shelfNote[L.shelfLifeNote] || L.shelfLifeNote : L.shelfLifeNote})` : L.shelfLifeDays) : null;
+    const fx = (formula, result) => result==null ? {formula} : {formula, result};
+    const v = {
+      no:i+1, img:thumbs[i] ? null : X.noPhoto, id:p.id, ean:p._ean || null, name:p._ghost ? D.unavail : p.name, line:p._line || null,
+      weight:typeof p.weight==='number' && p.weight>0 ? p.weight : null, pack:packRaw ? (lg==='pl' ? T.pack[packRaw] || packRaw : packRaw) : null,
+      upc, cpl:L.cartonsPerLayer || null, lpp:L.layersPerPallet || null, cpp, upp:L.unitsPerPallet || (upc && cpp ? upc*cpp : null),
+      dims:L.cartonDims ? dimsTxt(L.cartonDims).replace(/\s*mm\s*$/i, '') : null, height:L.palletHeight ? xlMetres(L.palletHeight) ?? String(L.palletHeight) : null,
+      shelf, pick:L.shelfLifePickupDays || null, price,
+      valCtn:fx(`IF(AND(ISNUMBER(${f('price')}),ISNUMBER(${f('upc')})),${f('price')}*${f('upc')},"")`, price!=null && upc ? price*upc : null),
+      qtyC:ctn,
+      qtyU:fx(`IF(AND(ISNUMBER(${f('qtyC')}),ISNUMBER(${f('upc')})),${f('qtyC')}*${f('upc')},"")`, units),
+      pal:fx(`IF(AND(ISNUMBER(${f('qtyC')}),N(${f('cpp')})>0),${f('qtyC')}/${f('cpp')},"")`, ctn!=null && cpp ? ctn/cpp : null),
+      value:fx(`IF(AND(ISNUMBER(${f('price')}),ISNUMBER(${f('qtyU')})),${f('price')}*${f('qtyU')},"")`, price!=null && units!=null ? price*units : null)
+    };
+    const fmt = {weight:'0', upc:'#,##0', cpl:'#,##0', lpp:'#,##0', cpp:'#,##0', upp:'#,##0', height:'0.00', shelf:'0', pick:'0', price:'#,##0.00', valCtn:'#,##0.00',
+      qtyC:ctn!=null && Math.abs(ctn - Math.round(ctn)) > 1e-9 ? '#,##0.00' : '#,##0', qtyU:'#,##0', pal:'0.00', value:'#,##0.00', ean:'@', id:'@'};
+    row.height = RH;
+    XL_COLS.forEach((k, j)=>{
+      const cell = row.getCell(j+1);
+      if (fmt[k.k]) cell.numFmt = fmt[k.k];
+      cell.value = v[k.k]==null || v[k.k]==='' ? null : v[k.k];
+      cell.font = xlFont(k.k==='name' ? {bold:true} : k.k==='img' ? {size:8, italic:true, color:{argb:XLC.INK3}} : k.k==='no' ? {bold:true, color:{argb:XLC.INK2}}
+        : k.k==='value' ? {bold:true} : k.k==='ean' || k.k==='id' ? {size:9} : null);
+      cell.alignment = {vertical:'middle', horizontal:LEFT.includes(k.k) ? 'left' : MONEY.includes(k.k) || ['qtyC','qtyU','pal'].includes(k.k) ? 'right' : 'center', wrapText:['name','line','pack','dims','img'].includes(k.k)};
+      cell.border = {top:thin, bottom:thin, left:thin, right:thin};
+      if (i % 2) cell.fill = xlFill(XLC.TINT);
+      if (k.k==='price' || k.k==='qtyC') cell.dataValidation = {type:'decimal', operator:'greaterThanOrEqual', allowBlank:true, formulae:[0], showErrorMessage:true, errorStyle:'stop',
+        errorTitle:H[k.k] instanceof Function ? H[k.k](cur) : H[k.k], error:lg==='pl' ? 'Wpisz liczbę ≥ 0' : 'Enter a number ≥ 0'};
+    });
+    const t = thumbs[i];
+    if (t){
+      try {
+        const id = wb.addImage({base64:t.data, extension:'png'});
+        let dh = 70, dw = dh*t.w/t.h;
+        if (dw > imgColPx - 8){ dw = imgColPx - 8; dh = dw*t.h/t.w; }
+        dw = Math.round(dw); dh = Math.round(dh);
+        ws.addImage(id, {tl:{nativeCol:imgCol, nativeColOff:Math.max(0, Math.round((imgColPx - dw)/2))*XL_EMU, nativeRow:r-1, nativeRowOff:Math.max(0, Math.round((rowPx - dh)/2))*XL_EMU},
+          ext:{width:dw, height:dh}, editAs:'oneCell'});
+      } catch(e){}
+    }
+  });
+  /* totals (formulas) */
+  const tr = rN + 1, trow = ws.getRow(tr);
+  trow.height = 22;
+  ws.mergeCells(tr, 1, tr, XL_COL.qtyC - 1);
+  const sum = k => {
+    const res = rows.reduce((s, x)=>{
+      const ctn = x.cartons, upc = x.upc, cpp = x.L.cartonsPerPallet || null;
+      const val = k==='qtyC' ? ctn : k==='qtyU' ? (ctn!=null && upc ? ctn*upc : null) : k==='pal' ? (ctn!=null && cpp ? ctn/cpp : null) : (ctn!=null && upc && x.price!=null ? x.price*ctn*upc : null);
+      return s + (val || 0);
+    }, 0);
+    return {formula:`SUM(${CL(k)}${r0}:${CL(k)}${rN})`, result:res};
+  };
+  for (let j=1; j<=N; j++){
+    const k = XL_COLS[j-1].k, cell = trow.getCell(j);
+    cell.fill = xlFill(XLC.CREAM);
+    cell.border = {top:{style:'medium', color:{argb:XLC.INK}}, bottom:{style:'thin', color:{argb:XLC.LINE}}};
+    if (['qtyC','qtyU','pal','value'].includes(k)){
+      cell.value = sum(k);
+      cell.numFmt = k==='qtyU' ? '#,##0' : k==='qtyC' && rows.every(x=>x.cartons==null || Math.abs(x.cartons - Math.round(x.cartons)) < 1e-9) ? '#,##0' : k==='value' ? '#,##0.00' : '0.00';
+      cell.font = xlFont({bold:true, size:k==='value' ? 11 : 10});
+      cell.alignment = {vertical:'middle', horizontal:'right'};
+    }
+  }
+  const tl = trow.getCell(1);
+  tl.value = `${X.total}${cur ? ' (' + cur + ')' : ''}`; tl.font = xlFont({bold:true, size:10}); tl.alignment = {vertical:'middle', horizontal:'right', indent:1};
+  /* notes and footnotes */
+  let r = tr + 2;
+  const W = XL_COLS.reduce((s,k)=>s + k.w, 0);
+  const note = (text, font, k) => { span(r, 1, N, text, font, {horizontal:'left', vertical:'top'}); ws.getRow(r).height = Math.max(15, xlLines(text, W, k || 1.15)*(font && font.size > 10 ? 15 : 13) + 3); r++; };
+  if (cv('notes')){
+    note(D.notes, {bold:true, size:10, color:{argb:XLC.RED}});
+    note(cv('notes'), {size:10});
+    r++;
+  }
+  note(D.footText, {size:9, italic:true, color:{argb:XLC.INK2}});
+  note(all ? X.hintAll : X.hint, {size:9, italic:true, color:{argb:XLC.INK2}});
+  if (!anyPrice) note(D.noPrices, {size:9, italic:true, color:{argb:XLC.INK2}});
+  if (c.pl) note(T.plPhoto, {size:9, italic:true, color:{argb:XLC.INK2}});
+  ws.autoFilter = {from:{row:hr, column:1}, to:{row:Math.max(r0, rN), column:N}};
+  ws.views = [{state:'frozen', xSplit:0, ySplit:hr, topLeftCell:`A${r0}`, activeCell:`${CL(all ? 'qtyC' : 'name')}${r0}`, showGridLines:false, zoomScale:90}];
+  ws.pageSetup.printTitlesRow = `${hr}:${hr}`;
+  ws.pageSetup.printArea = `A1:${xlColL(N)}${r - 1}`;
+
+  /* ---- sheet 2: commercial terms (English, NAME = the customer) ---- */
+  if (offer.withTerms!==false) xlTermsSheet(sheet(X.sheetT, XLC.INK), c);
+  /* ---- sheet 3: certificates ---- */
+  xlCertSheet(sheet(X.sheetC, 'FFE8C088'), c);
+  return {wb, filename:xlFilename(scope), count:rows.length};
+}
+function xlTermsSheet(ws, c){
+  const doc = termsDoc(), T = c.T, client = cv('client'), who = client || 'the Buyer';
+  /* as in the PDF appendix; "the Buyer" is capitalised where it starts a sentence */
+  const nm = s => String(s ?? '').replace(/\bNAME\b(\.?)/g, (x, dot, at, str) => (!client && (at===0 || /\.\s+$/.test(str.slice(0, at))) ? 'The Buyer' : who) + (dot && !/\.$/.test(who) ? '.' : ''));
+  const WD = [5, 40, 40, 30, 30], N = WD.length;
+  ws.columns = WD.map(w=>({width:w}));
+  const wOf = (a, b) => WD.slice(a-1, b).reduce((s,w)=>s + w, 0);
+  let r = 1;
+  const put = (c0, c1, v, font, align, fill, border) => {
+    if (c1 > c0) ws.mergeCells(r, c0, r, c1);
+    const cell = ws.getCell(r, c0); cell.value = v; cell.font = xlFont(font); cell.alignment = Object.assign({vertical:'top', horizontal:'left', wrapText:true}, align || {});
+    for (let j=c0; j<=c1; j++){ const x = ws.getCell(r, j); if (fill) x.fill = xlFill(fill); if (border) x.border = border; }
+    return cell;
+  };
+  const hgt = (h) => { ws.getRow(r).height = h; r++; };
+  put(1, N, T.termsHead.toUpperCase(), {size:9, bold:true, color:{argb:XLC.RED}}, {vertical:'bottom'}); hgt(18);
+  put(1, N, doc.title, {size:15, bold:true}, {vertical:'middle'}); hgt(26);
+  if (c.lg==='pl'){ const t = client ? T.termsParty(client) : T.termsPartyNone; put(1, N, t, {size:9, italic:true, color:{argb:XLC.INK2}}); hgt(16); }
+  for (let j=1; j<=N; j++) ws.getCell(r, j).fill = xlFill(XLC.RED);
+  hgt(4); hgt(8);
+  const thin = {style:'thin', color:{argb:XLC.LINE}}, box = {top:thin, bottom:thin, left:thin, right:thin};
+  const para = s => { const t = nm(s); put(1, N, t, {size:10}); hgt(Math.max(15, xlLines(t, wOf(1, N), 1.25)*13 + 4)); };
+  const li = x => { put(1, 1, `${x.n}.`, {size:10, bold:true, color:{argb:XLC.RED}}, {horizontal:'right', indent:0}); const t = nm(x.text); put(2, N, t, {size:10}); hgt(Math.max(15, xlLines(t, wOf(2, N), 1.25)*13 + 4)); };
+  /* spans: [[c0,c1], …] per table column */
+  const table = (cols, rowsT, spans, cellFont) => {
+    let lines = 1;
+    cols.forEach((h, i)=>{ const t = nm(h); put(spans[i][0], spans[i][1], t, {size:9, bold:true, color:{argb:XLC.WHITE}}, {vertical:'middle', horizontal:cellFont && i ? 'center' : 'left'}, XLC.INK); lines = Math.max(lines, xlLines(t, wOf(...spans[i]), 1)); });
+    hgt(Math.max(18, lines*12 + 6));
+    rowsT.forEach((row, ri)=>{
+      let ln = 1;
+      row.forEach((v, i)=>{ const t = nm(v); const f = cellFont ? cellFont(t, i) : (i ? null : {bold:true}); put(spans[i][0], spans[i][1], t, Object.assign({size:10}, f || {}), {vertical:'top', horizontal:cellFont && i ? 'center' : 'left'}, ri % 2 ? XLC.TINT : null, box); ln = Math.max(ln, xlLines(t, wOf(...spans[i]), 1.25)); });
+      hgt(Math.max(16, ln*13 + 4));
+    });
+  };
+  const yn = (t, i) => !i ? null : /^yes/i.test(t) ? {bold:true, color:{argb:XLC.GOOD}} : /^no/i.test(t) ? {color:{argb:XLC.INK3}} : null;
+  doc.sections.forEach(s=>{
+    put(1, N, s.heading, {size:12, bold:true}, {vertical:'bottom'}, null, {bottom:{style:'thin', color:{argb:XLC.INK}}}); hgt(22);
+    hgt(4);
+    if (s.kind==='costs'){
+      table(s.columns, s.rows, [[1,3],[4,4],[5,5]], yn);
+      (s.notes || []).forEach(p=>{ hgt(6); para(p); });
+    } else if (s.kind==='table') table(s.columns, s.rows, [[1,2],[3,5]]);
+    else if (s.kind==='list') s.items.forEach(li);
+    else if (s.kind==='packaging'){
+      (s.items || []).forEach(li);
+      if (s.intro){ hgt(4); para(s.intro); hgt(4); }
+      table(s.columns, s.rows, [[1,2],[3,3],[4,5]]);
+      hgt(6);
+      (s.itemsAfter || []).forEach(li);
+    } else (s.paras || []).forEach(para);
+    hgt(12);
+  });
+  ws.views = [{showGridLines:false, zoomScale:100}];
+  ws.pageSetup.printArea = `A1:${xlColL(N)}${r - 1}`;
+}
+function xlCertSheet(ws, c){
+  const {lg, T, F} = c, X = XL_TXT[lg];
+  const WD = [30, 24, 30, 15, 22, 13, 30, 60], N = WD.length;
+  ws.columns = WD.map(w=>({width:w}));
+  const parts = String(T.certFoot || '').split(' · ');
+  const after = s => { const i = String(s || '').indexOf(': '); const t = i<0 ? String(s || '') : s.slice(i + 2); return t.charAt(0).toUpperCase() + t.slice(1); };
+  const body = after(parts[1]), scope = after(parts[2]);
+  let r = 1;
+  const put = (c0, c1, v, font, align, fill, border) => {
+    if (c1 > c0) ws.mergeCells(r, c0, r, c1);
+    const cell = ws.getCell(r, c0); cell.value = v; cell.font = xlFont(font); cell.alignment = Object.assign({vertical:'top', horizontal:'left', wrapText:true}, align || {});
+    for (let j=c0; j<=c1; j++){ const x = ws.getCell(r, j); if (fill) x.fill = xlFill(fill); if (border) x.border = border; }
+  };
+  put(1, N, T.certHead, {size:15, bold:true}, {vertical:'middle'}); ws.getRow(r).height = 28; r++;
+  for (let j=1; j<=N; j++) ws.getCell(r, j).fill = xlFill(XLC.RED);
+  ws.getRow(r).height = 4; r++; ws.getRow(r).height = 10; r++;
+  X.certCols.forEach((h, i)=>put(i+1, i+1, h, {size:9, bold:true, color:{argb:XLC.WHITE}}, {vertical:'middle'}, XLC.INK));
+  ws.getRow(r).height = 30; r++;
+  const thin = {style:'thin', color:{argb:XLC.LINE}}, box = {top:thin, bottom:thin, left:thin, right:thin};
+  CERTS.forEach((x, i)=>{
+    const val = k => (x.rows.find(rw=>rw[0]===k) || [])[1];
+    const res = x.result[lg], lab = x.resultLabel[lg];
+    const site = val('siteCode') ? `${T.certLbl.siteCode}: ${val('siteCode')}` : val('coid') ? `${T.certLbl.coid}: ${val('coid')}` : '';
+    const vals = [x.name, x.edition[lg], /\d/.test(lab) ? `${res} · ${lab}` : `${lab}: ${res}`, val('certNo') || '', site, val('valid') ? F.date(val('valid')) : '', body, scope];
+    vals.forEach((v, j)=>put(j+1, j+1, v, {size:10, bold:j===0 || j===2}, null, i % 2 ? XLC.TINT : null, box));
+    ws.getRow(r).height = Math.max(18, Math.max(...vals.map((v, j)=>xlLines(v, WD[j])))*13 + 4); r++;
+  });
+  r++;
+  const foot = parts[0] ? `${parts[0]}.` : '';
+  if (foot){ put(1, N, foot, {size:9, italic:true, color:{argb:XLC.INK2}}); ws.getRow(r).height = 15; r++; }
+  ws.views = [{showGridLines:false, zoomScale:100}];
+  ws.pageSetup.printArea = `A1:${xlColL(N)}${r - 1}`;
+}
+
+/* ---- the dialog: scope choice, then build and save through the downloads capability ---- */
+let xlBusy = false;
+function xlLabel(txt){
+  const b = $('#xlGo'); if (!b) return;
+  const l = b.querySelector('.lbl');
+  if (!b.dataset.lbl) b.dataset.lbl = l.textContent;
+  l.textContent = txt || b.dataset.lbl;
+  b.disabled = !!txt; b.setAttribute('aria-busy', String(!!txt));
+  document.querySelectorAll('#xlDlg input[name="xlScope"]').forEach(i=>{ i.disabled = !!txt || (i.id==='xlScopeOffer' && !offer.items.length); });
+}
+function xlSyncDl(){
+  let dl = null; try { dl = downloads; } catch(e){}
+  ['btnXl','pvXl'].forEach(id=>{ const b = document.getElementById(id); if (b) b.hidden = !dl; });
+}
+function xlOpen(){
+  let dl = null; try { dl = downloads; } catch(e){}
+  if (!dl) return toast('Pobieranie plików jest niedostępne w tym widoku', true);
+  const n = offer.items.length, M = xlRows('all').length, cur = offer.meta.currency, lg = docLang();
+  const listN = offer.autoPrice && prcCur() ? prcCount(prcCur(), cur) : 0;
+  $('#xlScopeOfferLbl').textContent = `Pozycje oferty (${n})`;
+  $('#xlScopeAllLbl').textContent = `Cały asortyment (${M} ${plN(M,'produkt','produkty','produktów')})`;
+  $('#xlScopeOfferH').textContent = n ? 'Ilości, ceny netto (z rabatami) i wartości jak w ofercie' : 'Oferta jest pusta — dodaj produkty';
+  $('#xlScopeAllH').textContent = listN ? `Ilości puste · ceny z cennika (${cur}) · klient wpisuje liczbę kartonów` : 'Ilości i ceny puste — klient wpisuje liczbę kartonów';
+  $('#xlSub').textContent = `Numerowane produkty ze zdjęciami, danymi logistycznymi i formułami${offer.withTerms!==false ? ', warunki handlowe' : ''} i certyfikaty. Język: ${lg==='en' ? 'angielski' : 'polski'} · ${OTYPE_LBL[offer.type] || OTYPE_LBL.pg} · waluta ${cur}.`;
+  const o = $('#xlScopeOffer');
+  o.closest('.prc-opt').classList.toggle('off', !n);
+  if (!xlBusy){ o.disabled = !n; (n ? o : $('#xlScopeAll')).checked = true; }
+  try { const d = $('#xlDlg'); if (!d.open) d.showModal(); } catch(e){}
+  try { (xlBusy ? $('#xlCancel') : $('#xlGo')).focus(); } catch(e){}
+}
+async function xlExport(){
+  if (xlBusy) return;
+  let dl = null; try { dl = downloads; } catch(e){}
+  if (!dl) return toast('Pobieranie plików jest niedostępne w tym widoku', true);
+  const scope = $('#xlScopeAll').checked || !offer.items.length ? 'all' : 'offer';
+  xlBusy = true; xlLabel('Wczytuję moduł Excel…');
+  try {
+    let ExcelJS;
+    try { ExcelJS = await loadExcelJs(); } catch(e){ toast(XL_LIB_ERR, true); return; }
+    xlLabel('Przygotowuję Excel…');
+    const {wb, filename, count} = await xlBuildOffer(ExcelJS, scope);
+    const buf = await wb.xlsx.writeBuffer();
+    xlLabel('Zapisywanie…');
+    await dl.save({filename, data:new Blob([buf], {type:XLSX_MIME})});
+    try { $('#xlDlg').close(); } catch(e){}
+    toast(`Zapisano ${filename} (${count} ${plN(count,'produkt','produkty','produktów')})`);
+  } catch(err){
+    if (err && err.code==='declined'){ /* the viewer cancelled the save */ }
+    else if (err && ['unavailable','not_granted','capability_disabled','capability_removed','extension_not_enabled'].includes(err.code)){
+      try { $('#xlDlg').close(); } catch(e){}
+      ['btnXl','pvXl'].forEach(id=>{ const b = document.getElementById(id); if (b) b.hidden = true; });
+      toast('Pobieranie pliku Excel jest niedostępne w tym widoku', true);
+    }
+    else toast('Nie udało się przygotować pliku Excel: ' + (err && err.message || 'nieznany błąd'), true);
+  } finally { xlBusy = false; xlLabel(null); }
+}
+$('#btnXl').addEventListener('click', xlOpen);
+$('#pvXl').addEventListener('click', xlOpen);
+$('#xlGo').addEventListener('click', xlExport);
+$('#xlCancel').addEventListener('click', ()=>$('#xlDlg').close());
+$('#xlDlg').addEventListener('click', e=>{ if (e.target===e.currentTarget) e.currentTarget.close(); });
+xlSyncDl();
+/* ==/offerExcel== */
 
 /* ---------- init ---------- */
 /* products added in this browser render with the first paint; the shared ones arrive later (cpConnect) */
