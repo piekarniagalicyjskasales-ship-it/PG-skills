@@ -1956,6 +1956,10 @@ const TERMS_PL = {"pg":{"title":"WARUNKI HANDLOWE — MARKA GALICRISP","source":
 
 /* website photos (galicrisp.pl): secondary image in quick view */
 const IMG = {"PG01":"img/PG01.webp","PG03":"img/PG03.webp","PG04":"img/PG04.webp","PG05":"img/PG05.webp","PG06":"img/PG06.webp","PG07":"img/PG07.webp","PG10":"img/PG10.webp","PG11":"img/PG11.webp","PG13":"img/PG13.webp","PG14":"img/PG14.webp","PG15":"img/PG15.webp","PG16":"img/PG16.webp","PG17":"img/PG17.webp","PG18":"img/PG18.webp","PG19":"img/PG19.webp","PG20":"img/PG20.webp","PG21":"img/PG21.webp","PG22":"img/PG22.webp","PG23":"img/PG23.webp","PG24":"img/PG24.webp","PG26":"img/PG26.webp","PG28":"img/PG28.webp","PG29":"img/PG29.webp","PG30":"img/PG30.webp","PG31":"img/PG31.webp","PG32":"img/PG32.webp","PG33":"img/PG33.webp","PG34":"img/PG34.webp","PG35":"img/PG35.webp","PG36":"img/PG36.webp","PG37":"img/PG37.webp","PG38":"img/PG38.webp","PG39":"img/PG39.webp","PG40":"img/PG40.webp"};
+/* Polish-market packaging: shown in the board, documents and Excel when the offer language is PL (only while the product keeps its catalogue packshot) */
+const PACK_PL = {"PG06":"img/packs/pl/PG06.webp","PG07":"img/packs/pl/PG07.webp","PG11":"img/packs/pl/PG11.webp"};
+const packLang = () => { try { return offer.lang==='en' ? 'en' : 'pl'; } catch(e){ return 'pl'; } };
+const packOf = p => p && p._pack && packLang()==='pl' && PACK_PL[p.id] && p._pack==='img/packs/'+p.id+'.webp' ? PACK_PL[p.id] : (p ? p._pack : null);
 
 /* ---------- reference maps ---------- */
 const CAT_ORDER = ['CRISPBREAD','CRACKERS','SNACKS','SAVOURY BISCUITS'];
@@ -2776,9 +2780,9 @@ const brokenImg = new Set();
 const phHtml = p => `<span class="ph" role="img" aria-label="${esc(uiName(p))}">${ICONS[p._cat.key]}</span>`;
 function mediaHtml(p, eager, which){
   const web = which==='web' && p._web ? p._web : null;
-  const src = web || p._pack || p._web;
+  const pk = packOf(p), src = web || pk || p._web;
   if (!src || brokenImg.has(src)) return phHtml(p);
-  const isPack = !web && src===p._pack;
+  const isPack = !web && src===pk;
   return `<img class="${isPack?'pack':'web'}" data-pid="${p.id}" src="${esc(src)}" alt=""${esc(uiName(p))}" width="${isPack?170:320}" height="${isPack?290:320}" ${eager?'':'loading="lazy" '}decoding="async">`;
 }
 document.addEventListener('error', e=>{
@@ -3439,7 +3443,7 @@ function renderQv(dir){
   const d0 = $('#qvDlg'), fa = document.activeElement, keep = d0.contains(fa) ? (fa.id || '') : null;
   const n = qvIds.length;
   const showWeb = qvSrc==='web' && !!p._web;
-  const srcSwitch = p._web && p._pack ? `<div class="qv-src" role="group" aria-label="Zdjęcie produktu"><button type="button" id="qvSrcPack" data-qvsrc="pack" aria-pressed="${!showWeb}"><span class="sw-img"><img src="${p._pack}" alt="" width="34" height="58" decoding="async"></span>Katalog</button><button type="button" id="qvSrcWeb" data-qvsrc="web" aria-pressed="${showWeb}"><span class="sw-img web"><img src="${p._web}" alt="" width="64" height="40" decoding="async"></span>galicrisp.pl</button></div>` : '';
+  const srcSwitch = p._web && p._pack ? `<div class="qv-src" role="group" aria-label="Zdjęcie produktu"><button type="button" id="qvSrcPack" data-qvsrc="pack" aria-pressed="${!showWeb}"><span class="sw-img"><img src="${packOf(p)}" alt="" width="34" height="58" decoding="async"></span>Katalog</button><button type="button" id="qvSrcWeb" data-qvsrc="web" aria-pressed="${showWeb}"><span class="sw-img web"><img src="${p._web}" alt="" width="64" height="40" decoding="async"></span>galicrisp.pl</button></div>` : '';
   $('#qvMedia').innerHTML = `<div class="qv-img">${mediaHtml(p, true, showWeb?'web':'pack')}</div><span class="badges">${badges(p)}</span>${srcSwitch}
     <div class="qv-nav"><button type="button" class="icon-btn" id="qvPrev" data-qvnav="-1" aria-label="Poprzedni produkt"${n<2?' disabled':''}>${SVG_LEFT}</button><span class="qv-pos">${qvIdx+1} / ${n}</span><button type="button" class="icon-btn" id="qvNext" data-qvnav="1" aria-label="Następny produkt"${n<2?' disabled':''}>${SVG_RIGHT}</button></div>`;
   const qd = $('#qvDlg');
@@ -3664,7 +3668,7 @@ function docCtx(){
   return {lg, en:lg==='en', D, F, T:D.tp, m:offer.meta, cur:offer.meta.currency, t:totals(), pl:isPL(), tpl:tplOf(), lines, no:offerNo()};
 }
 /* product photo for documents: packshot (or the uploaded photo of an added product), else a category icon; plain <img> sized by max-width/max-height (html2canvas has no object-fit) */
-const docSrc = p => { const s = p._pack || p._web; return s && !brokenImg.has(s) ? s : null; };
+const docSrc = p => { const s = packOf(p) || p._web; return s && !brokenImg.has(s) ? s : null; };
 function docPh(p, onRed){ const col = onRed ? '#F6EAD8' : '#B08A60'; return `<span class="d-ph" role="img" aria-label="${esc(p.name)}">${(ICONS[p._cat && p._cat.key] || ICONS.crisp).replace(/currentColor/g, col)}</span>`; }
 function docImg(p, onRed){ const s = docSrc(p); return s ? `<img data-dpid="${esc(p.id)}"${onRed?' data-dred="1"':''} src="${esc(s)}" alt="${esc(p._ghost ? '' : p.name)}" decoding="async">` : docPh(p, onRed); }
 document.addEventListener('error', e=>{
@@ -5757,7 +5761,7 @@ async function prcBuildWorkbook(ExcelJS){
     cell.alignment = {vertical:'middle', horizontal: ['img','id','ean','name','cat','line','note'].includes(c.k) ? 'left' : 'center', wrapText:true};
     cell.border = {bottom:{style:'medium', color:{argb:RED}}};
   });
-  const thumbs = await mapLimit(rows, 6, p => prcThumb(p._pack || p._web || null));
+  const thumbs = await mapLimit(rows, 6, p => prcThumb(packOf(p) || p._web || null));
   rows.forEach((p, i)=>{
     const r = 3 + i, row = ws.getRow(r), L = p._log || {}, e = list && list.prices[p.id];
     const line = offer.items.find(it=>it.id===p.id);
@@ -6286,7 +6290,7 @@ async function xlBuildOffer(ExcelJS, scope){
   const sheet = (name, tab) => wb.addWorksheet(name, {properties:{tabColor:{argb:tab}, defaultRowHeight:15}, pageSetup:page(), headerFooter:{oddFooter:foot, evenFooter:foot, firstFooter:foot}});
   const [logo, thumbs] = await Promise.all([
     xlPng('img/logo.png', 240, 120),
-    mapLimit(rows, 6, x => xlPng(x.p._pack || x.p._web || null, 300, 400))
+    mapLimit(rows, 6, x => xlPng(packOf(x.p) || x.p._web || null, 300, 400))
   ]);
 
   /* ---- sheet 1: the offer ---- */
