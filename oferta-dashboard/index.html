@@ -1917,7 +1917,7 @@ table.ptable{min-width:760px}
       </section>
       <section class="wz-pane" data-pane="3" aria-labelledby="wzH3" hidden>
         <h4 id="wzH3" tabindex="-1">Krok 4 · Opis i podsumowanie</h4>
-        <div class="fld"><label for="wzDesc">Opis do ofert (EN)</label><textarea class="inp" id="wzDesc" rows="3" maxlength="1200" lang="en" placeholder="e.g. Six generous slices, loaded with seeds and baked for an even, clean crunch."></textarea><span class="fhint">Pojawia się w ofertach po angielsku (podgląd, tekst).</span></div>
+        <div class="fld" hidden><label for="wzDesc">Opis do ofert (EN)</label><textarea class="inp" id="wzDesc" rows="3" maxlength="1200" lang="en" placeholder="e.g. Six generous slices, loaded with seeds and baked for an even, clean crunch."></textarea><span class="fhint">Pojawia się w ofertach po angielsku (podgląd, tekst).</span></div>
         <div class="fld"><span id="wzClaimsL">Oświadczenia (claims)</span><div class="wz-claims" id="wzClaims" role="group" aria-labelledby="wzClaimsL"></div>
           <div class="wz-claim-add"><label for="wzClaimNew" class="sr-only">Własne oświadczenie</label><input class="inp" id="wzClaimNew" maxlength="80" lang="en" autocomplete="off" placeholder="Własne, np. No palm oil"><button class="btn btn-sm" id="wzClaimAdd" type="button">Dodaj</button></div></div>
         <div class="wz-sum">
@@ -2012,7 +2012,8 @@ const SEG_PL = {'CHEESE BOARD CRACKERS':'Krakersy do deski serów', 'BAKERY DIP'
   'LAYERED CHEESE CRISP SNACK':'Listkowa przekąska serowa', 'CHEESE STICK PASTRY':'Paluszki serowe z ciasta', 'SAVOURY CHEESE PASTRY SNACKS':'Wytrawne przekąski serowe z ciasta'};
 const LINES_PL_UI = {'Deli Classic Crackers':'Krakersy Deli Classic', 'Deli Seeded Crackers':'Krakersy Deli z ziarnami', 'Dip Focaccia Cheese':'Dip Focaccia serowe'};
 /* the description of a product in the document language: English catalogue text, or its Polish translation (an added product's own English text is left out of Polish documents) */
-const docDesc = (p, lg) => { const d = p && p._k && p._k.description ? p._k.description : ''; return !d ? '' : (lg || docLang())==='en' ? d : DESC_PL[String(d).trim()] || ''; };
+/* product descriptions are not shown in offers (removed on request: the catalogue line texts did not fit every product) */
+const docDesc = () => '';
 /* builder UI: product, line and segment names follow the offer language (Polish names when PL, the official English ones when EN) */
 const uiPL = () => docLang()==='pl';
 const uiName = p => p._ghost ? p.name : docName(p);
@@ -3400,7 +3401,6 @@ function qvCatalogueHtml(p){
   const pl = uiPL(), dPL = p._custom==='new' ? '' : docDesc(p, 'pl');
   const pack = L.packaging ? (pl ? esc(trPL(I18N.pl.tp.pack, L.packaging)) : `<span lang="en">${esc(L.packaging)}</span>`) : null;
   return `${facts.length?`<dl class="qv-dl">${facts.join('')}</dl>`:''}
-    ${k.description ? `<div><div class="qv-k">${p._custom==='new'?'Opis do ofert (EN)':'Opis z katalogu'}</div><p class="qv-desc" lang="${pl && dPL ? 'pl' : 'en'}">${esc(pl && dPL ? dPL : k.description)}</p></div>` : ''}
     ${k.claims && k.claims.length ? `<div class="claims" lang="${pl ? 'pl' : 'en'}">${k.claims.map(c=>`<span class="claim">${esc(pl ? trPL(I18N.pl.tp.claims, c) : c)}</span>`).join('')}</div>` : ''}
     ${p._ean ? `<div class="ean-row"><span class="qv-k">EAN</span><span class="ean-big" id="qvEan">${p._ean}</span><button type="button" class="btn btn-sm" id="qvEanCopy" data-copyean="${p._ean}" aria-label="Kopiuj EAN ${p._ean}">Kopiuj</button></div>` : ''}
     <div><div class="qv-k" id="qvLogT">Logistyka i paletyzacja</div>
@@ -5175,7 +5175,7 @@ function wzSummary(){
   card.querySelectorAll('button').forEach(b=>{ b.tabIndex = -1; });
   const pv = $('#wzPreview'); pv.replaceChildren(card); pv.inert = true;
   const L = p._log;
-  const opt = [['opis (EN)', !!(p._k && p._k.description), 3, 'wzDesc'], ['opakowanie', !!L.packaging, 2, 'wzPack'], ['wymiary kartonu', !!L.cartonDims, 2, 'wzDL'],
+  const opt = [['opakowanie', !!L.packaging, 2, 'wzPack'], ['wymiary kartonu', !!L.cartonDims, 2, 'wzDL'],
     ['termin przydatności', !!L.shelfLifeDays, 2, 'wzShelf'], ['wysokość palety', !!L.palletHeight, 2, 'wzPh']];
   const li = (ok, label, step, field, isOpt) => `<li class="${ok?'ok':'miss'}${isOpt?' opt':''}"><span class="st">${ok ? SVG_CHECK : isOpt ? '–' : '!'}</span><span>${esc(label)}${isOpt ? '<span class="fopt"> · opcjonalnie</span>' : ''}</span>${ok ? '' : `<button type="button" class="btn btn-sm btn-ghost go" data-goto="${step}" data-field="${field||''}">Uzupełnij</button>`}</li>`;
   $('#wzCheck').innerHTML = CHECKS.map(([k,l,s,f])=>li(!p._missing.includes(k), l, s, f)).join('') + opt.map(([l,ok,s,f])=>li(ok, l, s, f, true)).join('');
