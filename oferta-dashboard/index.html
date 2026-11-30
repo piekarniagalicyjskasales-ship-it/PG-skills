@@ -2669,7 +2669,15 @@ function exampleOffer(){
     {id:'PG27', price:null, mode:'kart', qty:26, upc:byId.PG27._upc, disc:0},
     {id:'PG36', price:null, mode:'kart', qty:30, upc:byId.PG36._upc, disc:0}
   ];
+  o.items.forEach(toSzt);
   return o;
+}
+/* quantities are entered in pieces only: a line given in cartons or pallets (older drafts, Excel import) becomes the same number of pieces */
+function toSzt(i){
+  if (!i || i.mode==='szt') return i;
+  const upc = Number(i.upc) || 0, cpp = (byId[i.id] && byId[i.id]._cpp) || 0, q = Number(i.qty) || 0;
+  i.qty = Math.max(0, Math.round(i.mode==='pal' ? q*cpp*upc : q*upc)); i.mode = 'szt'; delete i.src;
+  return i;
 }
 function sanitizeOffer(o){
   const base = newOffer();
@@ -2689,6 +2697,7 @@ function sanitizeOffer(o){
     ...(i.priceSrc==='list' || i.priceSrc==='manual' ? {priceSrc:i.priceSrc} : {}),
     ...(i.src && ['kart','szt','pal'].includes(i.src.mode) && Number(i.src.qty)>=0 && (i.src.mode!=='pal' || palOk(i.id)) ? {src:{mode:i.src.mode, qty:Number(i.src.qty)}} : {})
   })) : [];
+  items.forEach(toSzt);
   return {type: o.type==='pl' ? 'pl' : 'pg', lang: o.lang==='en' ? 'en' : 'pl', meta, items, globalDiscount:Number(o.globalDiscount)||0, isExample:!!o.isExample, savedId:o.savedId||null, tpl:['classic','katalog','premium'].includes(o.tpl) ? o.tpl : 'classic', withTerms:o.withTerms!==false, autoPrice:o.autoPrice===true};
 }
 let offer = sanitizeOffer(store.get(K_DRAFT)) || exampleOffer();
@@ -2920,10 +2929,9 @@ function itemHtml(it, i, n){
     </div>
     <div class="item-fields">
       <div class="fld"><label for="p-${p.id}" title="Cena netto za sztukę">Cena/szt.</label><input class="inp r" id="p-${p.id}" data-f="price" inputmode="decimal" placeholder="—" value="${it.price==null?'':esc(String(it.price).replace('.',','))}"><span class="psrc" id="ps-${p.id}">${gh?'':prcSrcHtml(it)}</span></div>
-      <div class="fld"><label for="q-${p.id}">Ilość (${kart?'kart.':pal?'pal.':'szt.'})</label><input class="inp r" id="q-${p.id}" data-f="qty" inputmode="${pal?'decimal':'numeric'}" autocomplete="off" placeholder="0" value="${it.qty?String(it.qty).replace('.',','):''}"></div>
+      <div class="fld"><label for="q-${p.id}">Ilość (szt.)</label><input class="inp r" id="q-${p.id}" data-f="qty" inputmode="numeric" autocomplete="off" placeholder="0" value="${it.qty?String(it.qty).replace('.',','):''}"></div>
       <div class="fld"><label for="d-${p.id}">Rabat %</label><input class="inp r" id="d-${p.id}" data-f="disc" inputmode="decimal" autocomplete="off" value="${it.disc?String(it.disc).replace('.',','):''}" placeholder="0"></div>
       <div class="fld"><label for="u-${p.id}" title="Sztuk w kartonie">Szt./karton</label><input class="inp r" id="u-${p.id}" data-f="upc" type="number" min="1" step="1" inputmode="numeric" value="${it.upc}"><button type="button" class="cat-fix" id="uf-${p.id}" data-upcfix title="Zastosuj wartość z katalogu: ${p._upc} szt. w kartonie"${it.upc===p._upc||gh?' hidden':''}>katalog: ${p._upc}</button></div>
-      <div class="f-mode"><span id="ml-${p.id}" class="sr-only">Ilość podana w</span><div class="seg" role="group" aria-labelledby="ml-${p.id}"><button type="button" id="m-${p.id}-kart" data-mode="kart" aria-pressed="${kart}">kartony</button><button type="button" id="m-${p.id}-szt" data-mode="szt" aria-pressed="${it.mode==='szt'}">sztuki</button><button type="button" id="m-${p.id}-pal" data-mode="pal" aria-pressed="${pal}"${p._cpp?'':' disabled'}>palety</button></div></div>
       <div class="item-calc units" id="un-${p.id}" aria-live="off"></div>
       <div class="lv-cell"><span class="lv-k">Wartość netto</span><span class="lv" id="lv-${p.id}">—</span></div>
     </div>
@@ -3138,7 +3146,7 @@ function afterAdd(ids, src){
 /* ---------- mutations ---------- */
 function addProducts(ids, srcEl){
   const added = [], src = ids.length===1 ? grab(srcEl) : null;
-  ids.forEach(id=>{ if(!inOffer(id) && byId[id]){ const it = {id,price:null,mode:'kart',qty:1,upc:byId[id]._upc,disc:0}; if (offer.autoPrice) prcApplyLine(it, true); offer.items.push(it); added.push(id); } });
+  ids.forEach(id=>{ if(!inOffer(id) && byId[id]){ const it = {id,price:null,mode:'szt',qty:byId[id]._upc||1,upc:byId[id]._upc,disc:0}; if (offer.autoPrice) prcApplyLine(it, true); offer.items.push(it); added.push(id); } });
   if (added.length){ persist(); renderItems(); renderProducts(); renderCatChips(); afterAdd(added, src); }
   return added.length;
 }
@@ -6099,12 +6107,12 @@ async function prcApply(){
         const it = offer.items.find(i=>i.id===e.p.id);
         if (it){
           if (!prcQtyChange(e)) return;
-          it.mode = e.yes.mode || it.mode; it.qty = e.yes.qty; delete it.src; qn++;
+          it.mode = e.yes.mode || it.mode; it.qty = e.yes.qty; delete it.src; toSzt(it); qn++;
           return;
         }
         if (!byId[e.p.id]) return;
         const ne = res.next[e.p.id];
-        offer.items.push({id:e.p.id, price:priceFor(e.p.id), priceSrc:'list', mode:e.yes.mode || 'kart', qty:e.yes.qty!=null ? e.yes.qty : 1, upc:e.p._upc, disc:ne && ne.disc ? ne.disc : 0});
+        offer.items.push(toSzt({id:e.p.id, price:priceFor(e.p.id), priceSrc:'list', mode:e.yes.mode || 'kart', qty:e.yes.qty!=null ? e.yes.qty : 1, upc:e.p._upc, disc:ne && ne.disc ? ne.disc : 0}));
         addedIds.push(e.p.id);
       });
       if (addedIds.length) parts.push(`dodane pozycje: ${addedIds.length}`);
