@@ -1,0 +1,399 @@
+{
+ "pg": {
+  "title": "WARUNKI HANDLOWE — MARKA GALICRISP",
+  "source": "Commercial_Terms_and_Conditions_Brand_GaliCrisp_24.11.docx (tłumaczenie na język polski)",
+  "sections": [
+   {
+    "heading": "1. Koszty i odpowiedzialność",
+    "kind": "costs",
+    "columns": [
+     "Rodzaj kosztu",
+     "Ponosi: NAME",
+     "Ponosi: Piekarnia Galicyjska"
+    ],
+    "rows": [
+     [
+      "Koszt audytów zlecanych przez Klienta",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt audytów zlecanych przez odbiorców Klienta",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt inspekcji zlecanych przez Klienta",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt badań wartości odżywczej produktów",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt dodatkowych certyfikatów wymaganych przez Klienta",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Pozostałe koszty analiz",
+      "Tak",
+      "Nie"
+     ]
+    ],
+    "notes": [
+     "Wszelkie dodatkowe koszty certyfikacji wymaganej przez Klienta, które nie zostały uwzględnione w pierwotnej ofercie, zostaną refakturowane na Klienta po określeniu łącznych kosztów, jakie poniesie Piekarnia Galicyjska, i przekazaniu ich Klientowi."
+    ]
+   },
+   {
+    "heading": "2. Specyfikacja produktu i opakowanie",
+    "kind": "paras",
+    "paras": [
+     "Produkty będą wytwarzane zgodnie ze specyfikacjami produktów uzgodnionymi i zatwierdzonymi na piśmie przez obie strony.",
+     "Klient odpowiada za sprawdzenie i zatwierdzenie ostatecznych specyfikacji produktów przed rozpoczęciem produkcji, w tym składu produktu, składników, alergenów, wartości odżywczej oraz innych informacji dotyczących produktu.",
+     "Wszelkie zmiany zatwierdzonej specyfikacji produktu, o które wnioskuje Klient, wymagają oceny technicznej i pisemnej zgody Producenta. Takie zmiany mogą wymagać zmienionej oferty cenowej i/lub zaktualizowanego harmonogramu produkcji.",
+     "Producent nie ponosi odpowiedzialności za jakiekolwiek skutki wynikające z nieprawidłowych lub niekompletnych informacji przekazanych lub zatwierdzonych przez Klienta, z zastrzeżeniem obowiązków nałożonych na Producenta przez obowiązujące przepisy prawa.",
+     "Klient odpowiada za zapewnienie, aby wszystkie informacje, deklaracje i oświadczenia przekazane na potrzeby opakowania produktu i projektu graficznego opakowania były zgodne z przepisami prawa obowiązującymi na rynku docelowym. Klient odpowiada również za sprawdzenie, czy opakowanie produktów, w tym jego materiały, oznakowanie i wszystkie informacje obowiązkowe, spełnia wymogi prawne obowiązujące w kraju przeznaczenia."
+    ]
+   },
+   {
+    "heading": "3. Ogólne warunki handlowe",
+    "kind": "table",
+    "columns": [
+     "Parametr",
+     "Warunki"
+    ],
+    "rows": [
+     [
+      "Waluta",
+      "EUR"
+     ],
+     [
+      "Incoterms",
+      "EXW, Jeżowe 560e; 37-430 Jeżowe, Polska"
+     ],
+     [
+      "Płatność",
+      "Przedpłata"
+     ],
+     [
+      "Koszty działań marketingowych zlecanych przez Klienta",
+      "Nie są uwzględnione w ofercie"
+     ],
+     [
+      "Minimalna wielkość zamówienia (MOQ)",
+      "4 palety na indeks produktu (na jeden smak). Termin pierwszego zamówienia zostanie uzgodniony z Producentem."
+     ],
+     [
+      "Wielkości zamówień w umowie ostatecznej",
+      "Do odrębnego uzgodnienia i pisemnego potwierdzenia przez obie strony."
+     ],
+     [
+      "Warunki zamówień",
+      "Produkty wytworzone zgodnie z zatwierdzonymi specyfikacjami i na podstawie zaakceptowanego Potwierdzenia Zamówienia (Order Confirmation Agreement) nie podlegają zwrotowi."
+     ],
+     [
+      "Koszty palet",
+      "Dostępne są dwie opcje: (1) wymiana palet zapewniana przez Klienta albo (2) zwrot kosztu palet w wysokości 16 EUR za paletę."
+     ],
+     [
+      "Sposób potwierdzenia oferty",
+      "Wiadomością e-mail oraz Potwierdzeniem Zamówienia (dokumentem określającym szczegółowe ustalenia)."
+     ]
+    ]
+   },
+   {
+    "heading": "4. Uwagi dodatkowe",
+    "kind": "paras",
+    "paras": [
+     "Ceny podane w niniejszej ofercie dotyczą wyłącznie konfiguracji produktu, specyfikacji opakowań i warunków opisanych w niniejszej ofercie. Wszelkie zmiany uzgodnionej konfiguracji produktu lub opakowania muszą zostać potwierdzone na piśmie przez obie strony przed ich wprowadzeniem."
+    ]
+   }
+  ]
+ },
+ "pl": {
+  "title": "DODATKOWE WARUNKI HANDLOWE — PRIVATE LABEL",
+  "source": "Commercial_Terms_and_Conditions_Private_Label_27.11.docx (tłumaczenie na język polski)",
+  "sections": [
+   {
+    "heading": "1. Koszty opakowań i odpowiedzialność",
+    "kind": "costs",
+    "columns": [
+     "Rodzaj kosztu",
+     "Ponosi: NAME",
+     "Ponosi: Piekarnia Galicyjska"
+    ],
+    "rows": [
+     [
+      "Koszt projektu etykiety",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt projektu folii",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt projektu kartonika jednostkowego",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt projektu kartonu zbiorczego (SRP – opakowanie zbiorcze/ekspozycyjne)",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt projektu wieczka kartonu",
+      "Nie – stosowane jest standardowe szare wieczko",
+      "Nie – stosowane jest standardowe szare wieczko"
+     ],
+     [
+      "Formy drukowe (kolory) do etykiet",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Formy drukowe (kolory) do folii",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Formy drukowe (kolory) do kartoników jednostkowych",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Formy drukowe (kolory) do kartonów zbiorczych",
+      "Tak (nie – jeśli stosowany jest standardowy karton zbiorczy Piekarni Galicyjskiej)",
+      "Nie"
+     ],
+     [
+      "Koszt wykrojników (etykiety/kartoniki jednostkowe/kartony zbiorcze – SRP)",
+      "Tak (nie – jeśli stosowane są istniejące wykrojniki Piekarni Galicyjskiej)",
+      "Nie"
+     ],
+     [
+      "Koszt gotowych etykiet/kartoników jednostkowych/kartonów zbiorczych zakupionych w drukarni",
+      "Nie",
+      "Tak"
+     ],
+     [
+      "Koszt folii transparentnej/zadrukowanej zużytej do produkcji",
+      "Nie",
+      "Tak"
+     ],
+     [
+      "Koszt audytów zlecanych przez Klienta",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt audytów zlecanych przez odbiorców Klienta",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt inspekcji zlecanych przez Klienta",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt badań wartości odżywczej produktów",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Pozostałe koszty analiz",
+      "Tak",
+      "Nie"
+     ],
+     [
+      "Koszt palet",
+      "Tak",
+      "Nie"
+     ]
+    ],
+    "notes": []
+   },
+   {
+    "heading": "2. Materiały opakowaniowe – zamawianie i zarządzanie zapasami",
+    "kind": "packaging",
+    "items": [
+     {
+      "n": 1,
+      "text": "Każdy zakup materiałów opakowaniowych Private Label musi zostać uzgodniony pomiędzy Producentem a Klientem."
+     },
+     {
+      "n": 2,
+      "text": "Składając zamówienia, Klient jest zobowiązany uwzględnić stany magazynowe materiałów opakowaniowych posiadanych przez Producenta."
+     }
+    ],
+    "intro": "Minimalne i maksymalne ilości materiałów opakowaniowych zamawianych w drukarni są następujące:",
+    "columns": [
+     "Rodzaj opakowania",
+     "Minimalna wielkość zamówienia w drukarni (do potwierdzenia z Klientem)",
+     "Maksymalna wielkość zamówienia"
+    ],
+    "rows": [
+     [
+      "Etykiety",
+      "20 000 szt. – na jeden smak",
+      "Maksymalnie ilość odpowiadająca trzem miesiącom szacowanej produkcji, jednak nie mniej niż 20 000 szt."
+     ],
+     [
+      "Karton zbiorczy",
+      "10 000 szt. (10 000 spodów i 10 000 wieczek)",
+      "Maksymalnie ilość odpowiadająca trzem miesiącom szacowanej produkcji, jednak nie mniej niż 10 000 szt."
+     ],
+     [
+      "Kartonik jednostkowy (na pojedynczy produkt)",
+      "20 000 szt. – na jeden smak",
+      "Maksymalnie ilość odpowiadająca trzem miesiącom szacowanej produkcji, jednak nie mniej niż 20 000 szt."
+     ],
+     [
+      "Folia zadrukowana",
+      "300 kg – na jeden smak",
+      "Maksymalnie ilość odpowiadająca trzem miesiącom szacowanej produkcji, jednak nie mniej niż 300 kg"
+     ]
+    ],
+    "itemsAfter": [
+     {
+      "n": 3,
+      "text": "Klient jest zobowiązany zużyć wyżej wymienione etykiety, folie, kartoniki jednostkowe i kartony zbiorcze w ciągu 12 miesięcy od daty ich zakupu przez Producenta."
+     },
+     {
+      "n": 4,
+      "text": "Jeżeli Klient nie zużyje materiałów opakowaniowych w ciągu 12 miesięcy, Klient będzie zobowiązany do zakupu wszystkich pozostałych niezużytych materiałów opakowaniowych po ich pierwotnej cenie zakupu i niniejszym upoważnia Piekarnię Galicyjską do wystawienia faktury za te materiały. Cena obejmuje wszystkie należne koszty transportu. Wszelkie dodatkowe koszty związane z utylizacją i transportem niezużytych materiałów opakowaniowych, jeżeli wystąpią, zostaną również doliczone do faktury wystawionej Klientowi. Termin płatności wynosi 14 dni od daty wystawienia faktury."
+     },
+     {
+      "n": 5,
+      "text": "Wszelkie kolejne zamówienia etykiet, folii, kartoników jednostkowych i kartonów zbiorczych podlegają tym samym warunkom. Wszystkie takie materiały opakowaniowe muszą zostać zużyte w ciągu 12 miesięcy od daty ich zakupu przez Producenta. Jeżeli po upływie tego okresu jakiekolwiek materiały pozostaną niezużyte, zastosowanie mają postanowienia pkt 4."
+     },
+     {
+      "n": 6,
+      "text": "Jeżeli Klient nie złoży zamówienia na dany produkt w ciągu 4 miesięcy od daty ostatniego zamówienia, Klient będzie zobowiązany do zakupu wszystkich pozostałych niezużytych materiałów opakowaniowych (etykiet, folii, kartoników jednostkowych i kartonów zbiorczych) przeznaczonych dla tego produktu po ich pierwotnej cenie zakupu i niniejszym upoważnia Piekarnię Galicyjską do wystawienia faktury za te materiały. Cena obejmuje wszystkie należne koszty transportu. Wszelkie dodatkowe koszty związane z utylizacją i transportem niezużytych materiałów opakowaniowych, jeżeli wystąpią, zostaną również doliczone do faktury wystawionej Klientowi. Termin płatności wynosi 14 dni od daty wystawienia faktury."
+     },
+     {
+      "n": 7,
+      "text": "W przypadku rozwiązania Umowy przez Producenta lub przez Klienta, skutkującego natychmiastowym zakończeniem współpracy, Klient będzie zobowiązany do zakupu wszystkich pozostałych niezużytych materiałów opakowaniowych (etykiet, folii, kartoników jednostkowych i kartonów zbiorczych) przeznaczonych dla jego produktów po ich pierwotnej cenie zakupu. Obowiązek ten dotyczy również materiałów opakowaniowych już zamówionych w drukarni, lecz jeszcze niedostarczonych Producentowi, pod warunkiem że zamówienia te zostały wcześniej zatwierdzone przez Klienta. Klient niniejszym upoważnia Piekarnię Galicyjską do wystawienia faktury za wszystkie takie materiały opakowaniowe. Cena obejmuje wszystkie należne koszty transportu. Wszelkie dodatkowe koszty związane z utylizacją i transportem niezużytych materiałów opakowaniowych, jeżeli wystąpią, zostaną również doliczone do faktury wystawionej Klientowi. Termin płatności wynosi 14 dni od daty wystawienia faktury."
+     }
+    ]
+   },
+   {
+    "heading": "3. Specyfikacja produktu",
+    "kind": "list",
+    "items": [
+     {
+      "n": 1,
+      "text": "Produkty będą wytwarzane zgodnie ze specyfikacjami produktów uzgodnionymi i zatwierdzonymi na piśmie przez obie strony."
+     },
+     {
+      "n": 2,
+      "text": "Klient odpowiada za sprawdzenie i zatwierdzenie ostatecznych specyfikacji produktów przed rozpoczęciem produkcji, w tym składu produktu, składników, alergenów, wartości odżywczej oraz innych informacji dotyczących produktu."
+     },
+     {
+      "n": 3,
+      "text": "Wszelkie zmiany zatwierdzonej specyfikacji produktu, o które wnioskuje Klient, wymagają oceny technicznej i pisemnej zgody Producenta. Takie zmiany mogą wymagać zmienionej oferty cenowej i/lub zaktualizowanego harmonogramu produkcji."
+     },
+     {
+      "n": 4,
+      "text": "Producent nie ponosi odpowiedzialności za jakiekolwiek skutki wynikające z nieprawidłowych lub niekompletnych informacji przekazanych lub zatwierdzonych przez Klienta."
+     }
+    ]
+   },
+   {
+    "heading": "4. Akceptacja projektu graficznego opakowania",
+    "kind": "list",
+    "items": [
+     {
+      "n": 1,
+      "text": "Klient odpowiada za dostarczenie i zatwierdzenie wszystkich projektów graficznych opakowań, w tym opisów produktów, tekstów, tłumaczeń, informacji o wartości odżywczej, wykazów składników, deklaracji dotyczących alergenów, kodów kreskowych oraz innych wymaganych prawem informacji umieszczanych na opakowaniu."
+     },
+     {
+      "n": 2,
+      "text": "Producent sprawdza i zatwierdza projekt graficzny opakowania pod względem technicznym i produkcyjnym przed drukiem i rozpoczęciem produkcji."
+     },
+     {
+      "n": 3,
+      "text": "Druk materiałów opakowaniowych i produkcja wyrobów nie rozpoczną się, dopóki ostateczny projekt graficzny nie zostanie zatwierdzony na piśmie przez obie strony."
+     },
+     {
+      "n": 4,
+      "text": "Wszelkie zmiany zatwierdzonego projektu graficznego, o które Klient wnioskuje po jego zatwierdzeniu, mogą powodować dodatkowe koszty oraz zmiany uzgodnionego harmonogramu produkcji. Wszelkie dodatkowe koszty związane z takimi zmianami ponosi Klient."
+     },
+     {
+      "n": 5,
+      "text": "Klient odpowiada za zapewnienie, aby wszystkie informacje, deklaracje i oświadczenia przekazane na potrzeby opakowania produktu i projektu graficznego opakowania były zgodne z przepisami prawa obowiązującymi na rynku docelowym. Klient odpowiada również za sprawdzenie, czy opakowanie produktów, w tym jego materiały, oznakowanie i wszystkie informacje obowiązkowe, spełnia wymogi prawne obowiązujące w kraju przeznaczenia."
+     }
+    ]
+   },
+   {
+    "heading": "5. Dostępność produktów i prawa handlowe",
+    "kind": "paras",
+    "paras": [
+     "Wyżej wymienione produkty stanowią ogólnodostępną ofertę handlową Piekarni Galicyjskiej i mogą być oferowane innym klientom pod ich własnymi markami, zarówno w kraju wskazanym przez Klienta, jak i w innych krajach. Wszelkie ustalenia dotyczące wyłączności lub ograniczeń sprzedaży produktów innym klientom muszą zostać uzgodnione odrębnie i potwierdzone na piśmie przez obie strony."
+    ]
+   },
+   {
+    "heading": "6. Ogólne warunki handlowe",
+    "kind": "table",
+    "columns": [
+     "Parametr",
+     "Warunki"
+    ],
+    "rows": [
+     [
+      "Waluta",
+      "EUR"
+     ],
+     [
+      "Incoterms",
+      "EXW, Jeżowe 560e; 37-430 Jeżowe, Polska"
+     ],
+     [
+      "Płatność",
+      "Przedpłata"
+     ],
+     [
+      "Koszty działań marketingowych zlecanych przez Klienta",
+      "Nie są uwzględnione w ofercie"
+     ],
+     [
+      "Minimalna wielkość zamówienia (MOQ)",
+      "4 palety na indeks produktu (na jeden smak). Termin pierwszego zamówienia zostanie uzgodniony z Producentem."
+     ],
+     [
+      "Wielkości zamówień w umowie ostatecznej",
+      "Do odrębnego uzgodnienia i pisemnego potwierdzenia przez obie strony."
+     ],
+     [
+      "Warunki zamówień",
+      "Produkty wytworzone zgodnie z zatwierdzonymi specyfikacjami i na podstawie zaakceptowanego Potwierdzenia Zamówienia (Order Confirmation Agreement) nie podlegają zwrotowi."
+     ],
+     [
+      "Koszty palet",
+      "Dostępne są dwie opcje: (1) wymiana palet zapewniana przez Klienta albo (2) zwrot kosztu palet w wysokości 16 EUR za paletę."
+     ],
+     [
+      "Sposób potwierdzenia oferty",
+      "Wiadomością e-mail oraz Potwierdzeniem Zamówienia (dokumentem określającym szczegółowe ustalenia)."
+     ]
+    ]
+   },
+   {
+    "heading": "7. Uwagi dodatkowe",
+    "kind": "list",
+    "items": [
+     {
+      "n": 1,
+      "text": "Ceny podane w niniejszej ofercie dotyczą wyłącznie konfiguracji produktu, specyfikacji opakowań i warunków opisanych w niniejszej ofercie. Wszelkie zmiany uzgodnionej konfiguracji produktu lub opakowania muszą zostać potwierdzone na piśmie przez obie strony przed ich wprowadzeniem."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1903,7 +1903,7 @@ table.ptable{min-width:760px}
         <div class="wz-copy"><label for="wzCopy">Kopiuj z produktu…</label><select class="inp" id="wzCopy"></select></div>
         <div class="wz-grid">
           <div class="fld c4"><label for="wzPack">Opakowanie</label><input class="inp" id="wzPack" list="wzPacks" maxlength="160" autocomplete="off" lang="en" placeholder="np. transparent foil and two labels"><datalist id="wzPacks"></datalist></div>
-          <div class="fld c2 cw"><label for="wzCt">Typ kartonu</label><select class="inp" id="wzCt"><option value="">—</option><option>1 - face</option><option>2 - face</option></select></div>
+          <div class="fld c2 cw"><label for="wzCt">Typ kartonu</label><select class="inp" id="wzCt"><option value="">—</option><option value="1 - face">jednostronny (1 - face)</option><option value="2 - face">dwustronny (2 - face)</option></select></div>
           <div class="fld c4"><span id="wzDimsL">Wymiary kartonu dł. × szer. × wys. (mm)</span><div class="wz-dims" role="group" aria-labelledby="wzDimsL" aria-describedby="wzDimsH"><input class="inp" id="wzDL" type="number" min="1" max="5000" step="1" inputmode="numeric" aria-label="Długość kartonu (mm)" placeholder="dł."><input class="inp" id="wzDW" type="number" min="1" max="5000" step="1" inputmode="numeric" aria-label="Szerokość kartonu (mm)" placeholder="szer."><input class="inp" id="wzDH" type="number" min="1" max="5000" step="1" inputmode="numeric" aria-label="Wysokość kartonu (mm)" placeholder="wys."></div><span class="fhint" id="wzDimsH" hidden></span></div>
           <div class="fld c2 cw"><label for="wzPh">Wysokość palety (m)</label><input class="inp r" id="wzPh" inputmode="decimal" autocomplete="off" placeholder="1,80" aria-describedby="wzPhH"><span class="fhint" id="wzPhH" hidden></span></div>
           <div class="fld c2"><label for="wzUpc">Szt./karton<span class="req" aria-hidden="true">*</span></label><input class="inp r" id="wzUpc" type="number" min="1" step="1" inputmode="numeric" aria-describedby="wzUpcH"><span class="fhint" id="wzUpcH" hidden></span></div>
@@ -1950,6 +1950,8 @@ const CERTS = [{"id":"brc","name":"BRCGS Global Standard Food Safety","edition":
 const COMPANY = {"name":"Piekarnia Galicyjska Sp. z o.o.","addressLines":["Jeżowe 560E","37-430 Jeżowe"],"taxId":"865 240 01 78","phone":"+48 15 300 03 50","email":"info@galicrisp.pl"};
 /* commercial terms (verbatim, English) from brand/terms/*.docx — also in brand/terms/terms.json; "NAME" = the customer */
 const TERMS = {"pg":{"title":"BRAND GALICIA: COMMERCIAL TERMS AND CONDITIONS","source":"Commercial_Terms_and_Conditions_Brand_GaliCrisp_24.11.docx","sections":[{"heading":"1. Costs and Responsibilities","kind":"costs","columns":["Kind of cost","Paid by: NAME","Paid by: Piekarnia Galicyjska"],"rows":[["Cost of audits requested by NAME","Yes","No"],["Cost of audits of NAME's customers","Yes","No"],["Cost of inspections requested by NAME","Yes","No"],["Cost of checking the nutritional values of products","Yes","No"],["Cost of additional certificates required by NAME","Yes","No"],["Other analytical costs","Yes","No"]],"notes":["Any additional certification costs required by NAME that have not been included in the original offer shall be re-invoiced to NAME after the total costs to be incurred by Piekarnia Galicyjska have been specified and communicated to NAME."]},{"heading":"2. Product Specification and Packaging","kind":"paras","paras":["Products shall be manufactured in accordance with the product specifications agreed upon and approved in writing by both parties.","NAME is responsible for reviewing and approving the final product specifications before the start of production, including product composition, ingredients, allergens, nutritional values and other product-related information.","Any changes to the approved product specification requested by NAME shall be subject to the Manufacturer's technical assessment and written approval. Such changes may require a revised price offer and/or an updated production schedule.","The Manufacturer shall not be responsible for any consequences resulting from incorrect or incomplete information provided or approved by NAME, subject to the responsibilities imposed on the Manufacturer by applicable law.","NAME shall be responsible for ensuring that all information, declarations and claims provided for the product packaging and packaging artwork comply with the applicable laws and regulations in the destination market. NAME shall also be responsible for verifying that the packaging for products, including its materials, labelling and all mandatory information, meets the legal requirements applicable in the destination country."]},{"heading":"3. General Commercial Conditions","kind":"table","columns":["Parameter","Conditions"],"rows":[["Currency","EUR"],["Incoterms","EXW, JEŻOWE 560e; 37-430 JEŻOWE, POLAND"],["Payment","Prepayment"],["Marketing costs requested by NAME","Not included in the offer"],["Minimum order quantities (MOQ)","4 pallets per product index (per flavour). The date of the first order shall be agreed upon with the Manufacturer."],["Order quantities in the final contract","To be agreed upon separately and confirmed in writing by both parties."],["Order conditions","Products manufactured in accordance with the approved specifications and confirmed Order Confirmation Agreement are non-returnable."],["Pallet costs","Two options are available: (1) pallet exchange provided by NAME; or (2) pallet reimbursement at EUR 16 per pallet."],["Offer confirmation method","By e-mail and Order Confirmation Agreement (a document specifying the detailed arrangements)."]]},{"heading":"4. Additional Notes","kind":"paras","paras":["The prices quoted in this offer apply exclusively to the product configuration, packaging specifications and conditions described in this offer. Any changes to the agreed product or packaging configuration must be confirmed in writing by both parties before implementation."]}]},"pl":{"title":"ADDITIONAL COMMERCIAL TERMS AND CONDITIONS – PRIVATE LABEL","source":"Commercial_Terms_and_Conditions_Private_Label_27.11.docx","sections":[{"heading":"1. Packaging Costs and Responsibilities","kind":"costs","columns":["Kind of cost","Paid by: NAME","Paid by: Piekarnia Galicyjska"],"rows":[["Cost of label design","Yes","No"],["Cost of foil design","Yes","No"],["Cost of cardboard box design","Yes","No"],["Cost of carton design (SRP)","Yes","No"],["Cost of lid carton design","No – standard grey lid is used","No – standard grey lid is used"],["Printing plate colours for labels","Yes","No"],["Printing plate colours for foils","Yes","No"],["Printing plate colours for cardboard boxes","Yes","No"],["Printing plate colours for cartons","Yes, or no if the Piekarnia Galicyjska standard carton box is used","No"],["Cost of punching dies (labels/cardboard boxes/cartons – SRP)","Yes, or no if the existing Piekarnia Galicyjska punching dies are used","No"],["Cost of ready-made labels/cardboard boxes/cartons purchased from the printing house","No","Yes"],["Cost of transparent/printed foil used for production","No","Yes"],["Cost of audits requested by NAME","Yes","No"],["Cost of audits of NAME's customers","Yes","No"],["Cost of inspections requested by NAME","Yes","No"],["Cost of checking the nutritional values of products","Yes","No"],["Other analytical costs","Yes","No"],["Cost of pallets","Yes","No"]],"notes":[]},{"heading":"2. Packaging Materials – Ordering and Stock Management","kind":"packaging","items":[{"n":1,"text":"Each purchase of Private Label packaging materials must be agreed upon between the Manufacturer and NAME."},{"n":2,"text":"When placing orders, NAME is obliged to take into account the stock levels of packaging materials held by the Manufacturer."}],"intro":"The minimum and maximum quantities of packaging materials ordered from the printing house are as follows:","columns":["Type of packaging","Minimum order quantity from the printing house (to be confirmed with NAME)","Maximum order quantity"],"rows":[["Labels","20,000 pcs – per one flavour","Maximum quantity corresponding to three months of estimated production, but not less than 20,000 pcs"],["Carton box","10,000 pcs (10,000 trays and 10,000 lids)","Maximum quantity corresponding to three months of estimated production, but not less than 10,000 pcs"],["Cardboard box (for single product)","20,000 pcs – per one flavour","Maximum quantity corresponding to three months of estimated production, but not less than 20,000 pcs"],["Printed foil","300 kg – per one flavour","Maximum quantity corresponding to three months of estimated production, but not less than 300 kg"]],"itemsAfter":[{"n":3,"text":"NAME is obliged to use the above-mentioned labels, foils, cardboard boxes and cartons within 12 months from the date of their purchase by the Manufacturer."},{"n":4,"text":"If NAME fails to use the packaging materials within 12 months, NAME shall be obliged to purchase all remaining unused packaging materials at their original purchase price and hereby authorises Piekarnia Galicyjska to issue an invoice for such materials. The price shall include all applicable transportation costs. Any additional costs related to the disposal and transportation of unused packaging materials, where applicable, shall also be added to the invoice issued to NAME. The payment term shall be 14 days from the invoice date."},{"n":5,"text":"Any subsequent orders of labels, foils, cardboard boxes and cartons shall be subject to the same conditions. All such packaging materials must be used within 12 months from the date of their purchase by the Manufacturer. If any materials remain unused after this period, the provisions set out in point 4 shall apply."},{"n":6,"text":"If NAME fails to place an order for a particular product within 4 months from the date of the last order, NAME shall be obliged to purchase all remaining unused packaging materials (labels, foils, cardboard boxes and cartons) dedicated to that product at their original purchase price and hereby authorises Piekarnia Galicyjska to issue an invoice for such materials. The price shall include all applicable transportation costs. Any additional costs related to the disposal and transportation of unused packaging materials, where applicable, shall also be added to the invoice issued to NAME. The payment term shall be 14 days from the invoice date."},{"n":7,"text":"In the event of termination of the Agreement by either the Manufacturer or NAME, resulting in the immediate termination of cooperation, NAME shall be obliged to purchase all remaining unused packaging materials (labels, foils, cardboard boxes and cartons) dedicated to its products at their original purchase price. This obligation also applies to packaging materials already ordered from the printing house but not yet delivered to the Manufacturer, provided that such orders were previously approved by NAME. NAME hereby authorises Piekarnia Galicyjska to issue an invoice for all such packaging materials. The price shall include all applicable transportation costs. Any additional costs related to the disposal and transportation of unused packaging materials, where applicable, shall also be added to the invoice issued to NAME. The payment term shall be 14 days from the invoice date."}]},{"heading":"3. Product Specification","kind":"list","items":[{"n":1,"text":"Products shall be manufactured in accordance with the product specifications agreed upon and approved in writing by both parties."},{"n":2,"text":"NAME is responsible for reviewing and approving the final product specifications before the start of production, including product composition, ingredients, allergens, nutritional values and other product-related information."},{"n":3,"text":"Any changes to the approved product specification requested by NAME shall be subject to the Manufacturer's technical assessment and written approval. Such changes may require a revised price offer and/or an updated production schedule."},{"n":4,"text":"The Manufacturer shall not be responsible for any consequences resulting from incorrect or incomplete information provided or approved by NAME."}]},{"heading":"4. Packaging Artwork Approval","kind":"list","items":[{"n":1,"text":"NAME is responsible for providing and approving all packaging artwork, including product descriptions, texts, translations, nutritional information, ingredient lists, allergen declarations, barcodes and other legally required information appearing on the packaging."},{"n":2,"text":"The Manufacturer shall review and approve the packaging artwork from a technical and production perspective before printing and production."},{"n":3,"text":"Printing of packaging materials and production of products shall not commence until the final artwork has been approved in writing by both parties."},{"n":4,"text":"Any changes to the approved artwork requested by NAME after its approval may result in additional costs and changes to the agreed production schedule. All additional costs related to such changes shall be borne by NAME."},{"n":5,"text":"NAME shall be responsible for ensuring that all information, declarations and claims provided for the product packaging and packaging artwork comply with the applicable laws and regulations in the destination market. NAME shall also be responsible for verifying that the packaging for products, including its materials, labelling and all mandatory information, meets the legal requirements applicable in the destination country."}]},{"heading":"5. Product Availability and Commercial Rights","kind":"paras","paras":["The above-mentioned products constitute the generally available commercial offer of Piekarnia Galicyjska and may be offered to other customers under their own brands, both in the country designated by NAME and in other countries. Any arrangements concerning exclusivity or restrictions on the sale of products to other customers must be agreed upon separately and confirmed in writing by both parties."]},{"heading":"6. General Commercial Conditions","kind":"table","columns":["Parameter","Conditions"],"rows":[["Currency","EUR"],["Incoterms","EXW, JEŻOWE 560e; 37-430 JEŻOWE, POLAND"],["Payment","Prepayment"],["Marketing costs requested by NAME","Not included in the offer"],["Minimum order quantities (MOQ)","4 pallets per product index (per flavour). The date of the first order shall be agreed upon with the Manufacturer."],["Order quantities in the final contract","To be agreed upon separately and confirmed in writing by both parties."],["Order conditions","Products manufactured in accordance with the approved specifications and confirmed Order Confirmation Agreement are non-returnable."],["Pallet costs","Two options are available: (1) pallet exchange provided by NAME; or (2) pallet reimbursement at EUR 16 per pallet."],["Offer confirmation method","By e-mail and Order Confirmation Agreement (a document specifying the detailed arrangements)."]]},{"heading":"7. Additional Notes","kind":"list","items":[{"n":1,"text":"The prices quoted in this offer apply exclusively to the product configuration, packaging specifications and conditions described in this offer. Any changes to the agreed product or packaging configuration must be confirmed in writing by both parties before implementation."}]}]}};
+/* Polish translation of TERMS (same structure; brand/terms/terms_pl.json). The customer is the defined term „Klient” (inflected in the text); NAME appears only in the cost-table headers, in the nominative */
+const TERMS_PL = {"pg":{"title":"WARUNKI HANDLOWE — MARKA GALICRISP","source":"Commercial_Terms_and_Conditions_Brand_GaliCrisp_24.11.docx (tłumaczenie na język polski)","sections":[{"heading":"1. Koszty i odpowiedzialność","kind":"costs","columns":["Rodzaj kosztu","Ponosi: NAME","Ponosi: Piekarnia Galicyjska"],"rows":[["Koszt audytów zlecanych przez Klienta","Tak","Nie"],["Koszt audytów zlecanych przez odbiorców Klienta","Tak","Nie"],["Koszt inspekcji zlecanych przez Klienta","Tak","Nie"],["Koszt badań wartości odżywczej produktów","Tak","Nie"],["Koszt dodatkowych certyfikatów wymaganych przez Klienta","Tak","Nie"],["Pozostałe koszty analiz","Tak","Nie"]],"notes":["Wszelkie dodatkowe koszty certyfikacji wymaganej przez Klienta, które nie zostały uwzględnione w pierwotnej ofercie, zostaną refakturowane na Klienta po określeniu łącznych kosztów, jakie poniesie Piekarnia Galicyjska, i przekazaniu ich Klientowi."]},{"heading":"2. Specyfikacja produktu i opakowanie","kind":"paras","paras":["Produkty będą wytwarzane zgodnie ze specyfikacjami produktów uzgodnionymi i zatwierdzonymi na piśmie przez obie strony.","Klient odpowiada za sprawdzenie i zatwierdzenie ostatecznych specyfikacji produktów przed rozpoczęciem produkcji, w tym składu produktu, składników, alergenów, wartości odżywczej oraz innych informacji dotyczących produktu.","Wszelkie zmiany zatwierdzonej specyfikacji produktu, o które wnioskuje Klient, wymagają oceny technicznej i pisemnej zgody Producenta. Takie zmiany mogą wymagać zmienionej oferty cenowej i/lub zaktualizowanego harmonogramu produkcji.","Producent nie ponosi odpowiedzialności za jakiekolwiek skutki wynikające z nieprawidłowych lub niekompletnych informacji przekazanych lub zatwierdzonych przez Klienta, z zastrzeżeniem obowiązków nałożonych na Producenta przez obowiązujące przepisy prawa.","Klient odpowiada za zapewnienie, aby wszystkie informacje, deklaracje i oświadczenia przekazane na potrzeby opakowania produktu i projektu graficznego opakowania były zgodne z przepisami prawa obowiązującymi na rynku docelowym. Klient odpowiada również za sprawdzenie, czy opakowanie produktów, w tym jego materiały, oznakowanie i wszystkie informacje obowiązkowe, spełnia wymogi prawne obowiązujące w kraju przeznaczenia."]},{"heading":"3. Ogólne warunki handlowe","kind":"table","columns":["Parametr","Warunki"],"rows":[["Waluta","EUR"],["Incoterms","EXW, Jeżowe 560e; 37-430 Jeżowe, Polska"],["Płatność","Przedpłata"],["Koszty działań marketingowych zlecanych przez Klienta","Nie są uwzględnione w ofercie"],["Minimalna wielkość zamówienia (MOQ)","4 palety na indeks produktu (na jeden smak). Termin pierwszego zamówienia zostanie uzgodniony z Producentem."],["Wielkości zamówień w umowie ostatecznej","Do odrębnego uzgodnienia i pisemnego potwierdzenia przez obie strony."],["Warunki zamówień","Produkty wytworzone zgodnie z zatwierdzonymi specyfikacjami i na podstawie zaakceptowanego Potwierdzenia Zamówienia (Order Confirmation Agreement) nie podlegają zwrotowi."],["Koszty palet","Dostępne są dwie opcje: (1) wymiana palet zapewniana przez Klienta albo (2) zwrot kosztu palet w wysokości 16 EUR za paletę."],["Sposób potwierdzenia oferty","Wiadomością e-mail oraz Potwierdzeniem Zamówienia (dokumentem określającym szczegółowe ustalenia)."]]},{"heading":"4. Uwagi dodatkowe","kind":"paras","paras":["Ceny podane w niniejszej ofercie dotyczą wyłącznie konfiguracji produktu, specyfikacji opakowań i warunków opisanych w niniejszej ofercie. Wszelkie zmiany uzgodnionej konfiguracji produktu lub opakowania muszą zostać potwierdzone na piśmie przez obie strony przed ich wprowadzeniem."]}]},"pl":{"title":"DODATKOWE WARUNKI HANDLOWE — PRIVATE LABEL","source":"Commercial_Terms_and_Conditions_Private_Label_27.11.docx (tłumaczenie na język polski)","sections":[{"heading":"1. Koszty opakowań i odpowiedzialność","kind":"costs","columns":["Rodzaj kosztu","Ponosi: NAME","Ponosi: Piekarnia Galicyjska"],"rows":[["Koszt projektu etykiety","Tak","Nie"],["Koszt projektu folii","Tak","Nie"],["Koszt projektu kartonika jednostkowego","Tak","Nie"],["Koszt projektu kartonu zbiorczego (SRP – opakowanie zbiorcze/ekspozycyjne)","Tak","Nie"],["Koszt projektu wieczka kartonu","Nie – stosowane jest standardowe szare wieczko","Nie – stosowane jest standardowe szare wieczko"],["Formy drukowe (kolory) do etykiet","Tak","Nie"],["Formy drukowe (kolory) do folii","Tak","Nie"],["Formy drukowe (kolory) do kartoników jednostkowych","Tak","Nie"],["Formy drukowe (kolory) do kartonów zbiorczych","Tak (nie – jeśli stosowany jest standardowy karton zbiorczy Piekarni Galicyjskiej)","Nie"],["Koszt wykrojników (etykiety/kartoniki jednostkowe/kartony zbiorcze – SRP)","Tak (nie – jeśli stosowane są istniejące wykrojniki Piekarni Galicyjskiej)","Nie"],["Koszt gotowych etykiet/kartoników jednostkowych/kartonów zbiorczych zakupionych w drukarni","Nie","Tak"],["Koszt folii transparentnej/zadrukowanej zużytej do produkcji","Nie","Tak"],["Koszt audytów zlecanych przez Klienta","Tak","Nie"],["Koszt audytów zlecanych przez odbiorców Klienta","Tak","Nie"],["Koszt inspekcji zlecanych przez Klienta","Tak","Nie"],["Koszt badań wartości odżywczej produktów","Tak","Nie"],["Pozostałe koszty analiz","Tak","Nie"],["Koszt palet","Tak","Nie"]],"notes":[]},{"heading":"2. Materiały opakowaniowe – zamawianie i zarządzanie zapasami","kind":"packaging","items":[{"n":1,"text":"Każdy zakup materiałów opakowaniowych Private Label musi zostać uzgodniony pomiędzy Producentem a Klientem."},{"n":2,"text":"Składając zamówienia, Klient jest zobowiązany uwzględnić stany magazynowe materiałów opakowaniowych posiadanych przez Producenta."}],"intro":"Minimalne i maksymalne ilości materiałów opakowaniowych zamawianych w drukarni są następujące:","columns":["Rodzaj opakowania","Minimalna wielkość zamówienia w drukarni (do potwierdzenia z Klientem)","Maksymalna wielkość zamówienia"],"rows":[["Etykiety","20 000 szt. – na jeden smak","Maksymalnie ilość odpowiadająca trzem miesiącom szacowanej produkcji, jednak nie mniej niż 20 000 szt."],["Karton zbiorczy","10 000 szt. (10 000 spodów i 10 000 wieczek)","Maksymalnie ilość odpowiadająca trzem miesiącom szacowanej produkcji, jednak nie mniej niż 10 000 szt."],["Kartonik jednostkowy (na pojedynczy produkt)","20 000 szt. – na jeden smak","Maksymalnie ilość odpowiadająca trzem miesiącom szacowanej produkcji, jednak nie mniej niż 20 000 szt."],["Folia zadrukowana","300 kg – na jeden smak","Maksymalnie ilość odpowiadająca trzem miesiącom szacowanej produkcji, jednak nie mniej niż 300 kg"]],"itemsAfter":[{"n":3,"text":"Klient jest zobowiązany zużyć wyżej wymienione etykiety, folie, kartoniki jednostkowe i kartony zbiorcze w ciągu 12 miesięcy od daty ich zakupu przez Producenta."},{"n":4,"text":"Jeżeli Klient nie zużyje materiałów opakowaniowych w ciągu 12 miesięcy, Klient będzie zobowiązany do zakupu wszystkich pozostałych niezużytych materiałów opakowaniowych po ich pierwotnej cenie zakupu i niniejszym upoważnia Piekarnię Galicyjską do wystawienia faktury za te materiały. Cena obejmuje wszystkie należne koszty transportu. Wszelkie dodatkowe koszty związane z utylizacją i transportem niezużytych materiałów opakowaniowych, jeżeli wystąpią, zostaną również doliczone do faktury wystawionej Klientowi. Termin płatności wynosi 14 dni od daty wystawienia faktury."},{"n":5,"text":"Wszelkie kolejne zamówienia etykiet, folii, kartoników jednostkowych i kartonów zbiorczych podlegają tym samym warunkom. Wszystkie takie materiały opakowaniowe muszą zostać zużyte w ciągu 12 miesięcy od daty ich zakupu przez Producenta. Jeżeli po upływie tego okresu jakiekolwiek materiały pozostaną niezużyte, zastosowanie mają postanowienia pkt 4."},{"n":6,"text":"Jeżeli Klient nie złoży zamówienia na dany produkt w ciągu 4 miesięcy od daty ostatniego zamówienia, Klient będzie zobowiązany do zakupu wszystkich pozostałych niezużytych materiałów opakowaniowych (etykiet, folii, kartoników jednostkowych i kartonów zbiorczych) przeznaczonych dla tego produktu po ich pierwotnej cenie zakupu i niniejszym upoważnia Piekarnię Galicyjską do wystawienia faktury za te materiały. Cena obejmuje wszystkie należne koszty transportu. Wszelkie dodatkowe koszty związane z utylizacją i transportem niezużytych materiałów opakowaniowych, jeżeli wystąpią, zostaną również doliczone do faktury wystawionej Klientowi. Termin płatności wynosi 14 dni od daty wystawienia faktury."},{"n":7,"text":"W przypadku rozwiązania Umowy przez Producenta lub przez Klienta, skutkującego natychmiastowym zakończeniem współpracy, Klient będzie zobowiązany do zakupu wszystkich pozostałych niezużytych materiałów opakowaniowych (etykiet, folii, kartoników jednostkowych i kartonów zbiorczych) przeznaczonych dla jego produktów po ich pierwotnej cenie zakupu. Obowiązek ten dotyczy również materiałów opakowaniowych już zamówionych w drukarni, lecz jeszcze niedostarczonych Producentowi, pod warunkiem że zamówienia te zostały wcześniej zatwierdzone przez Klienta. Klient niniejszym upoważnia Piekarnię Galicyjską do wystawienia faktury za wszystkie takie materiały opakowaniowe. Cena obejmuje wszystkie należne koszty transportu. Wszelkie dodatkowe koszty związane z utylizacją i transportem niezużytych materiałów opakowaniowych, jeżeli wystąpią, zostaną również doliczone do faktury wystawionej Klientowi. Termin płatności wynosi 14 dni od daty wystawienia faktury."}]},{"heading":"3. Specyfikacja produktu","kind":"list","items":[{"n":1,"text":"Produkty będą wytwarzane zgodnie ze specyfikacjami produktów uzgodnionymi i zatwierdzonymi na piśmie przez obie strony."},{"n":2,"text":"Klient odpowiada za sprawdzenie i zatwierdzenie ostatecznych specyfikacji produktów przed rozpoczęciem produkcji, w tym składu produktu, składników, alergenów, wartości odżywczej oraz innych informacji dotyczących produktu."},{"n":3,"text":"Wszelkie zmiany zatwierdzonej specyfikacji produktu, o które wnioskuje Klient, wymagają oceny technicznej i pisemnej zgody Producenta. Takie zmiany mogą wymagać zmienionej oferty cenowej i/lub zaktualizowanego harmonogramu produkcji."},{"n":4,"text":"Producent nie ponosi odpowiedzialności za jakiekolwiek skutki wynikające z nieprawidłowych lub niekompletnych informacji przekazanych lub zatwierdzonych przez Klienta."}]},{"heading":"4. Akceptacja projektu graficznego opakowania","kind":"list","items":[{"n":1,"text":"Klient odpowiada za dostarczenie i zatwierdzenie wszystkich projektów graficznych opakowań, w tym opisów produktów, tekstów, tłumaczeń, informacji o wartości odżywczej, wykazów składników, deklaracji dotyczących alergenów, kodów kreskowych oraz innych wymaganych prawem informacji umieszczanych na opakowaniu."},{"n":2,"text":"Producent sprawdza i zatwierdza projekt graficzny opakowania pod względem technicznym i produkcyjnym przed drukiem i rozpoczęciem produkcji."},{"n":3,"text":"Druk materiałów opakowaniowych i produkcja wyrobów nie rozpoczną się, dopóki ostateczny projekt graficzny nie zostanie zatwierdzony na piśmie przez obie strony."},{"n":4,"text":"Wszelkie zmiany zatwierdzonego projektu graficznego, o które Klient wnioskuje po jego zatwierdzeniu, mogą powodować dodatkowe koszty oraz zmiany uzgodnionego harmonogramu produkcji. Wszelkie dodatkowe koszty związane z takimi zmianami ponosi Klient."},{"n":5,"text":"Klient odpowiada za zapewnienie, aby wszystkie informacje, deklaracje i oświadczenia przekazane na potrzeby opakowania produktu i projektu graficznego opakowania były zgodne z przepisami prawa obowiązującymi na rynku docelowym. Klient odpowiada również za sprawdzenie, czy opakowanie produktów, w tym jego materiały, oznakowanie i wszystkie informacje obowiązkowe, spełnia wymogi prawne obowiązujące w kraju przeznaczenia."}]},{"heading":"5. Dostępność produktów i prawa handlowe","kind":"paras","paras":["Wyżej wymienione produkty stanowią ogólnodostępną ofertę handlową Piekarni Galicyjskiej i mogą być oferowane innym klientom pod ich własnymi markami, zarówno w kraju wskazanym przez Klienta, jak i w innych krajach. Wszelkie ustalenia dotyczące wyłączności lub ograniczeń sprzedaży produktów innym klientom muszą zostać uzgodnione odrębnie i potwierdzone na piśmie przez obie strony."]},{"heading":"6. Ogólne warunki handlowe","kind":"table","columns":["Parametr","Warunki"],"rows":[["Waluta","EUR"],["Incoterms","EXW, Jeżowe 560e; 37-430 Jeżowe, Polska"],["Płatność","Przedpłata"],["Koszty działań marketingowych zlecanych przez Klienta","Nie są uwzględnione w ofercie"],["Minimalna wielkość zamówienia (MOQ)","4 palety na indeks produktu (na jeden smak). Termin pierwszego zamówienia zostanie uzgodniony z Producentem."],["Wielkości zamówień w umowie ostatecznej","Do odrębnego uzgodnienia i pisemnego potwierdzenia przez obie strony."],["Warunki zamówień","Produkty wytworzone zgodnie z zatwierdzonymi specyfikacjami i na podstawie zaakceptowanego Potwierdzenia Zamówienia (Order Confirmation Agreement) nie podlegają zwrotowi."],["Koszty palet","Dostępne są dwie opcje: (1) wymiana palet zapewniana przez Klienta albo (2) zwrot kosztu palet w wysokości 16 EUR za paletę."],["Sposób potwierdzenia oferty","Wiadomością e-mail oraz Potwierdzeniem Zamówienia (dokumentem określającym szczegółowe ustalenia)."]]},{"heading":"7. Uwagi dodatkowe","kind":"list","items":[{"n":1,"text":"Ceny podane w niniejszej ofercie dotyczą wyłącznie konfiguracji produktu, specyfikacji opakowań i warunków opisanych w niniejszej ofercie. Wszelkie zmiany uzgodnionej konfiguracji produktu lub opakowania muszą zostać potwierdzone na piśmie przez obie strony przed ich wprowadzeniem."}]}]}};
 
 /* website photos (galicrisp.pl): secondary image in quick view */
 const IMG = {"PG01":"img/PG01.webp","PG03":"img/PG03.webp","PG04":"img/PG04.webp","PG05":"img/PG05.webp","PG06":"img/PG06.webp","PG07":"img/PG07.webp","PG10":"img/PG10.webp","PG11":"img/PG11.webp","PG13":"img/PG13.webp","PG14":"img/PG14.webp","PG15":"img/PG15.webp","PG16":"img/PG16.webp","PG17":"img/PG17.webp","PG18":"img/PG18.webp","PG19":"img/PG19.webp","PG20":"img/PG20.webp","PG21":"img/PG21.webp","PG22":"img/PG22.webp","PG23":"img/PG23.webp","PG24":"img/PG24.webp","PG26":"img/PG26.webp","PG28":"img/PG28.webp","PG29":"img/PG29.webp","PG30":"img/PG30.webp","PG31":"img/PG31.webp","PG32":"img/PG32.webp","PG33":"img/PG33.webp","PG34":"img/PG34.webp","PG35":"img/PG35.webp","PG36":"img/PG36.webp","PG37":"img/PG37.webp","PG38":"img/PG38.webp","PG39":"img/PG39.webp","PG40":"img/PG40.webp"};
@@ -1989,6 +1991,34 @@ const WEIGHTS = [90,100,120,130,135,180,200];
 const titleCase = s => String(s||'').toLowerCase().replace(/(^|[\s\-&\/])([a-ząćęłńóśźż])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bDip\b/g,'Dip');
 const lineName = l => LINE_NAMES[l] || titleCase(l);
 const segName = s => s ? titleCase(s).replace(/\bDip\b/,'Dip') : '';
+/* Polish texts for Polish offers: catalogue descriptions (shared per line, keyed by the English text), segments,
+   and line names for the builder board (lines that share one Polish document name get a distinct one there) */
+const DESC_PL = {
+  'Six generous slices, loaded with seeds, grains or real cheese and baked for an even, clean crunch.':'Sześć dużych kromek z obfitą posypką z nasion, ziaren lub prawdziwego sera, wypiekanych na równą, czystą chrupkość.',
+  'Our everyday crispbread in a larger, shelf standing pack. Eight slices for households that eat crispbread daily.':'Nasze pieczywo chrupkie na co dzień w większym opakowaniu, które stoi na półce. Osiem kromek dla domów, w których pieczywo chrupkie je się codziennie.',
+  'Bold savoury toppings like caramelised onion and three cheeses. Made for the cheese board as much as for breakfast.':'Wyraziste, wytrawne posypki, takie jak karmelizowana cebula i trzy sery. Stworzone zarówno na deskę serów, jak i na śniadanie.',
+  'Thinner, more rustic slices with a generous seed and cheese topping. Our premium crispbread for the deli shelf.':'Cieńsze, bardziej rustykalne kromki z obfitą posypką z nasion i sera. Nasze pieczywo chrupkie premium na półkę delikatesową.',
+  'A hearty, grain packed slice in a clear bag that lets the product sell itself.':'Sycąca kromka pełna ziaren, w przezroczystej torebce, dzięki której produkt sprzedaje się sam.',
+  'Up to 27 g of protein per 100 g, with the same crunch as our classic crispbread. Made for the fast growing high protein shelf.':'Do 27 g białka w 100 g i ta sama chrupkość co w naszym klasycznym pieczywie chrupkim. Stworzone dla szybko rosnącej kategorii produktów wysokobiałkowych.',
+  'Long, thin and crunchy. Six flavours in one consistent range for retail, export and private label.':'Długie, cienkie i chrupiące. Sześć smaków w jednej spójnej linii dla handlu detalicznego, eksportu i produkcji Private Label.',
+  'A larger pack of our wheat sourdough crackers, sized for cheese boards and family sharing.':'Większe opakowanie naszych krakersów na zakwasie pszennym — w sam raz na deskę serów i do dzielenia się w rodzinnym gronie.',
+  'Thin, crisp crackers baked with wheat or rye sourdough for a deeper, rounder flavour. Source of fibre, low in sugars.':'Cienkie, chrupkie krakersy wypiekane na zakwasie pszennym lub żytnim, o głębszym, pełniejszym smaku. Źródło błonnika, niska zawartość cukrów.',
+  'Thin, crunchy sticks inspired by Italian focaccia. Built for dipping, sharing and the antipasti board. Low in sugars.':'Cienkie, chrupiące paluszki inspirowane włoską focaccią. Idealne do dipów, do dzielenia się i na deskę antipasti. Niska zawartość cukrów.',
+  'Bite size focaccia squares in a tray, ready for the snack bowl or the cheese board. Low in sugars.':'Kwadraciki focaccii na jeden kęs, w tacce — gotowe do miski z przekąskami lub na deskę serów. Niska zawartość cukrów.',
+  'Flaky laminated pastry made with real butter and matured Gouda. A premium snack for wine, beer and the cheese board.':'Kruche, listkowane ciasto z prawdziwym masłem i dojrzewającym serem Gouda. Przekąska premium do wina, piwa i na deskę serów.',
+  'Crisp butter pastry straws baked with matured Gouda, in classic and mini formats.':'Chrupiące paluszki z ciasta maślanego, wypiekane z dojrzewającym serem Gouda, w formacie klasycznym i mini.'
+};
+const SEG_PL = {'CHEESE BOARD CRACKERS':'Krakersy do deski serów', 'BAKERY DIP':'Paluszki piekarnicze do dipów', 'BAKERY DIP SNACK':'Przekąska piekarnicza do dipów',
+  'LAYERED CHEESE CRISP SNACK':'Listkowa przekąska serowa', 'CHEESE STICK PASTRY':'Paluszki serowe z ciasta', 'SAVOURY CHEESE PASTRY SNACKS':'Wytrawne przekąski serowe z ciasta'};
+const LINES_PL_UI = {'Deli Classic Crackers':'Krakersy Deli Classic', 'Deli Seeded Crackers':'Krakersy Deli z ziarnami', 'Dip Focaccia Cheese':'Dip Focaccia serowe'};
+/* the description of a product in the document language: English catalogue text, or its Polish translation (an added product's own English text is left out of Polish documents) */
+const docDesc = (p, lg) => { const d = p && p._k && p._k.description ? p._k.description : ''; return !d ? '' : (lg || docLang())==='en' ? d : DESC_PL[String(d).trim()] || ''; };
+/* builder UI: product, line and segment names follow the offer language (Polish names when PL, the official English ones when EN) */
+const uiPL = () => docLang()==='pl';
+const uiName = p => p._ghost ? p.name : docName(p);
+const uiLineOf = l => { const n = lineName(l); return uiPL() ? LINES_PL_UI[n] || LINES_PL[n] || n : n; };
+const uiLine = p => p._ghost ? p._line : uiLineOf(p.line);
+const uiSeg = s => !s ? '' : uiPL() ? SEG_PL[String(s).trim().toUpperCase()] || segName(s) : segName(s);
 const byId = {};
 /* derived fields, shared by embedded products, completed ("override") ones and products added in the wizard */
 function decorate(p, k, pack, web){
@@ -2001,7 +2031,8 @@ function decorate(p, k, pack, web){
   p._web = web || null;
   p._upc = p._log.unitsPerCarton || 12;
   p._cpp = p._log.cartonsPerPallet || null;
-  p._hay = [p.id,p.name,p.line,p._line,p.flavour,p.segment||'',p._cat.pl,p._cat.en,p._ean,p._k?p._k.catalogueLine||'':'',p._k?p._k.catalogueFlavour||'':''].map(v=>v==null?'':v).join(' ').toLowerCase();
+  /* search matches the English and the Polish names (product, line, segment) */
+  p._hay = [p.id,p.name,NAMES_PL[p.id]||'',p.line,p._line,LINES_PL[p._line]||'',LINES_PL_UI[p._line]||'',p.flavour,p.segment||'',p.segment?SEG_PL[String(p.segment).trim().toUpperCase()]||'':'',p._cat.pl,p._cat.en,p._ean,p._k?p._k.catalogueLine||'':'',p._k?p._k.catalogueFlavour||'':''].map(v=>v==null?'':v).join(' ').toLowerCase();
   return p;
 }
 PRODUCTS.forEach(p=>{ byId[p.id] = p; const k = CATALOGUE[p.id] || null; decorate(p, k, k && k.packshot ? 'img/' + k.packshot : null, IMG[p.id]); });
@@ -2467,7 +2498,7 @@ const I18N = {
     docPG:'Oferta handlowa — GaliCrisp', docPL:'Oferta Private Label', plSub:'Produkcja pod marką klienta',
     cats:{'CRISPBREAD':'PIECZYWO CHRUPKIE','CRACKERS':'KRAKERSY','SNACKS':'SNACKI PIEKARNICZE','SAVOURY BISCUITS':'PRZEKĄSKI WYTRAWNE'},
     address:'Adres', taxId:'NIP', phone:'Telefon', phoneShort:'tel.', email:'E-mail',
-    offerType:'Typ oferty', otype:{pg:'Oferta PG', pl:'Private Label'},
+    offerType:'Typ oferty', otype:{pg:'Marka GaliCrisp', pl:'Private Label'},
     brand:'Marka klienta', packaging:'Opakowanie', moq:'MOQ / minimalne zamówienie', leadTime:'Termin realizacji',
     pack:{'Projekt klienta':'Projekt klienta','Projekt do opracowania przez PG':'Projekt do opracowania przez PG','Do ustalenia':'Do ustalenia'},
     client:'Klient', contact:'Osoba kontaktowa', date:'Data oferty',
@@ -2557,12 +2588,12 @@ I18N.pl.tp = {
     'transparent foil, clip and two labels':'folia transparentna, klips i dwie etykiety'
   },
   plPhoto:'Zdjęcia przedstawiają produkty referencyjne w opakowaniach GaliCrisp. W ofercie Private Label produkt jest wytwarzany pod marką klienta i pakowany w opakowanie według zaakceptowanego projektu klienta.',
-  termsHead:'Warunki handlowe (wersja angielska)', termsParty:n=>`W treści warunków „NAME” oznacza: ${n}`, termsPartyNone:'W treści warunków „NAME” oznacza Kupującego (the Buyer).',
-  heroPG:'Feel the Crunch', heroPL:'Twój Produkt. Nasza Ekspertyza.', preparedFor:'Przygotowano dla',
+  termsHead:'Warunki handlowe', termsParty:n=>`W treści warunków „Klient” oznacza: ${n}`, termsPartyNone:'W treści warunków „Klient” oznacza adresata niniejszej oferty (Kupującego).',
+  heroPG:'Feel the Crunch', heroPL:'Twój produkt. Nasza ekspertyza.', preparedFor:'Przygotowano dla',
   introKick:'Słowo wstępu', greeting:()=>'Szanowni Państwo,', closing:'Z wyrazami szacunku,', signTeam:'Zespół sprzedaży',
   letterPG:(client)=>[
     `dziękujemy za zainteresowanie marką GaliCrisp. Z przyjemnością przedstawiamy ofertę przygotowaną dla ${client || 'Państwa firmy'}: pieczywo chrupkie, krakersy i przekąski piekarnicze z Piekarni Galicyjskiej w Jeżowem.`,
-    'Od ponad 30 lat łączymy piekarnicze rzemiosło z nowoczesną produkcją. Linie Sourdough wypiekamy na naturalnym zakwasie, w procesie długiej fermentacji — stąd wyrazisty smak i równa, czysta chrupkość.',
+    'Od ponad 30 lat łączymy piekarnicze rzemiosło z nowoczesną produkcją. Pieczywo z linii Deli i Artisan wypiekamy na naturalnym zakwasie, w procesie długiej fermentacji — stąd wyrazisty smak i równa, czysta chrupkość.',
     'Nasze produkty trafiają na ponad 20 rynków eksportowych, a jakość produkcji potwierdza certyfikat BRCGS z oceną A+. Na kolejnych stronach znajdą Państwo komplet danych każdego produktu — od EAN, przez logistykę i paletyzację, po termin przydatności — oraz warunki handlowe.',
     'Chętnie odpowiemy na pytania, przygotujemy próbki i dopasujemy ofertę do potrzeb Państwa rynku.'
   ],
@@ -2573,7 +2604,7 @@ I18N.pl.tp = {
     'Chętnie przygotujemy próbki i omówimy szczegóły współpracy.'
   ],
   stats:[['30+','lat doświadczenia'],['20+','rynków eksportowych'],['A+','BRCGS']],
-  glance:'Oferta w skrócie', glProducts:'Produkty', certHead:'Certyfikaty bezpieczeństwa żywności', certLbl:{certNo:'Nr certyfikatu', siteCode:'BRCGS Site Code', coid:'IFS COID', valid:'Ważny do'}, certFoot:'Audyty niezapowiedziane · jednostka certyfikująca: Global Quality Sp. z o.o. (akredytacja ISO/IEC 17065) · zakres: mieszanie, fermentacja, krojenie, garowanie i wypiek ciasta francuskiego oraz pieczywa chrupkiego, pakowanych w folię i papier.',
+  glance:'Oferta w skrócie', glProducts:'Produkty', certHead:'Certyfikaty bezpieczeństwa żywności', certLbl:{certNo:'Nr certyfikatu', siteCode:'Kod zakładu BRCGS', coid:'IFS COID', valid:'Ważny do'}, certFoot:'Audyty niezapowiedziane · jednostka certyfikująca: Global Quality Sp. z o.o. (akredytacja ISO/IEC 17065) · zakres: mieszanie, fermentacja, krojenie, garowanie i wypiek ciasta francuskiego oraz pieczywa chrupkiego, pakowanych w folię i papier.',
   backH:'Porozmawiajmy', backTxt:no=>`Chętnie przygotujemy próbki i odpowiemy na wszystkie pytania dotyczące oferty ${no}.`, plFoot:'Produkcja pod marką klienta'
 };
 I18N.en.tp = {
@@ -2703,8 +2734,9 @@ function matches(p, ignoreCat){
 function sorted(list){
   const a = list.slice();
   const ci = p => { const i = CAT_ORDER.indexOf(p.category); return i<0 ? 99 : i; };
-  if (ui.sort==='name') a.sort((x,y)=>x.name.localeCompare(y.name,'en'));
-  else if (ui.sort==='weight') a.sort((x,y)=>(x.weight||0)-(y.weight||0) || x.name.localeCompare(y.name,'en'));
+  const lc = uiPL() ? 'pl' : 'en', nm = (x,y) => uiName(x).localeCompare(uiName(y), lc);
+  if (ui.sort==='name') a.sort(nm);
+  else if (ui.sort==='weight') a.sort((x,y)=>(x.weight||0)-(y.weight||0) || nm(x,y));
   else a.sort((x,y)=>ci(x)-ci(y) || x.id.localeCompare(y.id,'en',{numeric:true}));
   return a;
 }
@@ -2721,7 +2753,7 @@ function renderLineSelect(){
   const lines = [];
   sorted(pool).forEach(p=>{ if(!lines.includes(p.line)) lines.push(p.line); });
   if (ui.line!=='ALL' && !lines.includes(ui.line)) ui.line='ALL';
-  $('#lineSel').innerHTML = `<option value="ALL">Wszystkie linie (${lines.length})</option>` + lines.map(l=>`<option value="${esc(l)}"${l===ui.line?' selected':''}>${esc(lineName(l))}</option>`).join('');
+  $('#lineSel').innerHTML = `<option value="ALL">Wszystkie linie (${lines.length})</option>` + lines.map(l=>`<option value="${esc(l)}"${l===ui.line?' selected':''}>${esc(uiLineOf(l))}</option>`).join('');
 }
 function renderWeightChips(){
   $('#wChips').innerHTML = WEIGHTS.map(w=>`<button type="button" class="chip" id="w-${w}" data-w="${w}" aria-pressed="${ui.weights.includes(w)}"><span class="tnum">${w} g</span></button>`).join('');
@@ -2730,13 +2762,13 @@ function renderWeightChips(){
 /* ---------- product media ---------- */
 /* catalogue packshot first; the website photo only on request (quick view); generic fallback only if an image fails to load */
 const brokenImg = new Set();
-const phHtml = p => `<span class="ph" role="img" aria-label="${esc(p.name)}">${ICONS[p._cat.key]}</span>`;
+const phHtml = p => `<span class="ph" role="img" aria-label="${esc(uiName(p))}">${ICONS[p._cat.key]}</span>`;
 function mediaHtml(p, eager, which){
   const web = which==='web' && p._web ? p._web : null;
   const src = web || p._pack || p._web;
   if (!src || brokenImg.has(src)) return phHtml(p);
   const isPack = !web && src===p._pack;
-  return `<img class="${isPack?'pack':'web'}" data-pid="${p.id}" src="${esc(src)}" alt=""${esc(p.name)}" width="${isPack?170:320}" height="${isPack?290:320}" ${eager?'':'loading="lazy" '}decoding="async">`;
+  return `<img class="${isPack?'pack':'web'}" data-pid="${p.id}" src="${esc(src)}" alt=""${esc(uiName(p))}" width="${isPack?170:320}" height="${isPack?290:320}" ${eager?'':'loading="lazy" '}decoding="async">`;
 }
 document.addEventListener('error', e=>{
   const im = e.target;
@@ -2745,7 +2777,7 @@ document.addEventListener('error', e=>{
   const p = byId[im.dataset.pid] || ghosts.get(im.dataset.pid);
   if (p && im.isConnected) im.outerHTML = phHtml(p);
 }, true);
-const thumbHtml = p => `<button type="button" class="thumb" data-qv="${p.id}" aria-label="Podgląd: ${esc(p.name)}">${mediaHtml(p)}</button>`;
+const thumbHtml = p => `<button type="button" class="thumb" data-qv="${p.id}" aria-label="Podgląd: ${esc(uiName(p))}">${mediaHtml(p)}</button>`;
 
 /* ---------- products ---------- */
 function badges(p){
@@ -2754,8 +2786,8 @@ function badges(p){
 }
 const missHtml = p => p._draft ? `<div class="pmiss">${p._missing && p._missing.length ? 'Brakuje: ' + esc(p._missing.join(', ')) : 'Szkic — do zatwierdzenia'}</div>` : '';
 function addControl(p, compact){
-  if (inOffer(p.id)) return `<span class="in-state"><span class="in-label">${SVG_CHECK}W ofercie</span><button type="button" class="btn btn-ghost btn-sm btn-danger" data-remove="${p.id}" aria-label="Usuń ${esc(p.name)} z oferty">Usuń</button></span>`;
-  return `<button type="button" class="btn ${compact?'btn-sm':'btn-sm btn-dark'}" data-add="${p.id}" aria-label="Dodaj ${esc(p.name)} do oferty">${SVG_PLUS}Dodaj${compact?'':' do oferty'}</button>`;
+  if (inOffer(p.id)) return `<span class="in-state"><span class="in-label">${SVG_CHECK}W ofercie</span><button type="button" class="btn btn-ghost btn-sm btn-danger" data-remove="${p.id}" aria-label="Usuń ${esc(uiName(p))} z oferty">Usuń</button></span>`;
+  return `<button type="button" class="btn ${compact?'btn-sm':'btn-sm btn-dark'}" data-add="${p.id}" aria-label="Dodaj ${esc(uiName(p))} do oferty">${SVG_PLUS}Dodaj${compact?'':' do oferty'}</button>`;
 }
 /* card DOM nodes are built once and reused (keyed by product id) so Flip can track them across re-renders */
 const cardNodes = new Map();
@@ -2765,21 +2797,23 @@ function buildCard(p){
   el.dataset.cat = p._cat.key;
   el.dataset.id = p.id;
   el.innerHTML = `<div class="card-in">
-    <button type="button" class="pimg" data-qv="${p.id}" aria-label="Szybki podgląd: ${esc(p.name)}">${mediaHtml(p)}<span class="badges">${badges(p)}</span><span class="in-flag">${SVG_CHECK}W ofercie</span></button>
+    <button type="button" class="pimg" data-qv="${p.id}" aria-label="Szybki podgląd: ${esc(uiName(p))}">${mediaHtml(p)}<span class="badges">${badges(p)}</span><span class="in-flag">${SVG_CHECK}W ofercie</span></button>
     <div class="card-body">
       <div class="card-meta"><span class="pid">${p.id}</span><span class="cat-name" title="${esc(p.category)}">${esc(p._cat.pl)}</span></div>
-      <h3 class="pname">${esc(p.name)}</h3>
-      <div class="pline">${esc(p._line)}${p.segment?` <span class="seg-name">· ${esc(segName(p.segment))}</span>`:''}</div>
+      <h3 class="pname">${esc(uiName(p))}</h3>
+      <div class="pline">${esc(uiLine(p))}${p.segment?` <span class="seg-name">· ${esc(uiSeg(p.segment))}</span>`:''}</div>
       ${p.flavour || !p._custom ? `<div class="pnote"><i>opis roboczy</i>${esc(p.flavour)}</div>` : ''}${missHtml(p)}
       <div class="pcat">${p._ean?`<span class="ean" title="Kod EAN (katalog)"><i>EAN</i>${p._ean}</span>`:''}${logLine(p)?`<span class="plog" title="Wg katalogu: szt. w kartonie · kartony na palecie · termin przydatności">${logLine(p)}</span>`:''}</div>
       <div class="card-foot">${p.weight?`<span class="weight">${p.weight}<small> g</small></span>`:'<span class="weight none">— g</span>'}<span class="ctl"></span></div>
     </div>
   </div>`;
-  el._in = null;
+  el._in = null; el._lg = docLang();
   return el;
 }
 function cardFor(p){
   let el = cardNodes.get(p.id);
+  /* names follow the offer language: a card built for the other language is rebuilt (in place, so the grid keeps its order) */
+  if (el && el._lg!==docLang()){ const nw = buildCard(p); if (el.parentNode) el.parentNode.replaceChild(nw, el); el = nw; cardNodes.set(p.id, el); }
   if (!el){ el = buildCard(p); cardNodes.set(p.id, el); }
   const now = inOffer(p.id);
   if (el._in !== now){ el._in = now; el.classList.toggle('in', now); el.querySelector('.ctl').innerHTML = addControl(p); }
@@ -2808,14 +2842,14 @@ function renderProducts(opts){
     el.innerHTML = `<div class="empty glass"><h3>Nic tu nie chrupie</h3><p>Brak produktów dla tych filtrów. Zmień wyszukiwanie lub <button type="button" class="btn btn-sm" data-act="resetF">wyczyść filtry</button></p></div>${parking}`;
   } else if (ui.view==='table'){
     el.innerHTML = `<div class="table-wrap glass"><table class="ptable"><thead><tr><th><span class="sr-only">Zdjęcie</span></th><th>ID · EAN</th><th>Nazwa · opis roboczy</th><th>Linia · kategoria</th><th class="num" title="Gramatura">Gram.</th><th class="num" title="Sztuk w kartonie (katalog)">Szt./<br>karton</th><th class="num" title="Kartonów na palecie (katalog)">Kart./<br>paleta</th><th class="num" title="Termin przydatności (katalog)">Termin</th><th><span class="sr-only">Oferta</span></th></tr></thead><tbody>${
-      list.map(p=>`<tr class="cat-${p._cat.key}${inOffer(p.id)?' in':''}" data-id="${p.id}"><td class="tthumb">${thumbHtml(p)}</td><td class="pid">${p.id}<span class="ean">${p._ean||'—'}</span></td><td class="tname"><span class="tn">${esc(p.name)}</span>${p.isNew||p.weightUpdated||p._custom==='new'||p._draft?`<span class="badges">${badges(p)}</span>`:''}<span class="pnote">${esc(p.flavour)}</span>${missHtml(p)}</td><td class="tline">${esc(p._line)}<span class="catdot">${esc(p._cat.pl)}</span></td><td class="num">${wTxt(p)}</td><td class="num">${p._log.unitsPerCarton||'—'}</td><td class="num">${p._log.cartonsPerPallet||'—'}</td><td class="num">${p._log.shelfLifeDays?p._log.shelfLifeDays+' dni':'—'}</td><td class="tact">${addControl(p,true)}</td></tr>`).join('')
+      list.map(p=>`<tr class="cat-${p._cat.key}${inOffer(p.id)?' in':''}" data-id="${p.id}"><td class="tthumb">${thumbHtml(p)}</td><td class="pid">${p.id}<span class="ean">${p._ean||'—'}</span></td><td class="tname"><span class="tn">${esc(uiName(p))}</span>${p.isNew||p.weightUpdated||p._custom==='new'||p._draft?`<span class="badges">${badges(p)}</span>`:''}<span class="pnote">${esc(p.flavour)}</span>${missHtml(p)}</td><td class="tline">${esc(uiLine(p))}<span class="catdot">${esc(p._cat.pl)}</span></td><td class="num">${wTxt(p)}</td><td class="num">${p._log.unitsPerCarton||'—'}</td><td class="num">${p._log.cartonsPerPallet||'—'}</td><td class="num">${p._log.shelfLifeDays?p._log.shelfLifeDays+' dni':'—'}</td><td class="tact">${addControl(p,true)}</td></tr>`).join('')
     }</tbody></table></div>${parking}`;
   } else if (ui.view==='lines'){
     const groups = [];
     list.forEach(p=>{ let gr = groups.find(x=>x.line===p.line); if(!gr){ gr={line:p.line,items:[],cat:p._cat}; groups.push(gr);} gr.items.push(p); });
     el.innerHTML = `<div class="groups">${groups.map((gr,i)=>{
       const missing = gr.items.filter(p=>!inOffer(p.id)).length;
-      return `<section class="cat-${gr.cat.key}"><div class="group-head"><h3><span class="sw"></span>${esc(lineName(gr.line))}</h3><span class="gmeta">${esc(gr.cat.pl)} · ${gr.items.length} SKU ${missing?`<button type="button" class="btn btn-sm btn-ghost" data-addline="${esc(gr.line)}">${SVG_PLUS}Dodaj linię</button>`:''}</span></div><div class="grid" data-g="${i}"></div></section>`;
+      return `<section class="cat-${gr.cat.key}"><div class="group-head"><h3><span class="sw"></span>${esc(uiLineOf(gr.line))}</h3><span class="gmeta">${esc(gr.cat.pl)} · ${gr.items.length} SKU ${missing?`<button type="button" class="btn btn-sm btn-ghost" data-addline="${esc(gr.line)}">${SVG_PLUS}Dodaj linię</button>`:''}</span></div><div class="grid" data-g="${i}"></div></section>`;
     }).join('')}</div>${parking}`;
     const grids = el.querySelectorAll('.grid[data-g]');
     groups.forEach((gr,i)=>{ const frag = document.createDocumentFragment(); gr.items.forEach(p=>frag.appendChild(cardNodes.get(p.id))); grids[i].appendChild(frag); });
@@ -2870,7 +2904,7 @@ function renderProducts(opts){
 function itemHtml(it, i, n){
   const p = prodOf(it.id), gh = !!p._ghost;
   const kart = it.mode==='kart', pal = it.mode==='pal';
-  const gName = gh && cpLoading() ? 'Wczytywanie produktu…' : p.name, sub = gh ? `${p.id} · ${cpLoading() ? 'dodany produkt — czekam na dane' : 'usunięty lub niedostępny'}` : `${p.id} · ${p._line}`;
+  const gName = gh && cpLoading() ? 'Wczytywanie produktu…' : uiName(p), sub = gh ? `${p.id} · ${cpLoading() ? 'dodany produkt — czekam na dane' : 'usunięty lub niedostępny'}` : `${p.id} · ${uiLine(p)}`;
   return `<li class="item cat-${p._cat.key}${gh?' ghost':''}" data-id="${p.id}">
     <div class="item-head">
       <span class="item-no">${i+1}</span>
@@ -2972,6 +3006,9 @@ function setLang(lg){
   if (!I18N[lg] || docLang()===lg) return;
   offer.lang = lg;
   renderLang(); persist();
+  /* the board, the offer panel and the quick view show product names in the offer language */
+  renderLineSelect(); renderProducts({flip:false}); renderItems(); renderTermsOpt();
+  if ($('#qvDlg').open && byId[qvIds[qvIdx]]) renderQv();
   if ($('#previewDlg').open){
     renderPaper();
     const g = G(); if (g) g.fromTo('#paper',{opacity:.35},{opacity:1, duration:.28, ease:'power1.out', clearProps:'opacity'});
@@ -3140,7 +3177,7 @@ $('#products').addEventListener('click', e=>{
   const a = e.target.closest('[data-add]');
   if (a){ const src = srcMedia(a.closest('.card, tr')); addProducts([a.dataset.add], src); toast(`Dodano ${a.dataset.add} do oferty`); return; }
   const r = e.target.closest('[data-remove]'); if (r){ removeProduct(r.dataset.remove); toast(`Usunięto ${r.dataset.remove} z oferty`); return; }
-  const l = e.target.closest('[data-addline]'); if (l){ const n = addProducts(visible().filter(p=>p.line===l.dataset.addline).map(p=>p.id)); toast(`Dodano ${n} z linii ${lineName(l.dataset.addline)}`); return; }
+  const l = e.target.closest('[data-addline]'); if (l){ const n = addProducts(visible().filter(p=>p.line===l.dataset.addline).map(p=>p.id)); toast(`Dodano ${n} z linii ${uiLineOf(l.dataset.addline)}`); return; }
   const v = e.target.closest('[data-qv]'); if (v){ openQv(v.dataset.qv, visible().map(p=>p.id)); return; }
   if (e.target.closest('[data-act="resetF"]')) resetFilters();
 });
@@ -3349,6 +3386,7 @@ $('#o-client').addEventListener('paste', e=>{
 /* ---------- quick view ---------- */
 let qvIds = [], qvIdx = 0, qvSrc = 'pack';
 const SHELF_NOTE_PL = {'360 days testing in progress':'360 dni — w trakcie testów'};
+const CTYPE_PL = {'1 - face':'jednostronny (1 - face)', '2 - face':'dwustronny (2 - face)'};
 function qvCatalogueHtml(p){
   const k = p._k;
   if (!k) return '<p class="qv-desc">Brak danych w katalogu produktów.</p>';
@@ -3358,13 +3396,16 @@ function qvCatalogueHtml(p){
   if (k.packFormat) facts.push(`<dt>Format opak.</dt><dd lang="en">${esc(k.packFormat)}</dd>`);
   const note = L.shelfLifeNote ? `<small>* ${esc(SHELF_NOTE_PL[L.shelfLifeNote] || L.shelfLifeNote)}</small>` : '';
   const notes = [k.eanNote ? `EAN: ${k.eanNote}` : '', k.mismatch || ''].filter(Boolean);
+  /* in a Polish offer: Polish description, claims, packaging and carton type */
+  const pl = uiPL(), dPL = p._custom==='new' ? '' : docDesc(p, 'pl');
+  const pack = L.packaging ? (pl ? esc(trPL(I18N.pl.tp.pack, L.packaging)) : `<span lang="en">${esc(L.packaging)}</span>`) : null;
   return `${facts.length?`<dl class="qv-dl">${facts.join('')}</dl>`:''}
-    ${k.description ? `<div><div class="qv-k">${p._custom==='new'?'Opis do ofert (EN)':'Opis z katalogu'}</div><p class="qv-desc" lang="en">${esc(k.description)}</p></div>` : ''}
-    ${k.claims && k.claims.length ? `<div class="claims" lang="en">${k.claims.map(c=>`<span class="claim">${esc(c)}</span>`).join('')}</div>` : ''}
+    ${k.description ? `<div><div class="qv-k">${p._custom==='new'?'Opis do ofert (EN)':'Opis z katalogu'}</div><p class="qv-desc" lang="${pl && dPL ? 'pl' : 'en'}">${esc(pl && dPL ? dPL : k.description)}</p></div>` : ''}
+    ${k.claims && k.claims.length ? `<div class="claims" lang="${pl ? 'pl' : 'en'}">${k.claims.map(c=>`<span class="claim">${esc(pl ? trPL(I18N.pl.tp.claims, c) : c)}</span>`).join('')}</div>` : ''}
     ${p._ean ? `<div class="ean-row"><span class="qv-k">EAN</span><span class="ean-big" id="qvEan">${p._ean}</span><button type="button" class="btn btn-sm" id="qvEanCopy" data-copyean="${p._ean}" aria-label="Kopiuj EAN ${p._ean}">Kopiuj</button></div>` : ''}
     <div><div class="qv-k" id="qvLogT">Logistyka i paletyzacja</div>
     <table class="log-tbl" aria-labelledby="qvLogT"><tbody>
-      ${row('Typ kartonu', L.cartonType ? esc(L.cartonType) : null)}${row('Wymiary kartonu (dł.×szer.×wys.)', L.cartonDims ? esc(L.cartonDims) : null)}${row('Opakowanie', L.packaging ? `<span lang="en">${esc(L.packaging)}</span>` : null)}
+      ${row('Typ kartonu', L.cartonType ? esc(pl ? CTYPE_PL[L.cartonType] || L.cartonType : L.cartonType) : null)}${row('Wymiary kartonu (dł.×szer.×wys.)', L.cartonDims ? esc(L.cartonDims) : null)}${row('Opakowanie', pack)}
       ${row('Szt./karton', L.unitsPerCarton)}${row('Kartony/warstwa', L.cartonsPerLayer)}${row('Warstwy/paleta', L.layersPerPallet)}
       ${row('Kartony/paleta', L.cartonsPerPallet)}${row('Szt./paleta', L.unitsPerPallet!=null ? nf0.format(L.unitsPerPallet) : null)}${row('Wysokość palety', L.palletHeight ? esc(L.palletHeight) : null)}
       ${row('Termin przydatności', L.shelfLifeDays ? `${L.shelfLifeDays} dni${note}` : null)}${row('Minimalny termin przydatności przy odbiorze', L.shelfLifePickupDays ? `${L.shelfLifePickupDays} dni` : null)}
@@ -3393,9 +3434,9 @@ function renderQv(dir){
   qd.querySelector('.qv').className = `qv glass cat-${p._cat.key}`;
   $('#qvCat').textContent = p._cat.pl; $('#qvCat').style.color = 'var(--cat)';
   $('#qvId').textContent = p.id;
-  $('#qvName').textContent = p.name;
-  $('#qvLine').textContent = p._line;
-  $('#qvSeg').textContent = p.segment ? segName(p.segment) : '—';
+  $('#qvName').textContent = uiName(p);
+  $('#qvLine').textContent = uiLine(p);
+  $('#qvSeg').textContent = p.segment ? uiSeg(p.segment) : '—';
   $('#qvWeight').textContent = `${wTxt(p)}${p.weightUpdated?' · nowa gramatura':''}`;
   $('#qvNote').textContent = p.flavour;
   $('#qvCatEn').textContent = `${p._cat.en}${p.isNew?' · nowość':''}`;
@@ -3485,7 +3526,7 @@ function tableMatrix(){
 }
 function metaRows(){
   const m = offer.meta, D = I18N[docLang()], F = FMT[docLang()];
-  return [[docTitle(),COMPANY.name],[D.address,COMPANY.addressLines.join(', ')],[D.taxId,COMPANY.taxId],[D.phone,COMPANY.phone],[D.email,COMPANY.email],[],[D.offerType,D.otype[offer.type]],...plRows(),[D.client,m.client],...custRows(),[D.contact,m.contact],[D.date,F.date(m.date)],[D.valid,F.date(m.validUntil)],[D.currency,m.currency],[D.terms,m.terms],[D.notes,m.notes],[]];
+  return [[docTitle(),COMPANY.name],[D.address,COMPANY.addressLines.join(', ') + (docLang()==='pl' ? ', ' + D.tp.country : '')],[D.taxId,COMPANY.taxId],[D.phone,COMPANY.phone],[D.email,COMPANY.email],[],[D.offerType,D.otype[offer.type]],...plRows(),[D.client,m.client],...custRows(),[D.contact,m.contact],[D.date,F.date(m.date)],[D.valid,F.date(m.validUntil)],[D.currency,m.currency],[D.terms,m.terms],[D.notes,m.notes],[]];
 }
 function toCsv(){
   const q = v => { const s = String(v ?? ''); return /[;"\n\r]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
@@ -3502,7 +3543,7 @@ function toText(){
   const m = offer.meta, cur = m.currency, t = totals();
   const L = [];
   L.push(docTitle());
-  L.push(`${COMPANY.name} · ${COMPANY.addressLines.join(', ')}`);
+  L.push(`${COMPANY.name} · ${COMPANY.addressLines.join(', ')}${lg==='pl' ? ', ' + D.tp.country : ''}`);
   L.push(`${D.taxId}: ${COMPANY.taxId} · ${D.phoneShort} ${COMPANY.phone} · ${COMPANY.email}`);
   L.push('');
   L.push(`${D.offerType}: ${D.otype[offer.type]}`);
@@ -3521,7 +3562,7 @@ function toText(){
     const p = prodOf(it.id), u = unitsOf(it);
     L.push(`${i+1}. ${p._ghost ? D.unavail : docName(p, lg)} [${p.id}]${p._ean?` · EAN ${p._ean}`:''}`);
     if (!p._ghost) L.push(`   ${[docLine(p, lg), p.weight ? `${p.weight} g` : ''].filter(Boolean).join(' · ')}`);
-    if (lg==='en' && p._k && p._k.description) L.push(`   ${p._k.description}`);
+    if (docDesc(p, lg)) L.push(`   ${docDesc(p, lg)}`);
     const qty = it.mode==='kart' ? `${F.n0(it.qty)} ${D.ctn} × ${it.upc} ${D.pcs} = ${F.n0(u)} ${D.pcs}`
       : it.mode==='pal' ? `${F.q(it.qty)} ${F.palWord(it.qty)} × ${p._cpp} ${D.ctn} × ${it.upc} ${D.pcs} = ${F.n0(u)} ${D.pcs}` : `${F.n0(u)} ${D.pcs}`;
     const price = it.price==null ? D.tTbd : `${F.n2(it.price)} ${cur}${D.tPerUnit}`;
@@ -3585,17 +3626,20 @@ $('#btnCsv').addEventListener('click', async ()=>{
    Every template is a flow of blocks laid onto real 794 x 1123 px pages (A4 at 96 dpi) by measuring in an offscreen stage:
    a block (one product, one card row, one terms paragraph…) is never split; table rows repeat the table header on the next page.
    The preview shows the same page nodes scaled to the dialog width; the PDF rasterises them with html2canvas into jsPDF.
-   Customer-facing strings come from I18N[lang].tp; the commercial terms stay English (TERMS, verbatim from the source documents). */
+   Customer-facing strings come from I18N[lang].tp; the commercial terms come from TERMS (English, verbatim from the source documents) or TERMS_PL (Polish translation). */
 const TPLS = ['classic','katalog','premium'];
 const TPL_LBL = {classic:'Klasyczny', katalog:'Katalog', premium:'Premium'};
 const tplOf = () => TPLS.includes(offer.tpl) ? offer.tpl : 'classic';
 const addMonths = (iso, n) => { const [y,m,d] = String(iso).split('-').map(Number); const t = new Date(y, m-1+n, 1, 12); const last = new Date(t.getFullYear(), t.getMonth()+1, 0).getDate(); t.setDate(Math.min(d, last)); return isoDate(t); };
 const offerNo = () => { const m = offer.meta, d = String(m.date || isoDate(new Date())).replace(/-/g,'').slice(2); const c = cv('client') ? slug(cv('client')).replace(/[^A-Za-z0-9]/g,'').slice(0,4).toUpperCase() : ''; return `${isPL()?'PL':'PG'}-${d}${c?'-'+c:''}`; };
 const dimsTxt = s => String(s||'').replace(/(\d)\s*[x×]\s*(?=\d)/gi, '$1 × ');
-const termsDoc = () => {
-  const base = TERMS[isPL() ? 'pl' : 'pg'], cur = offer.meta.currency==='PLN' ? 'PLN' : 'EUR';
-  return {...base, sections: base.sections.map(s => s.kind==='table' && Array.isArray(s.rows) ? {...s, rows: s.rows.map(r => r[0]==='Currency' ? [r[0], cur] : r)} : s)};
+/* the terms in the offer language: Polish translation (TERMS_PL) for Polish offers, the English source text (TERMS) otherwise */
+const termsDoc = (lg = docLang()) => {
+  const base = (lg==='en' ? TERMS : TERMS_PL)[isPL() ? 'pl' : 'pg'], cur = offer.meta.currency==='PLN' ? 'PLN' : 'EUR';
+  return {...base, sections: base.sections.map(s => s.kind==='table' && Array.isArray(s.rows) ? {...s, rows: s.rows.map(r => r[0]==='Currency' || r[0]==='Waluta' ? [r[0], cur] : r)} : s)};
 };
+/* Yes/No cells of the cost tables (English or Polish text) */
+const termsYn = s => /^(yes|tak)\b/i.test(s) ? 'yes' : /^(no|nie)\b/i.test(s) ? 'no' : '';
 /* customer in Poland: country Polska/Poland, or no country and a Polish NIP (10 digits, optional PL prefix) */
 const isPolishCustomer = () => { const c = cv('country').trim(), n = cv('nip').replace(/[\s-]/g,''); return c ? /^(polska|poland|pl)$/i.test(c) : /^(PL)?\d{10}$/i.test(n); };
 
@@ -3620,12 +3664,12 @@ const effPrice = it => it.price==null ? null : Math.round(it.price*(1-(it.disc||
 function docInfo(c, x){
   const {D, F, T} = c, p = x.p, it = x.it, L = x.L, dash = '—';
   const n0 = v => v==null || v==='' ? dash : F.n0(v);
-  const claims = (p._k && Array.isArray(p._k.claims) ? p._k.claims : []).filter(Boolean).map(s => c.lg==='pl' ? (T.claims[s] || s) : s);
+  const claims = (p._k && Array.isArray(p._k.claims) ? p._k.claims : []).filter(Boolean).map(s => c.lg==='pl' ? trPL(T.claims, s) : s);
   return {
     name: p._ghost ? D.unavail : docName(p, c.lg),
     id: p.id, ean: p._ean || '', weight: typeof p.weight==='number' && p.weight>0 ? `${p.weight} g` : dash,
     line: docLine(p, c.lg) || '', cat: p._cat ? (c.lg==='pl' ? D.cats[p.category] || p._cat.pl : p._cat.en) : '',
-    desc: p._k && p._k.description ? p._k.description : '', claims,
+    desc: docDesc(p, c.lg), claims,
     price: it.price==null ? null : F.n2(effPrice(it)),
     disc: '',
     units: `${F.n0(x.u)} ${D.pcs}`, cartons: `${F.q(x.c)} ${D.ctn}`,
@@ -3635,11 +3679,18 @@ function docInfo(c, x){
     upc: n0(L.unitsPerCarton), cpp: n0(L.cartonsPerPallet), upp: n0(L.unitsPerPallet),
     dims: L.cartonDims ? dimsTxt(L.cartonDims) : dash, height: L.palletHeight ? F.height(L.palletHeight) : dash,
     shelf: L.shelfLifeDays ? `${L.shelfLifeDays} ${D.days}` : dash, pick: L.shelfLifePickupDays ? `${L.shelfLifePickupDays} ${D.days}` : dash,
-    pack: L.packaging ? (c.lg==='pl' ? T.pack[L.packaging] || L.packaging : L.packaging) : dash
+    pack: L.packaging ? (c.lg==='pl' ? trPL(T.pack, L.packaging) : L.packaging) : dash
   };
 }
 const claimsHtml = (q, cls) => q.claims.length ? `<div class="${cls||'d-claims'}">${q.claims.map(s=>`<span class="d-claim">${esc(s)}</span>`).join('')}</div>` : '';
-const descHtml = (q, cls) => q.desc ? `<p class="${cls||'d-desc'}" lang="en">${esc(q.desc)}</p>` : '';
+const descHtml = (q, cls) => q.desc ? `<p class="${cls||'d-desc'}" lang="${docLang()}">${esc(q.desc)}</p>` : '';
+/* Polish text for a catalogue value (claim, packaging): exact key first, then ignoring case and spacing (values typed in the wizard) */
+function trPL(map, s){
+  if (map[s]) return map[s];
+  const k = String(s).trim().replace(/\s+/g,' ').toLowerCase();
+  const hit = Object.keys(map).find(x=>x.toLowerCase()===k);
+  return hit ? map[hit] : s;
+}
 function hdBrand(c){
   if (c.pl) return `<img class="hd-logo" src="img/logo.png" alt="GaliCrisp" width="420" height="204"><div class="hd-co">Piekarnia Galicyjska<span>${esc(c.T.mfrPL)}</span></div>`;
   const cats = CAT_ORDER.map((k,i)=>{ const s = c.D.cats[k].toLowerCase(); return i ? s : s.charAt(0).toUpperCase() + s.slice(1); }).join(' · ');
@@ -3690,22 +3741,24 @@ function sumFlow(c, key){
     return {row:key, head, html:`<tbody><tr><td class="s-no">${x.i+1}</td><td><b>${esc(q.name)}</b><span>${esc([q.id, q.ean ? 'EAN ' + q.ean : '', q.weight].filter(v=>v && v!=='—').join(' · '))}</span></td><td class="n">${q.price==null?'—':q.price}</td><td class="n">${c.F.n0(x.u)}</td><td class="n">${c.F.q(x.c)}</td><td class="n"><b>${q.value}</b></td></tr></tbody>`};
   });
 }
-/* commercial terms appendix: always starts on a new page; English text, NAME = the customer */
+/* commercial terms appendix: always starts on a new page; in the offer language (Polish translation or the English source), NAME = the customer */
 function termsFlow(c){
   if (offer.withTerms===false) return [];
-  const doc = termsDoc(), T = c.T, client = cv('client'), who = client || 'the Buyer';
+  /* English: NAME = the customer (or "the Buyer"); Polish: the defined term „Klient” in the text, NAME (cost-table headers) = the customer or "Klient" */
+  const pl = c.lg==='pl', tl = pl ? 'pl' : 'en';
+  const doc = termsDoc(c.lg), T = c.T, client = cv('client'), who = client || (pl ? 'Klient' : 'the Buyer');
   const nm = s => esc(s).replace(/\bNAME\b(\.?)/g, (x, dot) => `<span class="t-name">${esc(who)}</span>${dot && !/\.$/.test(who) ? '.' : ''}`);
-  const yn = s => /^yes/i.test(s) ? 'yes' : /^no/i.test(s) ? 'no' : '';
-  const party = c.lg==='pl' ? `<div class="t-party">${client ? T.termsParty(`<b>${esc(client)}</b>`) : esc(T.termsPartyNone)}</div>` : '';
-  const out = [{keep:true, html:`<div class="t-head" lang="en"><div class="t-kick" lang="${c.lg}">${esc(T.termsHead)}</div><h2 class="t-title">${esc(doc.title)}</h2>${party}</div>`}];
-  const li = x => ({html:`<div class="t-li" lang="en"><span class="t-n">${x.n}.</span><p>${nm(x.text)}</p></div>`});
-  const para = s => ({html:`<p class="t-p" lang="en">${nm(s)}</p>`});
+  const yn = termsYn;
+  const party = pl ? `<div class="t-party">${client ? T.termsParty(`<b>${esc(client)}</b>`) : esc(T.termsPartyNone)}</div>` : '';
+  const out = [{keep:true, html:`<div class="t-head" lang="${tl}"><div class="t-kick" lang="${c.lg}">${esc(T.termsHead)}</div><h2 class="t-title">${esc(doc.title)}</h2>${party}</div>`}];
+  const li = x => ({html:`<div class="t-li" lang="${tl}"><span class="t-n">${x.n}.</span><p>${nm(x.text)}</p></div>`});
+  const para = s => ({html:`<p class="t-p" lang="${tl}">${nm(s)}</p>`});
   const tblRows = (key, cols, rows, cls, colgroup, cellCls) => {
-    const head = `<table class="t-tbl ${cls}" lang="en">${colgroup}<thead><tr>${cols.map(h=>`<th>${nm(h)}</th>`).join('')}</tr></thead></table>`;
+    const head = `<table class="t-tbl ${cls}" lang="${tl}">${colgroup}<thead><tr>${cols.map(h=>`<th>${nm(h)}</th>`).join('')}</tr></thead></table>`;
     return rows.map(r=>({row:key, head, html:`<tbody><tr>${r.map((v,i)=>`<td${cellCls ? cellCls(v,i) : ''}>${nm(v)}</td>`).join('')}</tr></tbody>`}));
   };
   doc.sections.forEach((s, si)=>{
-    out.push({keep:true, html:`<h3 class="t-h" lang="en">${esc(s.heading)}</h3>`});
+    out.push({keep:true, html:`<h3 class="t-h" lang="${tl}">${esc(s.heading)}</h3>`});
     if (s.kind==='costs'){
       out.push(...tblRows('tc'+si, s.columns, s.rows, 't-costs', '<colgroup><col><col style="width:150px"><col style="width:150px"></colgroup>', (v,i)=>i ? ` class="yn ${yn(v)}"` : ''));
       (s.notes||[]).forEach(p=>{ out.push({html:'<div class="t-gap"></div>'}); out.push(para(p)); });
@@ -3714,7 +3767,7 @@ function termsFlow(c){
     } else if (s.kind==='list') s.items.forEach(x=>out.push(li(x)));
     else if (s.kind==='packaging'){
       (s.items||[]).forEach(x=>out.push(li(x)));
-      if (s.intro) out.push({keep:true, html:`<p class="t-p" lang="en">${nm(s.intro)}</p>`});
+      if (s.intro) out.push({keep:true, html:`<p class="t-p" lang="${tl}">${nm(s.intro)}</p>`});
       out.push(...tblRows('tp'+si, s.columns, s.rows, 't-pack', '<colgroup><col style="width:110px"><col><col></colgroup>'));
       out.push({html:'<div class="t-gap"></div>'});
       (s.itemsAfter||[]).forEach(x=>out.push(li(x)));
@@ -3767,7 +3820,7 @@ const DOC_TPL = {
       const card = x => { const q = docInfo(c, x), n = String(x.i+1).padStart(2,'0');
         return `<article class="k-card"><div class="k-stage"><div class="d-floor"></div><div class="k-pic d-pic">${docImg(x.p, true)}</div>
           <div class="k-idx"><b>${n}</b>${esc(q.id)}</div>
-          <div class="k-tag${q.price==null?' tbd':''}"><b>${q.price==null?esc(D.tTbd):q.price}</b>${q.price==null?'':`<span>${esc(cur)} ${esc(D.tPerUnit)}</span>`}</div>
+          <div class="k-tag${q.price==null?' tbd':''}"><b>${q.price==null?esc(D.tTbd):q.price}</b>${q.price==null?'':`<span>${esc(cur)}${c.en ? ' ' : ''}${esc(D.tPerUnit)}</span>`}</div>
           ${q.disc?`<div class="k-disc">−${esc(q.disc)}</div>`:''}
           ${q.claims.length?`<div class="k-claims">${q.claims.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}</div>
           <div class="k-body"><div class="k-line">${esc([q.line, q.cat].filter(Boolean).join(' · '))}</div><h3 class="k-name">${esc(q.name)}</h3>
@@ -4084,7 +4137,7 @@ $('#pvClose').addEventListener('click', ()=>$('#previewDlg').close());
 function renderTermsOpt(){
   const on = offer.withTerms!==false;
   $('#o-withTerms').checked = on;
-  $('#termsDoc').textContent = 'Dokument: ' + (isPL() ? 'Private Label — Additional Commercial Terms' : 'Brand GaliCrisp — Commercial Terms') + ' (EN)';
+  $('#termsDoc').textContent = 'Dokument: ' + (docLang()==='en' ? (isPL() ? 'Private Label — Additional Commercial Terms' : 'Brand GaliCrisp — Commercial Terms') + ' (EN)' : (isPL() ? 'Private Label — dodatkowe warunki handlowe' : 'Marka GaliCrisp — warunki handlowe') + ' (PL)');
   const mis = false; /* the terms show the offer currency (EUR, or PLN for Poland) */
   const n = $('#termsCur'); n.hidden = !mis;
   if (mis) n.textContent = `Waluta oferty (${offer.meta.currency}) różni się od waluty w warunkach handlowych (EUR) — dokument pokaże warunki bez zmian.`;
@@ -4622,7 +4675,7 @@ $('#qvManage').addEventListener('click', async e=>{
   else if (act==='ovr') wzOpen({baseId:p.id});
   else if (act==='del'){
     const inOff = inOffer(p.id);
-    const ok = await confirmBox('Usunąć produkt?', `${p.name} (${p.id}) zniknie z tablicy${d.src==='db' ? ' u całego zespołu' : ''} razem ze zdjęciem.${inOff ? ' W ofercie pozycja pokaże się jako „Produkt niedostępny”.' : ''}`, 'Usuń produkt');
+    const ok = await confirmBox('Usunąć produkt?', `${uiName(p)} (${p.id}) zniknie z tablicy${d.src==='db' ? ' u całego zespołu' : ''} razem ze zdjęciem.${inOff ? ' W ofercie pozycja pokaże się jako „Produkt niedostępny”.' : ''}`, 'Usuń produkt');
     if (ok && await cpDelete(d)){ toast(`Usunięto produkt ${p.id}`); if ($('#qvDlg').open) $('#qvDlg').close(); }
   } else if (act==='restore'){
     const ok = await confirmBox('Przywrócić dane z tabeli?', `Uzupełnienia produktu ${p.id} zostaną usunięte${p._ownPhoto ? ' (także dodane zdjęcie)' : ''}, a karta wróci do danych z tabeli produktów.`, 'Przywróć');
@@ -4832,10 +4885,10 @@ function wzOptions(){
 function wzCopyOptions(){
   const line = wzLineKey(V('wzLine')), self = wzSelfId();
   const all = PRODUCTS.filter(p=>p.id!==self && p._log && (p._log.unitsPerCarton || p._log.cartonsPerPallet));
-  const opt = p => `<option value="${esc(p.id)}">${esc(p.id)} · ${esc(p.name)}</option>`;
+  const opt = p => `<option value="${esc(p.id)}">${esc(p.id)} · ${esc(uiName(p))}</option>`;
   const same = all.filter(p=>line && p.line===line), rest = all.filter(p=>!line || p.line!==line);
   $('#wzCopy').innerHTML = '<option value="">— wybierz produkt —</option>'
-    + (same.length ? `<optgroup label="Ta sama linia: ${esc(lineName(line))}">${same.map(opt).join('')}</optgroup>` : '')
+    + (same.length ? `<optgroup label="Ta sama linia: ${esc(uiLineOf(line))}">${same.map(opt).join('')}</optgroup>` : '')
     + `<optgroup label="${same.length ? 'Pozostałe produkty' : 'Wszystkie produkty'}">${rest.map(opt).join('')}</optgroup>`;
 }
 function wzSetLog(L){
@@ -5968,13 +6021,13 @@ function prcOpenReview(res){
   $('#prcChg').innerHTML = res.changes.length ? `<div class="prc-tbl-wrap" tabindex="0" role="region" aria-label="Zmiany cen"><table class="prc-tbl"><thead><tr><th>Produkt</th><th class="n">PLN / szt.</th><th class="n">EUR / szt.</th><th class="n hide-s">Rabat</th></tr></thead><tbody>${
     res.changes.map(c=>{
       const cell = (k, f) => same2(c.o[k], c.n[k]) ? `<span>${f(c.n[k])}</span>` : `${c.o[k]==null || (k==='disc' && !c.o[k]) ? '' : `<s>${f(c.o[k])}</s> → `}<ins>${f(c.n[k])}</ins>`;
-      return `<tr><td><span class="pn" title="${esc(c.p.name)}">${esc(c.p.name)}</span><span class="pi">${esc(c.p.id)}</span>${c.isNew ? '<span class="tag">nowa</span>' : ''}</td><td class="n">${cell('pln', fmtP)}</td><td class="n">${cell('eur', fmtP)}</td><td class="n hide-s">${cell('disc', fmtD)}</td></tr>`;
+      return `<tr><td><span class="pn" title="${esc(uiName(c.p))}">${esc(uiName(c.p))}</span><span class="pi">${esc(c.p.id)}</span>${c.isNew ? '<span class="tag">nowa</span>' : ''}</td><td class="n">${cell('pln', fmtP)}</td><td class="n">${cell('eur', fmtP)}</td><td class="n hide-s">${cell('disc', fmtD)}</td></tr>`;
     }).join('')}</tbody></table></div>` : '<p class="prc-none">Brak zmian w cenach.</p>';
   $('#prcYes').innerHTML = res.yes.length ? `<ul class="prc-yes">${res.yes.map(e=>{
     const it = offer.items.find(i=>i.id===e.p.id);
     const q = e.yes.qty!=null ? `<b>${fmtQ(e.yes.qty)}</b> ${PRC_UNIT[e.yes.mode || (it ? it.mode : 'kart')]}` : it ? 'ilość bez zmian' : `<b>1</b> kart. (domyślnie)`;
     const s = it ? (prcQtyChange(e) ? 'w ofercie — nowa ilość' : 'już w ofercie') : 'nowa pozycja';
-    return `<li><span><b>${esc(e.p.id)}</b> ${esc(e.p.name)}</span><span>${q} <span class="st">· ${s}</span></span></li>`;
+    return `<li><span><b>${esc(e.p.id)}</b> ${esc(uiName(e.p))}</span><span>${q} <span class="st">· ${s}</span></span></li>`;
   }).join('')}</ul>` : '<p class="prc-none">Żaden produkt nie ma „TAK” w kolumnie „Do oferty”.</p>';
   /* options */
   const priceN = res.updated + res.added;
@@ -6125,7 +6178,7 @@ const XL_TXT = {
       price:c=>`Cena netto/szt. (${c})`, valCtn:c=>`Wartość netto za karton (${c})`, qtyC:'Ilość (kart.)', qtyU:'Ilość (szt.)', pal:'Palety', value:c=>`Wartość netto (${c})`},
     hint:'Ceny i ilości (kartony) można zmieniać — sztuki, palety i wartości przeliczą się automatycznie.',
     hintAll:'Wpisz liczbę kartonów w kolumnie „Ilość (kart.)” — sztuki, palety i wartości przeliczą się automatycznie.',
-    certCols:['Standard','Wydanie','Wynik','Nr certyfikatu','Site Code / COID','Ważny do','Jednostka certyfikująca','Zakres certyfikacji']},
+    certCols:['Standard','Wydanie','Wynik','Nr certyfikatu','Kod zakładu / COID','Ważny do','Jednostka certyfikująca','Zakres certyfikacji']},
   en:{sheet:'Offer', sheetT:'Terms', sheetC:'Certificates', file:'assortment', company:'Company', scope:'Scope',
     scopeOffer:n=>`Offer items (${n})`, scopeAll:n=>`Full assortment (${n} ${n===1?'product':'products'})`,
     noPhoto:'no photo', total:'TOTAL', page:'Page &P of &N',
@@ -6298,7 +6351,7 @@ async function xlBuildOffer(ExcelJS, scope){
     const fx = (formula, result) => result==null ? {formula} : {formula, result};
     const v = {
       no:i+1, img:thumbs[i] ? null : X.noPhoto, id:p.id, ean:p._ean || null, name:p._ghost ? D.unavail : docName(p, lg), line:docLine(p, lg) || null,
-      weight:typeof p.weight==='number' && p.weight>0 ? p.weight : null, pack:packRaw ? (lg==='pl' ? T.pack[packRaw] || packRaw : packRaw) : null,
+      weight:typeof p.weight==='number' && p.weight>0 ? p.weight : null, pack:packRaw ? (lg==='pl' ? trPL(T.pack, packRaw) : packRaw) : null,
       upc, cpl:L.cartonsPerLayer || null, lpp:L.layersPerPallet || null, cpp, upp:L.unitsPerPallet || (upc && cpp ? upc*cpp : null),
       dims:L.cartonDims ? dimsTxt(L.cartonDims).replace(/\s*mm\s*$/i, '') : null, height:L.palletHeight ? xlMetres(L.palletHeight) ?? String(L.palletHeight) : null,
       shelf, pick:L.shelfLifePickupDays || null, price,
@@ -6378,16 +6431,16 @@ async function xlBuildOffer(ExcelJS, scope){
   ws.pageSetup.printTitlesRow = `${hr}:${hr}`;
   ws.pageSetup.printArea = `A1:${xlColL(N)}${r - 1}`;
 
-  /* ---- sheet 2: commercial terms (English, NAME = the customer) ---- */
+  /* ---- sheet 2: commercial terms (offer language, NAME = the customer) ---- */
   if (offer.withTerms!==false) xlTermsSheet(sheet(X.sheetT, XLC.INK), c);
   /* ---- sheet 3: certificates ---- */
   xlCertSheet(sheet(X.sheetC, 'FFE8C088'), c);
   return {wb, filename:xlFilename(scope), count:rows.length};
 }
 function xlTermsSheet(ws, c){
-  const doc = termsDoc(), T = c.T, client = cv('client'), who = client || 'the Buyer';
+  const pl = c.lg==='pl', doc = termsDoc(c.lg), T = c.T, client = cv('client'), who = client || (pl ? 'Klient' : 'the Buyer');
   /* as in the PDF appendix; "the Buyer" is capitalised where it starts a sentence */
-  const nm = s => String(s ?? '').replace(/\bNAME\b(\.?)/g, (x, dot, at, str) => (!client && (at===0 || /\.\s+$/.test(str.slice(0, at))) ? 'The Buyer' : who) + (dot && !/\.$/.test(who) ? '.' : ''));
+  const nm = s => String(s ?? '').replace(/\bNAME\b(\.?)/g, (x, dot, at, str) => (!client && !pl && (at===0 || /\.\s+$/.test(str.slice(0, at))) ? 'The Buyer' : who) + (dot && !/\.$/.test(who) ? '.' : ''));
   const WD = [5, 40, 40, 30, 30], N = WD.length;
   ws.columns = WD.map(w=>({width:w}));
   const wOf = (a, b) => WD.slice(a-1, b).reduce((s,w)=>s + w, 0);
@@ -6418,7 +6471,7 @@ function xlTermsSheet(ws, c){
       hgt(Math.max(16, ln*13 + 4));
     });
   };
-  const yn = (t, i) => !i ? null : /^yes/i.test(t) ? {bold:true, color:{argb:XLC.GOOD}} : /^no/i.test(t) ? {color:{argb:XLC.INK3}} : null;
+  const yn = (t, i) => !i ? null : termsYn(t)==='yes' ? {bold:true, color:{argb:XLC.GOOD}} : termsYn(t)==='no' ? {color:{argb:XLC.INK3}} : null;
   doc.sections.forEach(s=>{
     put(1, N, s.heading, {size:12, bold:true}, {vertical:'bottom'}, null, {bottom:{style:'thin', color:{argb:XLC.INK}}}); hgt(22);
     hgt(4);
