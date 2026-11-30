@@ -6206,7 +6206,7 @@ const XL_TXT = {
     certCols:['Standard','Edition','Result','Certificate no.','Site Code / COID','Valid until','Certification body','Scope of certification']}
 };
 const XL_COLS = [
-  {k:'no', w:5}, {k:'img', w:8}, {k:'id', w:7.5}, {k:'ean', w:15}, {k:'name', w:27}, {k:'line', w:15}, {k:'weight', w:8.5}, {k:'pack', w:19},
+  {k:'no', w:5}, {k:'img', w:15}, {k:'id', w:7.5}, {k:'ean', w:15}, {k:'name', w:27}, {k:'line', w:15}, {k:'weight', w:8.5}, {k:'pack', w:19},
   {k:'upc', w:7.5}, {k:'cpl', w:8.5}, {k:'lpp', w:8}, {k:'cpp', w:8}, {k:'upp', w:8}, {k:'dims', w:13}, {k:'height', w:8}, {k:'shelf', w:9.5},
   {k:'pick', w:11.5}, {k:'price', w:11}, {k:'valCtn', w:12}, {k:'qtyC', w:9.5}, {k:'qtyU', w:9.5}, {k:'pal', w:8}, {k:'value', w:13}
 ];
@@ -6286,7 +6286,7 @@ async function xlBuildOffer(ExcelJS, scope){
   const sheet = (name, tab) => wb.addWorksheet(name, {properties:{tabColor:{argb:tab}, defaultRowHeight:15}, pageSetup:page(), headerFooter:{oddFooter:foot, evenFooter:foot, firstFooter:foot}});
   const [logo, thumbs] = await Promise.all([
     xlPng('img/logo.png', 240, 120),
-    mapLimit(rows, 6, x => xlPng(x.p._pack || x.p._web || null, 120, 140))
+    mapLimit(rows, 6, x => xlPng(x.p._pack || x.p._web || null, 300, 400))
   ]);
 
   /* ---- sheet 1: the offer ---- */
@@ -6352,7 +6352,7 @@ async function xlBuildOffer(ExcelJS, scope){
     cell.alignment = {vertical:'middle', horizontal:['name','line','pack'].includes(k.k) ? 'left' : 'center', wrapText:true};
     cell.border = {left:{style:'thin', color:{argb:'FF3A3234'}}, right:{style:'thin', color:{argb:'FF3A3234'}}};
   });
-  const RH = 58, rowPx = RH*4/3, imgCol = XL_COL.img - 1, imgColPx = xlColPx(XL_COLS[imgCol].w);
+  const RH = 100, rowPx = RH*4/3, imgCol = XL_COL.img - 1, imgColPx = xlColPx(XL_COLS[imgCol].w);
   const thin = {style:'thin', color:{argb:XLC.LINE}};
   const LEFT = ['id','ean','name','line','pack'], MONEY = ['price','valCtn','value'];
   let anyPrice = false;
@@ -6395,7 +6395,7 @@ async function xlBuildOffer(ExcelJS, scope){
     if (t){
       try {
         const id = wb.addImage({base64:t.data, extension:'png'});
-        let dh = 70, dw = dh*t.w/t.h;
+        let dh = 120, dw = dh*t.w/t.h;
         if (dw > imgColPx - 8){ dw = imgColPx - 8; dh = dw*t.h/t.w; }
         dw = Math.round(dw); dh = Math.round(dh);
         ws.addImage(id, {tl:{nativeCol:imgCol, nativeColOff:Math.max(0, Math.round((imgColPx - dw)/2))*XL_EMU, nativeRow:r-1, nativeRowOff:Math.max(0, Math.round((rowPx - dh)/2))*XL_EMU},
