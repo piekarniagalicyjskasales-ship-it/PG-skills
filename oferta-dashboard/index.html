@@ -1980,6 +1980,11 @@ const LINE_NAMES = {
   'cheese straws':'Cheese Straws',
   'Mini Straws':'Mini Straws'
 };
+/* Polish product and line names for Polish offer documents (as on galicrisp.pl: line + flavour + weight) */
+const NAMES_PL = {"PG01": "PIECZYWO CHRUPKIE 3 ZIARNA 135 G", "PG02": "PIECZYWO CHRUPKIE ORKISZ & SŁONECZNIK 135 G", "PG03": "PIECZYWO CHRUPKIE DYNIA & SER 135 G", "PG04": "PIECZYWO CHRUPKIE SER & POMIDOR 135 G", "PG05": "PIECZYWO CHRUPKIE SER & CEBULA 135 G", "PG06": "PIECZYWO CHRUPKIE 3 ZIARNA 180 G", "PG07": "PIECZYWO CHRUPKIE DYNIA & SER 180 G", "PG08": "PIECZYWO CHRUPKIE 5 ZBÓŻ 180 G", "PG09": "PIECZYWO CHRUPKIE ORKISZ & SŁONECZNIK 180 G", "PG10": "PIECZYWO CHRUPKIE DELI KARMELIZOWANA CEBULA 180 G", "PG11": "PIECZYWO CHRUPKIE DELI SER & POMIDOR 180 G", "PG12": "PIECZYWO CHRUPKIE DELI 3 SERY 180 G", "PG13": "PIECZYWO CHRUPKIE ARTISAN WIELOZIARNISTE 130 G", "PG14": "PIECZYWO CHRUPKIE ARTISAN DYNIA & SER 130 G", "PG15": "PIECZYWO CHRUPKIE PEŁNOZIARNISTE SER & DYNIA 200 G", "PG16": "PIECZYWO CHRUPKIE PEŁNOZIARNISTE 3 ZIARNA 200 G", "PG17": "PIECZYWO CHRUPKIE WYSOKOBIAŁKOWE CEBULA 180 G", "PG18": "PIECZYWO CHRUPKIE WYSOKOBIAŁKOWE 3 ZIARNA 180 G", "PG19": "PIECZYWKO ZIARNA & SÓL MORSKA 130 G", "PG20": "PIECZYWKO 3 SERY 130 G", "PG21": "PIECZYWKO POMIDOR & BAZYLIA 130 G", "PG22": "PIECZYWKO SER & POMIDOR 130 G", "PG23": "PIECZYWKO SER & CEBULA 130 G", "PG24": "PIECZYWKO SEZAM & BURAK 130 G", "PG25": "KRAKERSY DELI POMIDOR & BAZYLIA 130 G", "PG26": "KRAKERSY DELI NA ZAKWASIE 130 G", "PG27": "KRAKERSY DELI Z ZIARNAMI 100 G", "PG28": "KRAKERSY DELI NA ZAKWASIE 100 G", "PG29": "KRAKERSY ŻYTNIE PREMIUM ROZMARYN & SÓL MORSKA 100 G", "PG30": "DIP FOCACCIA OLIWA Z OLIWEK & SÓL MORSKA 120 G", "PG31": "DIP FOCACCIA OLIWA Z OLIWEK & ZIOŁA PROWANSALSKIE 120 G", "PG32": "DIP FOCACCIA 3 SERY 120 G", "PG33": "FOCACCIA SNACK OLIWA Z OLIWEK & ZIOŁA PROWANSALSKIE 100 G", "PG34": "FOCACCIA SNACK 3 SERY 100 G", "PG35": "FOCACCIA SNACK OLIWA Z OLIWEK & SÓL MORSKA 100 G", "PG36": "CRISPIES SER GOUDA & CEBULA 90 G", "PG37": "CRISPIES SER GOUDA 90 G", "PG38": "STRAWS SER GOUDA 100 G", "PG39": "STRAWS ZIARNA & SER GOUDA 100 G", "PG40": "MINI STRAWS SER GOUDA 100 G"};
+const LINES_PL = {"Classic Crispbread": "Pieczywo chrupkie Classic", "Bakery Crispbread": "Pieczywo chrupkie", "Deli Sourdough Crispbread": "Pieczywo chrupkie Deli na zakwasie", "Artisan Sourdough Crispbread": "Pieczywo chrupkie Artisan na zakwasie", "Wholegrain Crispbread": "Pieczywo chrupkie pełnoziarniste", "Protein Crispbread": "Pieczywo chrupkie wysokobiałkowe", "Crispy Flatbread": "Pieczywko", "Deli Classic Crackers": "Krakersy Deli", "Deli Seeded Crackers": "Krakersy Deli", "Premium Rye Crackers": "Krakersy żytnie Premium", "Dip Focaccia": "Dip Focaccia", "Dip Focaccia Cheese": "Dip Focaccia", "Dip Focaccia Snack": "Focaccia Snack", "Cheese Crispies": "Crispies", "Cheese Straws": "Straws", "Mini Straws": "Mini Straws"};
+const docName = (p, lg) => (lg || docLang())==='pl' && NAMES_PL[p.id] ? NAMES_PL[p.id] : p.name;
+const docLine = (p, lg) => (lg || docLang())==='pl' ? (LINES_PL[p._line] || p._line) : p._line;
 const WEIGHTS = [90,100,120,130,135,180,200];
 const titleCase = s => String(s||'').toLowerCase().replace(/(^|[\s\-&\/])([a-ząćęłńóśźż])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bDip\b/g,'Dip');
 const lineName = l => LINE_NAMES[l] || titleCase(l);
@@ -3457,7 +3462,7 @@ $('#qvClose').addEventListener('click', ()=>$('#qvDlg').close());
 function exportRows(){
   return offer.items.map((it,i)=>{
     const p = prodOf(it.id);
-    return {lp:i+1, id:p.id, ean:p._ean, name:p._ghost ? I18N[docLang()].unavail : p.name, line:p._line, weight:p.weight==null?'':p.weight, price:it.price, units:unitsOf(it), cartons:cartonsOf(it), upc:it.upc, pallets:palletsOf(it), shelf:p._log.shelfLifeDays||null, disc:it.disc||0, value:lineValue(it)};
+    return {lp:i+1, id:p.id, ean:p._ean, name:p._ghost ? I18N[docLang()].unavail : docName(p), line:docLine(p), weight:p.weight==null?'':p.weight, price:it.price, units:unitsOf(it), cartons:cartonsOf(it), upc:it.upc, pallets:palletsOf(it), shelf:p._log.shelfLifeDays||null, disc:it.disc||0, value:lineValue(it)};
   });
 }
 const num2 = n => n==null || !isFinite(n) ? '' : String(Math.round(n*100)/100).replace('.',',');
@@ -3514,8 +3519,8 @@ function toText(){
   if (!offer.items.length) L.push(D.noItems);
   offer.items.forEach((it,i)=>{
     const p = prodOf(it.id), u = unitsOf(it);
-    L.push(`${i+1}. ${p._ghost ? D.unavail : p.name} [${p.id}]${p._ean?` · EAN ${p._ean}`:''}`);
-    if (!p._ghost) L.push(`   ${[p._line, p.weight ? `${p.weight} g` : ''].filter(Boolean).join(' · ')}`);
+    L.push(`${i+1}. ${p._ghost ? D.unavail : docName(p, lg)} [${p.id}]${p._ean?` · EAN ${p._ean}`:''}`);
+    if (!p._ghost) L.push(`   ${[docLine(p, lg), p.weight ? `${p.weight} g` : ''].filter(Boolean).join(' · ')}`);
     if (lg==='en' && p._k && p._k.description) L.push(`   ${p._k.description}`);
     const qty = it.mode==='kart' ? `${F.n0(it.qty)} ${D.ctn} × ${it.upc} ${D.pcs} = ${F.n0(u)} ${D.pcs}`
       : it.mode==='pal' ? `${F.q(it.qty)} ${F.palWord(it.qty)} × ${p._cpp} ${D.ctn} × ${it.upc} ${D.pcs} = ${F.n0(u)} ${D.pcs}` : `${F.n0(u)} ${D.pcs}`;
@@ -3617,9 +3622,9 @@ function docInfo(c, x){
   const n0 = v => v==null || v==='' ? dash : F.n0(v);
   const claims = (p._k && Array.isArray(p._k.claims) ? p._k.claims : []).filter(Boolean).map(s => c.lg==='pl' ? (T.claims[s] || s) : s);
   return {
-    name: p._ghost ? D.unavail : p.name,
+    name: p._ghost ? D.unavail : docName(p, c.lg),
     id: p.id, ean: p._ean || '', weight: typeof p.weight==='number' && p.weight>0 ? `${p.weight} g` : dash,
-    line: p._line || '', cat: p._cat ? (c.lg==='pl' ? D.cats[p.category] || p._cat.pl : p._cat.en) : '',
+    line: docLine(p, c.lg) || '', cat: p._cat ? (c.lg==='pl' ? D.cats[p.category] || p._cat.pl : p._cat.en) : '',
     desc: p._k && p._k.description ? p._k.description : '', claims,
     price: it.price==null ? null : F.n2(effPrice(it)),
     disc: '',
@@ -6292,7 +6297,7 @@ async function xlBuildOffer(ExcelJS, scope){
     const shelf = L.shelfLifeDays ? (L.shelfLifeNote ? `${L.shelfLifeDays} (${lg==='pl' ? D.shelfNote[L.shelfLifeNote] || L.shelfLifeNote : L.shelfLifeNote})` : L.shelfLifeDays) : null;
     const fx = (formula, result) => result==null ? {formula} : {formula, result};
     const v = {
-      no:i+1, img:thumbs[i] ? null : X.noPhoto, id:p.id, ean:p._ean || null, name:p._ghost ? D.unavail : p.name, line:p._line || null,
+      no:i+1, img:thumbs[i] ? null : X.noPhoto, id:p.id, ean:p._ean || null, name:p._ghost ? D.unavail : docName(p, lg), line:docLine(p, lg) || null,
       weight:typeof p.weight==='number' && p.weight>0 ? p.weight : null, pack:packRaw ? (lg==='pl' ? T.pack[packRaw] || packRaw : packRaw) : null,
       upc, cpl:L.cartonsPerLayer || null, lpp:L.layersPerPallet || null, cpp, upp:L.unitsPerPallet || (upc && cpp ? upc*cpp : null),
       dims:L.cartonDims ? dimsTxt(L.cartonDims).replace(/\s*mm\s*$/i, '') : null, height:L.palletHeight ? xlMetres(L.palletHeight) ?? String(L.palletHeight) : null,
