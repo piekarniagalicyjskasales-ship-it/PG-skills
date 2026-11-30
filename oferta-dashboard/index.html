@@ -1609,6 +1609,7 @@ table.ptable{min-width:760px}
             <button class="btn btn-sm btn-ghost" id="btnStdTerms" type="button" aria-haspopup="dialog" title="Waluta EUR (PLN dla klienta z Polski), ważność 6 miesięcy, EXW Jeżowe, przedpłata (i MOQ dla Private Label) — wg warunków handlowych"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Zastosuj warunki standardowe</button>
           </div>
           <div class="meta-grid" role="group" aria-labelledby="termsHead">
+            <div class="fld full"><label for="o-no">Nr oferty</label><input class="inp" id="o-no" data-meta="offerNo" maxlength="40" autocomplete="off" spellcheck="false"><span class="fhint">Wpisz własny numer albo zostaw puste — numer nada się automatycznie.</span></div>
             <div class="fld"><label for="o-date">Data oferty</label><input class="inp" type="date" id="o-date" data-meta="date"></div>
             <div class="fld"><label for="o-valid">Ważna do</label><input class="inp" type="date" id="o-valid" data-meta="validUntil"></div>
             <div class="fld"><label for="o-cur">Waluta</label><select class="inp" id="o-cur" data-meta="currency"><option>PLN</option><option>EUR</option></select></div>
@@ -2483,7 +2484,7 @@ function parseCustomer(text){
 /* ---------- offer state ---------- */
 function newOffer(){
   const today = isoDate(new Date());
-  return {type:'pg',lang:'pl',meta:{client:'',contact:'',street:'',postal:'',city:'',country:'',nip:'',krs:'',email:'',phone:'',date:today,validUntil:addDays(today,30),currency:'PLN',terms:'',notes:'',brand:'',packaging:'',moq:'',leadTime:''},items:[],globalDiscount:0,isExample:false,savedId:null,tpl:'classic',withTerms:true,autoPrice:false};
+  return {type:'pg',lang:'pl',meta:{client:'',contact:'',street:'',postal:'',city:'',country:'',nip:'',krs:'',email:'',phone:'',offerNo:'',date:today,validUntil:addDays(today,30),currency:'PLN',terms:'',notes:'',brand:'',packaging:'',moq:'',leadTime:''},items:[],globalDiscount:0,isExample:false,savedId:null,tpl:'classic',withTerms:true,autoPrice:false};
 }
 /* offer type: 'pg' = GaliCrisp brand (default, also for older saved offers), 'pl' = Private Label (client's brand) */
 const OTYPE_LBL = {pg:'Oferta PG', pl:'Private Label'};
@@ -2935,8 +2936,10 @@ function renderItems(){
     : `<li class="offer-empty">Oferta jest pusta. Dodaj produkty z tablicy po lewej${matchMedia('(max-width:1099.98px)').matches?' (zamknij panel)':''}.</li>`;
   updateComputed();
 }
+function syncNoPh(){ const el = document.getElementById('o-no'); if (el) el.placeholder = 'automatycznie: ' + autoOfferNo(); }
 function renderMeta(){
   document.querySelectorAll('[data-meta]').forEach(el=>{ el.value = offer.meta[el.dataset.meta] ?? ''; });
+  syncNoPh();
   $('#g-disc').value = offer.globalDiscount ? String(offer.globalDiscount).replace('.',',') : '';
   $('#exampleNote').hidden = !offer.isExample;
   $('#metaBox').open = offer.items.length===0;
@@ -3016,6 +3019,7 @@ function setLang(lg){
   }
 }
 function setType(t){
+  setTimeout(syncNoPh, 0);
   if (!OTYPE_LBL[t] || offer.type===t) return;
   offer.type = t;
   renderType(); renderTermsOpt(); persist();
@@ -3186,7 +3190,7 @@ $('#products').addEventListener('click', e=>{
 /* ---------- events: offer ---------- */
 function clearExampleFlag(){ if (offer.isExample){ offer.isExample=false; $('#exampleNote').hidden=true; } }
 document.querySelectorAll('[data-meta]').forEach(el=>{
-  el.addEventListener('input', ()=>{ offer.meta[el.dataset.meta] = el.value; if (el.dataset.meta==='client') clearExampleFlag(); if (el.dataset.meta==='currency'){ renderCur(); updateComputed(); renderTermsOpt(); prcOnCurrency(); } if (el.dataset.meta==='nip' || el.dataset.meta==='email') updateCustHints(); renderMetaSum(); persist(); });
+  el.addEventListener('input', ()=>{ setTimeout(syncNoPh, 0); offer.meta[el.dataset.meta] = el.value; if (el.dataset.meta==='client') clearExampleFlag(); if (el.dataset.meta==='currency'){ renderCur(); updateComputed(); renderTermsOpt(); prcOnCurrency(); } if (el.dataset.meta==='nip' || el.dataset.meta==='email') updateCustHints(); renderMetaSum(); persist(); });
 });
 $('#o-date').addEventListener('change', e=>{ if (e.target.value){ offer.meta.validUntil = addDays(e.target.value,30); $('#o-valid').value = offer.meta.validUntil; persist(); } });
 $('#g-disc').addEventListener('input', e=>{ offer.globalDiscount = Math.min(100, Math.max(0, parseNum(e.target.value)||0)); updateComputed(); persist(); });
@@ -3547,6 +3551,7 @@ function toText(){
   L.push(`${D.taxId}: ${COMPANY.taxId} · ${D.phoneShort} ${COMPANY.phone} · ${COMPANY.email}`);
   L.push('');
   L.push(`${D.offerType}: ${D.otype[offer.type]}`);
+  L.push(`${D.tp.no}: ${offerNo()}`);
   plRows().forEach(([k,v])=>L.push(`${k}: ${v}`));
   if (m.client) L.push(`${D.client}: ${m.client}`);
   const addr = custAddrLines();
@@ -3631,7 +3636,9 @@ const TPLS = ['classic','katalog','premium'];
 const TPL_LBL = {classic:'Klasyczny', katalog:'Katalog', premium:'Premium'};
 const tplOf = () => TPLS.includes(offer.tpl) ? offer.tpl : 'classic';
 const addMonths = (iso, n) => { const [y,m,d] = String(iso).split('-').map(Number); const t = new Date(y, m-1+n, 1, 12); const last = new Date(t.getFullYear(), t.getMonth()+1, 0).getDate(); t.setDate(Math.min(d, last)); return isoDate(t); };
-const offerNo = () => { const m = offer.meta, d = String(m.date || isoDate(new Date())).replace(/-/g,'').slice(2); const c = cv('client') ? slug(cv('client')).replace(/[^A-Za-z0-9]/g,'').slice(0,4).toUpperCase() : ''; return `${isPL()?'PL':'PG'}-${d}${c?'-'+c:''}`; };
+/* offer number: typed in by hand (Dane oferty → Nr oferty), else generated from type, date and customer */
+const offerNo = () => cv('offerNo') || autoOfferNo();
+const autoOfferNo = () => { const m = offer.meta, d = String(m.date || isoDate(new Date())).replace(/-/g,'').slice(2); const c = cv('client') ? slug(cv('client')).replace(/[^A-Za-z0-9]/g,'').slice(0,4).toUpperCase() : ''; return `${isPL()?'PL':'PG'}-${d}${c?'-'+c:''}`; };
 const dimsTxt = s => String(s||'').replace(/(\d)\s*[x×]\s*(?=\d)/gi, '$1 × ');
 /* the terms in the offer language: Polish translation (TERMS_PL) for Polish offers, the English source text (TERMS) otherwise */
 const termsDoc = (lg = docLang()) => {
