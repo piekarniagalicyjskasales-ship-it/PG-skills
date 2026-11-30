@@ -109,7 +109,7 @@
  },
  {
   "id": "PG10",
-  "name": "DELI CRISPBREAD CARMELIZED ONION 180 G",
+  "name": "DELI CRISPBREAD CHEESE & CARAMELIZED ONION 180 G",
   "category": "CRISPBREAD",
   "slide": "CRISPBREAD",
   "segment": null,
@@ -157,7 +157,7 @@
  },
  {
   "id": "PG14",
-  "name": "ARTISAN CRISPBREAD CHEESE & PUMPKIN 130 G",
+  "name": "ARTISAN CRISPBREAD PUMPKIN & CHEESE 130 G",
   "category": "CRISPBREAD",
   "slide": "CRISPBREAD",
   "segment": null,
@@ -169,7 +169,7 @@
  },
  {
   "id": "PG15",
-  "name": "WHOLEGRAIN CRISPBREAD PUMPKIN & CHEESE 200 G",
+  "name": "WHOLEGRAIN CRISPBREAD CHEESE & PUMPKIN 200 G",
   "category": "CRISPBREAD",
   "slide": "CRISPBREAD",
   "segment": null,
@@ -301,7 +301,7 @@
  },
  {
   "id": "PG26",
-  "name": "CLASSIC CRACKERS WITH SOURDOUGH 130 G",
+  "name": "CLASSIC CRACKERS WITH SOURDOUGH AND NIGELLA SEEDS 130 G",
   "category": "CRACKERS",
   "slide": "CRACKERS",
   "segment": "CHEESE BOARD CRACKERS",
@@ -325,7 +325,7 @@
  },
  {
   "id": "PG28",
-  "name": "CLASSIC CRACKERS 100 G",
+  "name": "CLASSIC CRACKERS WITH SOURDOUGH 100 G",
   "category": "CRACKERS",
   "slide": "CRACKERS",
   "segment": "CHEESE BOARD CRACKERS",
@@ -337,7 +337,7 @@
  },
  {
   "id": "PG29",
-  "name": "CRACKERS ROSEMARY & SEA SALT 100 G",
+  "name": "RYE CRACKERS SEA SALT & ROSEMARY 100 G",
   "category": "CRACKERS",
   "slide": "RYE CRACKERS",
   "segment": "CHEESE BOARD CRACKERS",
@@ -385,7 +385,7 @@
  },
  {
   "id": "PG33",
-  "name": "FOCACCIA SNACKS OLIVE OIL & HERBS 100 G",
+  "name": "FOCACCIA SNACK OLIVE OIL & HERBS 100 G",
   "category": "SNACKS",
   "slide": "SNACKS",
   "segment": "Bakery DIP snack",
@@ -397,7 +397,7 @@
  },
  {
   "id": "PG34",
-  "name": "FOCACCIA SNACKS TRIPLE CHEESE 100 G",
+  "name": "FOCACCIA SNACK TRIPLE CHEESE 100 G",
   "category": "SNACKS",
   "slide": "SNACKS",
   "segment": "Bakery DIP snack",
@@ -409,7 +409,7 @@
  },
  {
   "id": "PG35",
-  "name": "FOCACCIA SNACKS OLIVE OIL & SEA SALT 100 G",
+  "name": "FOCACCIA SNACK OLIVE OIL & SEA SALT 100 G",
   "category": "SNACKS",
   "slide": "SNACKS",
   "segment": "Bakery DIP snack",
@@ -421,7 +421,7 @@
  },
  {
   "id": "PG36",
-  "name": "CRISPIES GOUDA CHEESE & ONION 90 G",
+  "name": "GOUDA CHEESE & ONION CRISPIES 90 G",
   "category": "SAVOURY BISCUITS",
   "slide": "SAVOURY BISCUITS",
   "segment": "Layered Cheese Crisp snack",
@@ -433,7 +433,7 @@
  },
  {
   "id": "PG37",
-  "name": "CRISPIES GOUDA CHEESE 90 G",
+  "name": "GOUDA CHEESE CRISPIES 90 G",
   "category": "SAVOURY BISCUITS",
   "slide": "SAVOURY BISCUITS",
   "segment": "Layered Cheese Crisp snack",
@@ -445,7 +445,7 @@
  },
  {
   "id": "PG38",
-  "name": "STRAWS GOUDA CHEESE 100 G",
+  "name": "GOUDA CHEESE STRAWS 100 G",
   "category": "SAVOURY BISCUITS",
   "slide": "SAVOURY BISCUITS",
   "segment": "Cheese stick pastry",
@@ -457,7 +457,7 @@
  },
  {
   "id": "PG39",
-  "name": "STRAWS SEEDS & GOUDA CHEESE 100 G",
+  "name": "SEEDS & GOUDA CHEESE STRAWS 100 G",
   "category": "SAVOURY BISCUITS",
   "slide": "SAVOURY BISCUITS",
   "segment": "Cheese stick pastry",
@@ -469,7 +469,7 @@
  },
  {
   "id": "PG40",
-  "name": "MINI STRAWS GOUDA CHEESE 100 G",
+  "name": "GOUDA CHEESE MINI STRAWS 100 G",
   "category": "SAVOURY BISCUITS",
   "slide": "SAVOURY BISCUITS",
   "segment": "Savoury Cheese Pastry Snacks",
