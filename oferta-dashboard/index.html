@@ -1145,7 +1145,7 @@ table.ptable{min-width:760px}
 .k-hero-txt{position:absolute;left:40px;top:34px;width:350px}
 .k-hero.solo .k-hero-txt{width:620px}
 .k-kick{font-family:var(--d-disp);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--d-gold)}
-.k-hero h1{font-family:var(--d-serif);font-weight:500;font-style:italic;font-size:40px;line-height:1.06;margin:10px 0 18px;color:#fff}
+.k-hero h1{font-family:var(--d-disp);font-weight:600;text-transform:uppercase;letter-spacing:.01em;font-size:40px;line-height:1.08;margin:10px 0 18px;color:#fff}
 .k-for{font-family:var(--d-disp);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#F4C9D0}
 .k-client{font-size:19px;font-weight:700;line-height:1.18;margin-top:3px;overflow-wrap:anywhere}
 .k-meta{margin-top:12px;font-size:9.5px;color:#F4C9D0;line-height:1.5}
@@ -1240,8 +1240,8 @@ table.ptable{min-width:760px}
 .pc-logo.pc-logo-main{display:block;width:max-content;margin-bottom:24px}
 .pc-logo.pc-logo-main img{height:46px}
 .pc-kick{font-family:var(--d-disp);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--d-gold)}
-.pc-h{font-family:var(--d-serif);font-weight:500;font-size:64px;line-height:1.04;margin:12px 0 26px;color:#fff}
-.pc-h em{font-style:italic;color:var(--d-gold)}
+.pc-h{font-family:var(--d-disp);font-weight:600;text-transform:uppercase;letter-spacing:.01em;font-size:64px;line-height:1.06;margin:12px 0 26px;color:#fff}
+.pc-h em{font-style:normal;color:var(--d-gold)}
 .pc-rule{width:64px;height:3px;background:var(--d-red);margin-bottom:20px}
 .pc-for{font-family:var(--d-disp);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#B9AA9B}
 .pc-client{font-family:var(--d-serif);font-style:italic;font-weight:500;font-size:30px;line-height:1.15;color:#fff;margin-top:6px;overflow-wrap:anywhere}
@@ -3831,7 +3831,7 @@ const DOC_TPL = {
       const heroP = []; c.lines.forEach(x=>{ if (heroP.length<3 && docSrc(x.p) && !heroP.includes(x.p)) heroP.push(x.p); });
       const order = heroP.length===3 ? [heroP[1], heroP[0], heroP[2]] : heroP.length===2 ? [heroP[0], null, heroP[1]] : heroP.length===1 ? [null, heroP[0], null] : [];
       const packs = order.map((p,i)=>p ? `<div class="k-hp n${i}"><div class="d-floor"></div><div class="d-pic">${docImg(p, true)}</div></div>` : '').join('');
-      out.push({html:`<div class="k-hero${packs?'':' solo'}"><div class="k-hero-txt"><div class="k-kick">${esc(docTitle(c.lg))}</div><h1>${esc(c.pl ? T.heroPL : T.heroPG)}</h1><div class="k-for">${esc(T.preparedFor)}</div><div class="k-client">${esc(cv('client')) || '—'}</div>
+      out.push({html:`<div class="k-hero${packs?'':' solo'}"><div class="k-hero-txt"><div class="k-kick">${esc(docTitle(c.lg))}</div><h1>${c.pl ? esc(T.heroPL).replace(/\.\s+(.+)$/, '.<br>$1') : esc(T.heroPG)}</h1><div class="k-for">${esc(T.preparedFor)}</div><div class="k-client">${esc(cv('client')) || '—'}</div>
         <div class="k-meta">${esc(T.no)} <b>${esc(c.no)}</b> · ${esc(F.dateLong(m.date))}<br>${esc(D.valid)}: <b>${esc(F.dateLong(m.validUntil))}</b>${c.pl && cv('brand') ? `<br>${esc(D.brand)}: <b>${esc(cv('brand'))}</b>` : ''}</div></div>${packs?`<div class="k-hero-packs">${packs}</div>`:''}</div>`});
       out.push({html:`<div class="k-parties">${sellerHtml(c)}${buyerHtml(c)}<div class="d-party k-cond"><div class="d-k">${esc(T.cond)}</div><dl>${condRows(c).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div></div>`});
       out.push({keep:true, html:secHtml(T.products, T.positions(c.lines.length))});
