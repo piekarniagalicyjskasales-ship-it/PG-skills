@@ -610,6 +610,20 @@ dialog[open]::backdrop{opacity:1}
 .saved-list .sname{font-weight:700}
 .saved-list .smeta{font-size:var(--t-xs);color:var(--ink-3);font-variant-numeric:tabular-nums}
 .saved-list .sbtns{display:flex;gap:4px;align-items:center}
+.paste-btn{height:42px;border-radius:999px;gap:7px;padding:0 16px;flex:0 0 auto}
+.paste-btn svg{width:17px;height:17px}
+.paste-area{min-height:150px;white-space:pre-wrap;font-size:13px}
+.paste-sum{margin:10px 0 6px;font-size:13px;color:var(--ink-2);min-height:1.2em}
+.paste-sum b{color:var(--ink)}
+.paste-res{list-style:none;margin:0;padding:0;max-height:min(38vh, 320px);overflow:auto;border:1px solid var(--line);border-radius:var(--r-sm)}
+.paste-res:empty{display:none}
+.paste-res li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:7px 10px;font-size:13px;border-top:1px solid var(--line)}
+.paste-res li:first-child{border-top:0}
+.paste-res .pr-ic{font-weight:700;text-align:center}
+.paste-res .ok .pr-ic{color:var(--good, #1f6b3a)}
+.paste-res .bad .pr-ic, .paste-res .bad .pr-note{color:var(--crit)}
+.paste-res .pr-src{display:block;font-size:11.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.paste-res .pr-q{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
 .copy-area{width:100%;min-height:220px;font-family:var(--f-mono);font-size:12px;border-radius:var(--r-sm);border:1px solid var(--field-border);background:var(--field);padding:10px;white-space:pre;overflow:auto}
 
 /* quick view */
@@ -1474,6 +1488,10 @@ table.ptable{min-width:760px}
             <input id="q" type="search" placeholder="Szukaj: nazwa, linia, opis, ID, EAN…" autocomplete="off">
             <kbd aria-hidden="true">/</kbd>
           </div>
+          <button class="btn paste-btn" id="btnPaste" type="button" aria-haspopup="dialog" title="Wklej listę produktów (kody PG, EAN-y albo nazwy, z ilościami lub bez) i dodaj je do oferty jednym kliknięciem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>
+            Wklej listę
+          </button>
           <label for="lineSel" class="sr-only">Linia produktowa</label>
           <select id="lineSel" class="select"></select>
         </div>
@@ -1701,9 +1719,21 @@ table.ptable{min-width:760px}
 <dialog id="savedDlg" aria-labelledby="svTitle">
   <div class="dlg glass">
     <h3 id="svTitle">Zapisane oferty</h3>
-    <p>Szkice są przechowywane tylko w tej przeglądarce.</p>
+    <p>Szkice są w tej przeglądarce. „Zapisz wszystkie” zapisuje je też na Twoim koncie, dostępnym na każdym urządzeniu.</p>
     <ul class="saved-list" id="savedList"></ul>
     <div class="dlg-actions"><button class="btn" id="svClose" type="button">Zamknij</button></div>
+  </div>
+</dialog>
+
+<dialog id="pasteDlg" aria-labelledby="paTitle" aria-describedby="paHelp">
+  <div class="dlg glass" style="width:min(720px, calc(100vw - 32px))">
+    <h3 id="paTitle">Wklej listę produktów</h3>
+    <p id="paHelp">Jeden produkt w wierszu: kod (np. PG01), EAN albo nazwa po polsku lub angielsku. Ilość w sztukach na końcu wiersza lub w osobnej kolumnie (np. „PG01 120”, „5906684920885;300”); „kart.” lub „pal.” po liczbie przelicza na sztuki. Można wkleić kolumny z Excela.</p>
+    <label for="pasteArea" class="sr-only">Lista produktów</label>
+    <textarea id="pasteArea" class="copy-area paste-area" spellcheck="false" placeholder="PG01 120&#10;5906684921363	300&#10;Pieczywo chrupkie 3 ziarna 180 g – 2 kart.&#10;GOUDA CHEESE MINI STRAWS 100 G"></textarea>
+    <div class="paste-sum" id="pasteSum" aria-live="polite"></div>
+    <ul class="paste-res" id="pasteRes"></ul>
+    <div class="dlg-actions"><button class="btn btn-ghost" id="paCancel" type="button">Anuluj</button><button class="btn btn-primary" id="paAdd" type="button" disabled>Dodaj do oferty</button></div>
   </div>
 </dialog>
 
@@ -3172,6 +3202,117 @@ function removeProduct(id){
 
 /* ---------- events: filters ---------- */
 $('#q').addEventListener('input', e=>{ ui.q = e.target.value.trim(); renderCatChips(); renderProducts(); });
+
+/* ---------- paste a list of products (IDs, EANs or names, with quantities) ---------- */
+const pNorm = s => String(s || '').toUpperCase().replace(/Ł/g, 'L').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' & ').replace(/[^A-Z0-9&]+/g, ' ').replace(/\s+/g, ' ').trim();
+const P_ID = /\bPG\s?-?(\d{1,3})\b/gi, P_EAN = /(?<!\d)(\d{13})(?!\d)/g;
+function pasteCands(){ return PRODUCTS.filter(p=>!p._ghost && byId[p.id]); }
+function pasteIdOf(n){ const id = 'PG' + String(Number(n)).padStart(2, '0'); return byId[id] ? id : null; }
+/* trailing quantity: "120", "120 szt", "2 kart.", "1 pal" (never the "135 g" weight) */
+function pasteQty(rest){
+  const m = rest.match(/(?:^|[\s;:,|=x×–-])(\d{1,7}(?:[.,]\d+)?)\s*(szt(?:uk[ia]?)?\.?|pcs\.?|kart(?:on(?:y|ów)?)?\.?|ctn\.?|cartons?|pal(?:ety|eta|et)?\.?|pallets?)?\s*$/i);
+  if (!m) return null;
+  const before = rest.slice(0, m.index + m[0].length - m[0].trimStart().length);
+  const n = parseFloat(m[1].replace(',', '.')); if (!(n > 0)) return null;
+  const u = (m[2] || '').toLowerCase();
+  return {n, unit: /^(kart|ctn|carton)/.test(u) ? 'kart' : /^pal/.test(u) ? 'pal' : 'szt', cut: before.length};
+}
+function pasteByName(text){
+  const q = pNorm(text); if (q.length < 3) return {ids: []};
+  const qt = q.split(' '), qn = qt.filter(t=>/^\d+$/.test(t));
+  let best = 0, ids = [];
+  pasteCands().forEach(p=>{
+    for (const nm of [p.name, NAMES_PL[p.id]]){
+      if (!nm) continue;
+      const pt = pNorm(nm).split(' ');
+      /* every number in the line (weight, "3 seeds") has to be in the name */
+      if (qn.some(n=>!pt.includes(n))) continue;
+      const hit = pt.filter(t=>qt.includes(t)).length;
+      /* every word typed is in the name ("krakersy żytnie rozmaryn") counts as a match too */
+      const inName = qt.length >= 2 && qt.every(t=>t==='&' || pt.includes(t));
+      const sc = Math.max(hit / pt.length, inName ? 0.6 + 0.4 * hit / pt.length : 0) + (pNorm(nm)===q ? 1 : 0) - Math.max(0, qt.length - hit) * 0.02;
+      if (sc > best + 1e-9){ best = sc; ids = [p.id]; } else if (Math.abs(sc - best) < 1e-9 && !ids.includes(p.id)) ids.push(p.id);
+    }
+  });
+  return best >= 0.6 ? {ids} : {ids: [], near: best >= 0.45 ? ids : []};
+}
+/* one entry per product line; a line with several codes adds each of them */
+function pasteParse(text){
+  const out = [], eanIdx = new Map(pasteCands().filter(p=>p._ean).map(p=>[p._ean, p.id]));
+  String(text || '').split(/\r?\n/).forEach(raw=>{
+    const line = raw.replace(/ /g, ' ').trim(); if (!line) return;
+    const cols = line.split(/\t|;/).map(c=>c.trim()).filter(Boolean);
+    const codes = [...line.matchAll(P_ID)].map(m=>pasteIdOf(m[1])).concat([...line.matchAll(P_EAN)].map(m=>eanIdx.get(m[1]) || ('?' + m[1])));
+    /* "PG01, PG05, PG12": several codes and nothing else */
+    if (codes.length > 1 && !pNorm(line.replace(P_ID, ' ').replace(P_EAN, ' ').replace(/[,;|\s]+/g, ' ')).replace(/\b\d+\b/g, '').trim()){
+      codes.forEach((id, i)=>out.push(id && id[0]!=='?' ? {src: line, id, qty: null} : {src: line, err: 'Nieznany kod ' + (id ? id.slice(1) : '#' + (i + 1))}));
+      return;
+    }
+    /* a quantity in its own last column, else at the end of the line */
+    let qty = null, body = line;
+    if (cols.length > 1 && /^\d{1,7}(?:[.,]\d+)?\s*[a-ząćęłńóśźż.]*$/i.test(cols[cols.length - 1]) && !/^\d{13}$/.test(cols[cols.length - 1])){ qty = pasteQty(' ' + cols[cols.length - 1]); body = cols.slice(0, -1).join(' '); }
+    else { const q = pasteQty(line.replace(P_EAN, m=>'#'.repeat(m.length))); if (q && !/^\s*\d+[.,]?\d*\s*(g|kg)\b/i.test(line.slice(q.cut))) { qty = q; body = line.slice(0, q.cut); } }
+    let id = null;
+    const mi = body.match(/\bPG\s?-?(\d{1,3})\b/i), me = body.match(/(?<!\d)(\d{13})(?!\d)/);
+    if (mi) id = pasteIdOf(mi[1]);
+    if (!id && me) id = eanIdx.get(me[1]) || null;
+    if (!id && (mi || me)) return out.push({src: line, err: 'Nieznany ' + (mi ? 'kod ' + mi[0].toUpperCase() : 'EAN ' + me[1])});
+    if (!id){
+      const r = pasteByName(body.replace(/\b(\d+)\s*(G|GR)\b/gi, '$1 G'));
+      if (r.ids.length===1) id = r.ids[0];
+      else if (r.ids.length > 1) return out.push({src: line, err: 'Niejednoznaczne: ' + r.ids.join(' / ') + ' — dopisz gramaturę lub kod'});
+      else return out.push({src: line, err: r.near && r.near.length ? 'Nie rozpoznano — może ' + r.near.slice(0, 3).join(' / ') + '?' : 'Nie rozpoznano produktu'});
+    }
+    out.push({src: line, id, qty});
+  });
+  return out;
+}
+const pasteSzt = (id, q)=>{ if (!q) return null; const p = byId[id], upc = p._upc || 1; return Math.max(1, Math.round(q.unit==='kart' ? q.n*upc : q.unit==='pal' ? q.n*(p._cpp || 0)*upc || q.n*upc : q.n)); };
+let pasteRows = [];
+function renderPaste(){
+  pasteRows = pasteParse($('#pasteArea').value);
+  const okRows = pasteRows.filter(r=>r.id), bad = pasteRows.length - okRows.length;
+  const uniq = [...new Set(okRows.map(r=>r.id))], fresh = uniq.filter(id=>!inOffer(id)).length;
+  $('#pasteRes').innerHTML = pasteRows.map(r=>{
+    if (!r.id) return `<li class="bad"><span class="pr-ic" aria-hidden="true">!</span><span><span class="pr-note">${esc(r.err)}</span><span class="pr-src">${esc(r.src)}</span></span><span></span></li>`;
+    const p = byId[r.id], q = pasteSzt(r.id, r.qty);
+    return `<li class="ok"><span class="pr-ic" aria-hidden="true">✓</span><span><b>${esc(r.id)}</b> ${esc(uiName(p))}${inOffer(r.id) ? ' <span class="badge badge-type">już w ofercie</span>' : ''}<span class="pr-src">${esc(r.src)}</span></span><span class="pr-q">${q ? F_INT(q) + ' szt.' : 'ilość: 1 karton'}</span></li>`;
+  }).join('');
+  $('#pasteSum').innerHTML = pasteRows.length ? `Rozpoznano <b>${uniq.length}</b> ${plN(uniq.length,'produkt','produkty','produktów')}${fresh < uniq.length ? ` (${uniq.length - fresh} już w ofercie — zaktualizuję ilość, jeśli ją podano)` : ''}${bad ? ` · <span style="color:var(--crit)">nierozpoznane: ${bad}</span>` : ''}` : '';
+  const b = $('#paAdd'); b.disabled = !uniq.length; b.textContent = uniq.length ? `Dodaj do oferty (${uniq.length})` : 'Dodaj do oferty';
+}
+const F_INT = n => Number(n).toLocaleString('pl-PL');
+function openPaste(text){
+  $('#pasteArea').value = text || ''; renderPaste();
+  try { $('#pasteDlg').showModal(); } catch(e){}
+  setTimeout(()=>{ const a = $('#pasteArea'); a.focus(); if (text) a.setSelectionRange(a.value.length, a.value.length); }, 30);
+}
+let pasteT = 0;
+$('#pasteArea').addEventListener('input', ()=>{ clearTimeout(pasteT); pasteT = setTimeout(renderPaste, 150); });
+$('#btnPaste').addEventListener('click', ()=>openPaste(''));
+$('#paCancel').addEventListener('click', ()=>$('#pasteDlg').close());
+$('#paAdd').addEventListener('click', ()=>{
+  renderPaste();
+  const qty = new Map();
+  pasteRows.forEach(r=>{ if (!r.id) return; const q = pasteSzt(r.id, r.qty); if (q) qty.set(r.id, (qty.get(r.id) || 0) + q); else if (!qty.has(r.id)) qty.set(r.id, null); });
+  const ids = [...qty.keys()]; if (!ids.length) return;
+  clearExampleFlag();
+  const before = new Set(offer.items.map(i=>i.id));
+  addProducts(ids.filter(id=>!before.has(id)));
+  let upd = 0;
+  offer.items.forEach(it=>{ const q = qty.get(it.id); if (q){ if (it.qty!==q) upd += before.has(it.id) ? 1 : 0; it.qty = q; it.mode = 'szt'; } });
+  persist(); renderItems(); renderProducts();
+  const added = ids.filter(id=>!before.has(id)).length;
+  $('#pasteDlg').close();
+  toast(`Dodano ${added} ${plN(added,'produkt','produkty','produktów')} do oferty${upd ? ` · zmieniona ilość: ${upd}` : ''}`);
+});
+/* pasting several lines (or several codes) into the search opens the list instead */
+$('#q').addEventListener('paste', e=>{
+  const t = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+  const multi = /\n/.test(t.trim()) || ([...t.matchAll(P_ID)].length + [...t.matchAll(P_EAN)].length) > 1;
+  if (!multi) return;
+  e.preventDefault(); openPaste(t.trim());
+});
 $('#lineSel').addEventListener('change', e=>{ ui.line = e.target.value; renderCatChips(); renderProducts(); });
 $('#sortSel').addEventListener('change', e=>{ ui.sort = e.target.value; saveUi(); renderLineSelect(); renderProducts(); });
 $('#fNew').addEventListener('change', e=>{ ui.onlyNew = e.target.checked; renderCatChips(); renderProducts(); });
