@@ -1674,6 +1674,7 @@ table.ptable{min-width:760px}
         </button>
         <div class="actions-sub">
           <button class="btn btn-ghost btn-sm" id="btnSaved" type="button">Zapisane oferty <span class="tnum" id="savedCount"></span></button>
+          <button class="btn btn-ghost btn-sm" id="btnSaveAll" type="button" title="Zapisuje bieżącą ofertę i wszystkie zapisane oferty na Twoim koncie: będą dostępne po odświeżeniu, w innej przeglądarce i na innym urządzeniu">Zapisz wszystkie</button>
           <button class="btn btn-ghost btn-sm btn-danger" id="btnClear" type="button">Wyczyść ofertę</button>
         </div>
       </div>
@@ -4277,8 +4278,67 @@ $('#btnSave').addEventListener('click', ()=>{
   const entry = {sid:offer.savedId, name, savedAt:new Date().toISOString(), offer:JSON.parse(JSON.stringify(offer))};
   const i = list.findIndex(x=>x.sid===offer.savedId);
   if (i>=0) list[i] = entry; else list.unshift(entry);
-  if (store.set(K_SAVED, list)){ persist(); updateSavedCount(); toast(`Zapisano szkic „${name}”`); }
+  if (store.set(K_SAVED, list)){ persist(); updateSavedCount(); toast(`Zapisano szkic „${name}”`); ofPush([entry]); }
   else toast('Nie można zapisać: pamięć przeglądarki jest niedostępna', true);
+});
+/* the current offer as a saved entry (same as „Zapisz szkic”), without a toast; null for an empty draft */
+function saveCurrentEntry(){
+  if (offer.isExample || (!offer.items.length && !offer.meta.client.trim())) return null;
+  const list = savedList(), name = offer.meta.client.trim() || 'Bez nazwy klienta';
+  if (!offer.savedId) offer.savedId = 's' + Date.now().toString(36);
+  const entry = {sid:offer.savedId, name, savedAt:new Date().toISOString(), offer:JSON.parse(JSON.stringify(offer))};
+  const i = list.findIndex(x=>x.sid===offer.savedId);
+  if (i>=0) list[i] = entry; else list.unshift(entry);
+  return store.set(K_SAVED, list) ? (persist(), entry) : null;
+}
+/* ---- saved offers on the person's account: data/users/<id>/offers/list/<sid>, private to that person ---- */
+const OF = {col:null, busy:false};
+const ofSidOk = sid => typeof sid==='string' && /^[A-Za-z0-9_-]{1,60}$/.test(sid);
+function ofBody(e){ return {sid:e.sid, name:String(e.name || '').slice(0, 200), savedAt:String(e.savedAt || ''), offer:e.offer}; }
+async function ofWrite(fn){ try { await fn(); return true; } catch(e){ if (e && e.code==='unavailable'){ await new Promise(r=>setTimeout(r, 400 + Math.random()*600)); try { await fn(); return true; } catch(e2){} } return false; } }
+/* one write at a time; resolves the number written */
+async function ofPush(entries){
+  if (!OF.col) return 0;
+  let n = 0;
+  for (const e of entries){ if (!e || !ofSidOk(e.sid) || !e.offer) continue; if (await ofWrite(()=>OF.col.doc(e.sid).set(ofBody(e)))) n++; }
+  return n;
+}
+function ofDelete(sid){ if (OF.col && ofSidOk(sid)) ofWrite(()=>OF.col.doc(sid).delete()); }
+/* on load: bring the account's offers into this browser (newer copy wins) */
+async function offersConnect(db){
+  if (!db || !CP.me) return;
+  try { OF.col = db.doc('data/users/' + CP.me + '/offers').collection('list'); } catch(e){ OF.col = null; return; }
+  let snap = null;
+  try { snap = await OF.col.limit(1000).get(); } catch(e){ return; }
+  const list = savedList(); let added = 0, upd = 0;
+  (snap && snap.docs || []).forEach(ds=>{
+    if (!ds || !ds.exists) return;
+    const d = ds.data() || {};
+    if (!ofSidOk(d.sid) || !d.offer || typeof d.offer!=='object' || !sanitizeOffer(JSON.parse(JSON.stringify(d.offer)))) return;
+    const e = {sid:d.sid, name:String(d.name || 'Bez nazwy klienta').slice(0, 200), savedAt:String(d.savedAt || ''), offer:d.offer};
+    const i = list.findIndex(x=>x.sid===e.sid);
+    if (i<0){ list.push(e); added++; }
+    else if ((Date.parse(e.savedAt) || 0) > (Date.parse(list[i].savedAt) || 0)){ list[i] = e; upd++; }
+  });
+  if (added || upd){
+    list.sort((a,b)=>(Date.parse(b.savedAt) || 0) - (Date.parse(a.savedAt) || 0));
+    store.set(K_SAVED, list); updateSavedCount();
+    if ($('#savedDlg').open) renderSaved();
+  }
+}
+$('#btnSaveAll').addEventListener('click', async ()=>{
+  if (OF.busy) return;
+  const cur = saveCurrentEntry();
+  const list = savedList();
+  updateSavedCount();
+  if (!list.length) return toast('Brak ofert do zapisania. Dodaj produkty albo dane klienta.', true);
+  if (!OF.col) return toast(`Zapisano ${list.length} ${plN(list.length,'ofertę','oferty','ofert')} w tej przeglądarce. Konto jest teraz niedostępne, więc nie ma kopii na innych urządzeniach.`, true);
+  OF.busy = true; const btn = $('#btnSaveAll'); btn.disabled = true; btn.textContent = 'Zapisywanie…';
+  try {
+    const n = await ofPush(list);
+    if (n===list.length) toast(`Zapisano ${n} ${plN(n,'ofertę','oferty','ofert')} na koncie${cur ? ', w tym bieżącą' : ''}. Będą dostępne na każdym urządzeniu.`);
+    else toast(`Zapisano na koncie ${n} z ${list.length} ofert. Spróbuj ponownie za chwilę.`, true);
+  } finally { OF.busy = false; btn.disabled = false; btn.textContent = 'Zapisz wszystkie'; }
 });
 function renderSaved(){
   const list = savedList();
@@ -4303,7 +4363,7 @@ $('#savedList').addEventListener('click', e=>{
   }
   if (e.target.closest('[data-delno]')){ renderSaved(); return; }
   if (e.target.closest('[data-delyes]')){
-    store.set(K_SAVED, savedList().filter(x=>x.sid!==sid));
+    store.set(K_SAVED, savedList().filter(x=>x.sid!==sid)); ofDelete(sid);
     if (offer.savedId===sid){ offer.savedId=null; persist(); }
     renderSaved(); updateSavedCount(); toast(`Usunięto „${entry.name}”`); return;
   }
@@ -4573,6 +4633,7 @@ async function cpConnect(){
   }
   try { if (db && typeof db.collection==='function') CP.col = db.collection('products'); } catch(e){ CP.col = null; }
   try { prcConnect(db); } catch(e){}
+  try { offersConnect(db); } catch(e){}
   if (!CP.col){ renderCpNote(); wzSyncMode(); return; }
   CP.state = 'loading'; CP.slow = false;
   CP.timer = setTimeout(()=>{ CP.slow = true; renderCpNote(); }, 10000);
