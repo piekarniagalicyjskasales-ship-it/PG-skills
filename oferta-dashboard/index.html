@@ -1728,9 +1728,9 @@ table.ptable{min-width:760px}
 <dialog id="pasteDlg" aria-labelledby="paTitle" aria-describedby="paHelp">
   <div class="dlg glass" style="width:min(720px, calc(100vw - 32px))">
     <h3 id="paTitle">Wklej listę produktów</h3>
-    <p id="paHelp">Jeden produkt w wierszu: kod (np. PG01), EAN albo nazwa po polsku lub angielsku. Ilość w sztukach na końcu wiersza lub w osobnej kolumnie (np. „PG01 120”, „5906684920885;300”); „kart.” lub „pal.” po liczbie przelicza na sztuki. Można wkleić kolumny z Excela.</p>
+    <p id="paHelp">Jeden produkt w wierszu: kod (np. PG01), EAN albo nazwa po polsku lub angielsku. Liczba obok produktu to <b>cena netto za sztukę</b> w walucie oferty (np. „PG01 4,50”, „5906684920885;3.20”). Ilość można dopisać z jednostką: „120 szt.”, „2 kart.”, „1 pal.” albo jako drugą liczbę. Można wkleić kolumny z Excela.</p>
     <label for="pasteArea" class="sr-only">Lista produktów</label>
-    <textarea id="pasteArea" class="copy-area paste-area" spellcheck="false" placeholder="PG01 120&#10;5906684921363	300&#10;Pieczywo chrupkie 3 ziarna 180 g – 2 kart.&#10;GOUDA CHEESE MINI STRAWS 100 G"></textarea>
+    <textarea id="pasteArea" class="copy-area paste-area" spellcheck="false" placeholder="PG01 4,50&#10;5906684921363	3,20	300&#10;Pieczywo chrupkie 3 ziarna 180 g – 5,10 zł – 2 kart.&#10;GOUDA CHEESE MINI STRAWS 100 G"></textarea>
     <div class="paste-sum" id="pasteSum" aria-live="polite"></div>
     <ul class="paste-res" id="pasteRes"></ul>
     <div class="dlg-actions"><button class="btn btn-ghost" id="paCancel" type="button">Anuluj</button><button class="btn btn-primary" id="paAdd" type="button" disabled>Dodaj do oferty</button></div>
@@ -3208,14 +3208,24 @@ const pNorm = s => String(s || '').toUpperCase().replace(/Ł/g, 'L').normalize('
 const P_ID = /\bPG\s?-?(\d{1,3})\b/gi, P_EAN = /(?<!\d)(\d{13})(?!\d)/g;
 function pasteCands(){ return PRODUCTS.filter(p=>!p._ghost && byId[p.id]); }
 function pasteIdOf(n){ const id = 'PG' + String(Number(n)).padStart(2, '0'); return byId[id] ? id : null; }
-/* trailing quantity: "120", "120 szt", "2 kart.", "1 pal" (never the "135 g" weight) */
-function pasteQty(rest){
-  const m = rest.match(/(?:^|[\s;:,|=x×–-])(\d{1,7}(?:[.,]\d+)?)\s*(szt(?:uk[ia]?)?\.?|pcs\.?|kart(?:on(?:y|ów)?)?\.?|ctn\.?|cartons?|pal(?:ety|eta|et)?\.?|pallets?)?\s*$/i);
-  if (!m) return null;
-  const before = rest.slice(0, m.index + m[0].length - m[0].trimStart().length);
-  const n = parseFloat(m[1].replace(',', '.')); if (!(n > 0)) return null;
-  const u = (m[2] || '').toLowerCase();
-  return {n, unit: /^(kart|ctn|carton)/.test(u) ? 'kart' : /^pal/.test(u) ? 'pal' : 'szt', cut: before.length};
+/* values at the end of a line: the bare number next to the product is the unit PRICE ("4,50", "4.50 zł", "1,20 EUR");
+   a number with a unit or an "x" is the QUANTITY ("120 szt", "2 kart.", "1 pal", "x 24"); two bare numbers = price, then quantity */
+const P_TAIL = /(?:^|[\s;:,|=–-])((?:x|×)\s*)?(\d{1,7}(?:[.,]\d{1,4})?)\s*(szt(?:uk[ia]?)?\.?|pcs\.?|kart(?:on(?:y|ów)?)?\.?|ctn\.?|cartons?|pal(?:ety|eta|et)?\.?|pallets?|pln|zł|zl|eur|€)?\s*$/i;
+function pasteTail(text){
+  let body = text; const toks = [];
+  for (let k = 0; k < 2; k++){
+    const m = body.match(P_TAIL); if (!m) break;
+    const n = parseFloat(m[2].replace(',', '.')); if (!(n >= 0)) break;
+    const u = (m[3] || '').toLowerCase().replace(/\.$/, '');
+    toks.unshift({n, raw: m[2], kind: m[1] || /^(szt|pcs|kart|ctn|carton|pal)/.test(u) ? 'qty' : /^(pln|zł|zl|eur|€)$/.test(u) ? 'price' : 'bare',
+      unit: /^(kart|ctn|carton)/.test(u) ? 'kart' : /^pal/.test(u) ? 'pal' : 'szt'});
+    body = body.slice(0, m.index + (/^[\s]/.test(m[0]) ? 1 : 0)).replace(/[\s;:,|=–-]+$/, '');
+  }
+  let price = null, qty = null;
+  toks.filter(t=>t.kind==='price').forEach(t=>{ if (price==null) price = t.n; });
+  toks.filter(t=>t.kind==='qty').forEach(t=>{ if (!qty) qty = {n: t.n, unit: t.unit}; });
+  toks.filter(t=>t.kind==='bare').forEach(t=>{ if (price==null) price = t.n; else if (!qty) qty = {n: t.n, unit: 'szt'}; });
+  return {body, price, qty, bare: toks.length===1 && toks[0].kind==='bare' ? toks[0] : null};
 }
 function pasteByName(text){
   const q = pNorm(text); if (q.length < 3) return {ids: []};
@@ -3248,22 +3258,27 @@ function pasteParse(text){
       codes.forEach((id, i)=>out.push(id && id[0]!=='?' ? {src: line, id, qty: null} : {src: line, err: 'Nieznany kod ' + (id ? id.slice(1) : '#' + (i + 1))}));
       return;
     }
-    /* a quantity in its own last column, else at the end of the line */
-    let qty = null, body = line;
-    if (cols.length > 1 && /^\d{1,7}(?:[.,]\d+)?\s*[a-ząćęłńóśźż.]*$/i.test(cols[cols.length - 1]) && !/^\d{13}$/.test(cols[cols.length - 1])){ qty = pasteQty(' ' + cols[cols.length - 1]); body = cols.slice(0, -1).join(' '); }
-    else { const q = pasteQty(line.replace(P_EAN, m=>'#'.repeat(m.length))); if (q && !/^\s*\d+[.,]?\d*\s*(g|kg)\b/i.test(line.slice(q.cut))) { qty = q; body = line.slice(0, q.cut); } }
+    /* price (and quantity) at the end of the line or in the last columns; EANs are masked so they are never read as a value */
+    const masked = line.replace(P_EAN, m=>'#'.repeat(m.length));
+    let tl = pasteTail(masked);
+    if (/\bPG\s?-?$/i.test(tl.body)) tl = {body: masked, price: null, qty: null, bare: null};
+    let {price, qty} = tl, body = line.slice(0, tl.body.length);
     let id = null;
     const mi = body.match(/\bPG\s?-?(\d{1,3})\b/i), me = body.match(/(?<!\d)(\d{13})(?!\d)/);
     if (mi) id = pasteIdOf(mi[1]);
     if (!id && me) id = eanIdx.get(me[1]) || null;
     if (!id && (mi || me)) return out.push({src: line, err: 'Nieznany ' + (mi ? 'kod ' + mi[0].toUpperCase() : 'EAN ' + me[1])});
     if (!id){
-      const r = pasteByName(body.replace(/\b(\d+)\s*(G|GR)\b/gi, '$1 G'));
+      let r = pasteByName(body.replace(/\b(\d+)\s*(G|GR)\b/gi, '$1 G'));
+      /* "… MINI STRAWS 100" — a lone whole number may be the weight, not a price */
+      if (!r.ids.length && tl.bare && /^\d+$/.test(tl.bare.raw)){ const r2 = pasteByName(body + ' ' + tl.bare.raw + ' G'); if (r2.ids.length){ r = r2; price = null; } }
       if (r.ids.length===1) id = r.ids[0];
       else if (r.ids.length > 1) return out.push({src: line, err: 'Niejednoznaczne: ' + r.ids.join(' / ') + ' — dopisz gramaturę lub kod'});
       else return out.push({src: line, err: r.near && r.near.length ? 'Nie rozpoznano — może ' + r.near.slice(0, 3).join(' / ') + '?' : 'Nie rozpoznano produktu'});
     }
-    out.push({src: line, id, qty});
+    /* "… MINI STRAWS 100" matched by name: a whole number equal to the product's weight is the weight, not a price */
+    if (!mi && !me && tl.bare && price===tl.bare.n && /^\d+$/.test(tl.bare.raw) && Number(byId[id].weight)===tl.bare.n && !/\d\s*g\b/i.test(body)) price = null;
+    out.push({src: line, id, qty, price});
   });
   return out;
 }
@@ -3276,12 +3291,14 @@ function renderPaste(){
   $('#pasteRes').innerHTML = pasteRows.map(r=>{
     if (!r.id) return `<li class="bad"><span class="pr-ic" aria-hidden="true">!</span><span><span class="pr-note">${esc(r.err)}</span><span class="pr-src">${esc(r.src)}</span></span><span></span></li>`;
     const p = byId[r.id], q = pasteSzt(r.id, r.qty);
-    return `<li class="ok"><span class="pr-ic" aria-hidden="true">✓</span><span><b>${esc(r.id)}</b> ${esc(uiName(p))}${inOffer(r.id) ? ' <span class="badge badge-type">już w ofercie</span>' : ''}<span class="pr-src">${esc(r.src)}</span></span><span class="pr-q">${q ? F_INT(q) + ' szt.' : 'ilość: 1 karton'}</span></li>`;
+    return `<li class="ok"><span class="pr-ic" aria-hidden="true">✓</span><span><b>${esc(r.id)}</b> ${esc(uiName(p))}${inOffer(r.id) ? ' <span class="badge badge-type">już w ofercie</span>' : ''}<span class="pr-src">${esc(r.src)}</span></span><span class="pr-q">${r.price!=null ? `<b>${esc(F_PRICE(r.price))} ${esc(pasteCur())}</b>/szt. · ` : '<span style="color:var(--ink-3)">bez ceny</span> · '}${q ? F_INT(q) + ' szt.' : '1 karton'}</span></li>`;
   }).join('');
-  $('#pasteSum').innerHTML = pasteRows.length ? `Rozpoznano <b>${uniq.length}</b> ${plN(uniq.length,'produkt','produkty','produktów')}${fresh < uniq.length ? ` (${uniq.length - fresh} już w ofercie — zaktualizuję ilość, jeśli ją podano)` : ''}${bad ? ` · <span style="color:var(--crit)">nierozpoznane: ${bad}</span>` : ''}` : '';
+  $('#pasteSum').innerHTML = pasteRows.length ? `Rozpoznano <b>${uniq.length}</b> ${plN(uniq.length,'produkt','produkty','produktów')}${fresh < uniq.length ? ` (${uniq.length - fresh} już w ofercie — zaktualizuję cenę i ilość, jeśli je podano)` : ''}${bad ? ` · <span style="color:var(--crit)">nierozpoznane: ${bad}</span>` : ''}` : '';
   const b = $('#paAdd'); b.disabled = !uniq.length; b.textContent = uniq.length ? `Dodaj do oferty (${uniq.length})` : 'Dodaj do oferty';
 }
 const F_INT = n => Number(n).toLocaleString('pl-PL');
+const F_PRICE = n => Number(n).toLocaleString('pl-PL', {minimumFractionDigits: 2, maximumFractionDigits: 4});
+const pasteCur = () => (offer.meta && offer.meta.currency) || 'PLN';
 function openPaste(text){
   $('#pasteArea').value = text || ''; renderPaste();
   try { $('#pasteDlg').showModal(); } catch(e){}
@@ -3293,18 +3310,21 @@ $('#btnPaste').addEventListener('click', ()=>openPaste(''));
 $('#paCancel').addEventListener('click', ()=>$('#pasteDlg').close());
 $('#paAdd').addEventListener('click', ()=>{
   renderPaste();
-  const qty = new Map();
-  pasteRows.forEach(r=>{ if (!r.id) return; const q = pasteSzt(r.id, r.qty); if (q) qty.set(r.id, (qty.get(r.id) || 0) + q); else if (!qty.has(r.id)) qty.set(r.id, null); });
+  const qty = new Map(), price = new Map();
+  pasteRows.forEach(r=>{ if (!r.id) return; const q = pasteSzt(r.id, r.qty); if (q) qty.set(r.id, (qty.get(r.id) || 0) + q); else if (!qty.has(r.id)) qty.set(r.id, null); if (r.price!=null) price.set(r.id, Math.round(r.price*10000)/10000); });
   const ids = [...qty.keys()]; if (!ids.length) return;
   clearExampleFlag();
   const before = new Set(offer.items.map(i=>i.id));
   addProducts(ids.filter(id=>!before.has(id)));
-  let upd = 0;
-  offer.items.forEach(it=>{ const q = qty.get(it.id); if (q){ if (it.qty!==q) upd += before.has(it.id) ? 1 : 0; it.qty = q; it.mode = 'szt'; } });
+  let upd = 0, priced = 0;
+  offer.items.forEach(it=>{
+    const q = qty.get(it.id); if (q){ if (it.qty!==q) upd += before.has(it.id) ? 1 : 0; it.qty = q; it.mode = 'szt'; }
+    if (price.has(it.id)){ it.price = price.get(it.id); it.priceSrc = 'manual'; priced++; try { prcRenderSrc(it); } catch(e){} }
+  });
   persist(); renderItems(); renderProducts();
   const added = ids.filter(id=>!before.has(id)).length;
   $('#pasteDlg').close();
-  toast(`Dodano ${added} ${plN(added,'produkt','produkty','produktów')} do oferty${upd ? ` · zmieniona ilość: ${upd}` : ''}`);
+  toast(`Dodano ${added} ${plN(added,'produkt','produkty','produktów')} do oferty${priced ? ` · ceny: ${priced}` : ''}${upd ? ` · zmieniona ilość: ${upd}` : ''}`);
 });
 /* pasting several lines (or several codes) into the search opens the list instead */
 $('#q').addEventListener('paste', e=>{
